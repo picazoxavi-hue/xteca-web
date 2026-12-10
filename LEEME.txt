@@ -1,0 +1,41 @@
+XTeca — textos legales web (versión actualizada)
+==================================================
+
+Archivos:
+- aviso-legal.html
+- privacidad.html
+- cookies.html
+
+INTEGRACIÓN
+1. Copiar estos tres archivos a la raíz del repositorio de GitHub Pages, junto a index.html.
+2. Añadir al pie de index.html los enlaces:
+   <a href="aviso-legal.html">Aviso legal</a>
+   <a href="privacidad.html">Política de privacidad</a>
+   <a href="cookies.html">Política de cookies</a>
+3. Publicar y comprobar los tres enlaces desde móvil y ordenador.
+
+DATOS YA INCORPORADOS
+- Titular: Xavier Picazo Vergara, persona física.
+- Nombre comercial: XTeca.
+- Domicilio profesional: Calle Iglesia, 83, 08860 Castelldefels, Barcelona.
+- Email: admin@xteca.es.
+- Registro comunicado por el titular: Banco de España D472.
+- Estudio y orientación inicial gratuitos.
+- Honorarios de gestión a éxito únicamente si se formaliza la hipoteca.
+- Posible comisión de la entidad prestamista, también condicionada a la firma, con obligación de informar importe o método de cálculo y su relación con honorarios del cliente.
+
+PENDIENTE OBLIGATORIO ANTES DE PUBLICAR
+1. El NIF 46471201T se ha incorporado al aviso legal y a la política de privacidad.
+2. Copiar literalmente del registro oficial la denominación/categoría y el alcance de la inscripción D472, y enlazar el medio oficial de comprobación.
+3. Se ha incorporado admin@xteca.es como canal de reclamaciones, con registro, acuse de recibo, tramitación por el titular, respuesta motivada en un máximo de un mes y referencia a la vía de escalado ante el Banco de España dentro del plazo de un año. Debe mantenerse un procedimiento interno escrito y confirmar que su organización unipersonal cumple los requisitos operativos y registrales exigibles.
+4. Definir los contratos y la información precontractual individual de Ley 5/2019: alcance del asesoramiento, gama de productos considerada, gratuidad, honorarios de gestión, comisión bancaria (importe o fórmula) y si los honorarios del cliente se deducen o no de la comisión bancaria.
+5. Identificar proveedores reales de hosting, formulario, email, CRM, almacenamiento y redes sociales; formalizar contratos de encargado cuando proceda y revisar transferencias internacionales.
+6. Definir plazos concretos de conservación y borrado de leads y expedientes.
+7. Auditar las cookies reales del sitio publicado. No activar analítica, publicidad, píxeles o integraciones no necesarias antes del consentimiento válido.
+8. No recoger DNI, nóminas, declaraciones fiscales ni extractos en un formulario web básico ni por mensajes directos. Usar un canal seguro y acceso restringido.
+9. Si se usa FormSubmit u otro tercero para formularios, revisar sus condiciones, tratamiento, ubicación, subencargados y transferencias antes de activarlo.
+
+NOTA REGULATORIA IMPORTANTE
+No se utiliza la expresión «asesoramiento independiente». La recepción de remuneración de prestamistas impide utilizar esa denominación salvo que se cumplan los requisitos legales específicos, entre ellos no percibir remuneración de prestamistas por el servicio de asesoramiento y otros requisitos aplicables. El texto describe el estudio inicial como gratuito y exige formalizar y revelar la remuneración de cualquier asesoramiento regulado.
+
+Estos textos son un borrador jurídico-operativo para adaptar a la operativa real. No constituyen dictamen legal ni certificación de cumplimiento. Deben revisarse con asesoría jurídica/privacidad antes de publicar o captar expedientes.
