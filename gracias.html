@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F3B">
+  <meta name="robots" content="noindex,follow">
+  <title>Solicitud recibida | XTeca</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#f2f4f7;color:#0b1f3b;font-family:Arial,Helvetica,sans-serif;display:grid;place-items:center;padding:28px}
+    .card{width:min(100%,920px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(11,31,59,.12);display:grid;grid-template-columns:1fr 1fr}
+    .copy{padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;justify-content:center}
+    .brand{font-weight:800;font-size:25px;letter-spacing:-.04em;margin-bottom:42px}
+    .brand span{color:#1e5faf}
+    .kicker{font-size:12px;letter-spacing:.16em;font-weight:800;color:#1e5faf;margin:0 0 16px}
+    h1{font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.045em;margin:0 0 18px}
+    .lead{font-size:17px;line-height:1.65;color:#475467;margin:0 0 24px}
+    .note{border-left:3px solid #1e5faf;padding:4px 0 4px 14px;color:#344054;line-height:1.6;font-size:15px}
+    .button{display:inline-block;margin-top:30px;padding:14px 20px;border-radius:999px;background:#0b1f3b;color:white;text-decoration:none;font-weight:700;width:max-content}
+    .photo{min-height:560px;background:#0b1f3b;display:flex;align-items:center}
+    .photo img{display:block;width:100%;height:100%;max-height:680px;object-fit:cover}
+    @media(max-width:700px){body{padding:14px}.card{grid-template-columns:1fr}.copy{padding:30px 24px}.brand{margin-bottom:28px}.photo{min-height:0;order:-1}.photo img{max-height:380px;object-fit:contain;background:#fff}.button{width:100%;text-align:center}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="copy">
+      <div class="brand">X<span>Teca</span></div>
+      <p class="kicker">THE BEST HIPOTECA</p>
+      <h1>¡Solicitud recibida!</h1>
+      <p class="lead">Gracias por confiar en XTeca. Hemos recibido tus datos correctamente.</p>
+      <p class="note">En breve, uno de nuestros brokers se pondrá en contacto contigo para conocer tu proyecto y ayudarte a encontrar la mejor solución hipotecaria.</p>
+      <a class="button" href="https://www.xteca.es/">Volver a XTeca</a>
+    </section>
+    <div class="photo">
+      <img src="assets/xteca-retrato-confirmacion.webp" alt="Equipo y marca XTeca">
+    </div>
+  </main>
+</body>
+</html>
