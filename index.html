@@ -60,7 +60,20 @@
     .xteca-quick-call{background:#1E5FAF}
     .xteca-quick-contact svg{width:21px;height:21px;flex:0 0 21px;fill:currentColor}
     @media(max-width:600px){.xteca-quick-contact{right:12px;bottom:12px;gap:8px}.xteca-quick-contact a{min-height:46px;padding:.68rem .95rem;font-size:.82rem}.xteca-quick-contact svg{width:19px;height:19px;flex-basis:19px}}
-  </style>
+  
+/* Carrusel local de entidades financieras XTeca */
+.xteca-banks{background:#fff;padding:2.1rem 0 1.65rem;border-top:1px solid rgba(11,31,59,.07);border-bottom:1px solid rgba(11,31,59,.07);overflow:hidden}
+.xteca-banks-inner{max-width:1240px;margin:0 auto;padding:0 24px}
+.xteca-banks-track-wrap{overflow:hidden;position:relative;display:flex;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.xteca-banks-track{display:flex;align-items:center;width:max-content;gap:clamp(2rem,4vw,4.2rem);animation:xteca-bank-scroll 46s linear infinite;flex-shrink:0}
+.xteca-banks-track:hover{animation-play-state:paused}
+.xteca-bank-logo{width:180px;height:68px;display:flex;align-items:center;justify-content:center;flex:0 0 180px}
+.xteca-bank-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.xteca-banks-caption{text-align:center;margin:1.15rem 0 0;color:#0B1F3B;font:700 .82rem Manrope,sans-serif;letter-spacing:.08em}
+@keyframes xteca-bank-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.xteca-banks-track{animation:none;flex-wrap:wrap;width:100%;justify-content:center}.xteca-banks-track-wrap{mask-image:none}}
+@media(max-width:600px){.xteca-banks{padding:1.5rem 0 1.2rem}.xteca-bank-logo{width:145px;height:56px;flex-basis:145px}.xteca-banks-track{gap:1.8rem}.xteca-banks-caption{font-size:.72rem}}
+</style>
 
 
   <style>
@@ -107,26 +120,6 @@
     @media(max-width:600px){.hero-photo{inset:auto 0 0;width:100%;height:44%;opacity:.55;background-position:center}.hero:before{background:linear-gradient(180deg,#0B1F3B 0%,#0B1F3B 48%,rgba(11,31,59,.88) 67%,rgba(11,31,59,.35) 100%)}.hero-grid{padding:3.5rem 1.25rem 2rem}.hero-copy{width:100%}.hero-benefit{font-size:.94rem}.hero-bottom{margin:0 1.25rem}}
   </style>
 
-
-  <style>
-    /* Carrusel de entidades financieras XTeca */
-    .bank-strip{background:#fff;padding:2.2rem 0 1.65rem;border-bottom:1px solid rgba(11,31,59,.08);overflow:hidden}
-    .bank-strip-inner{max-width:1320px;margin:0 auto}
-    .bank-strip-heading{text-align:center;padding:0 1.25rem 1.25rem}
-    .bank-strip-kicker{display:block;color:#1E5FAF;font:800 .66rem Manrope,sans-serif;letter-spacing:.18em}
-    .bank-strip-heading p{margin:.5rem 0 0;color:#0B1F3B;font:700 clamp(1.05rem,2vw,1.35rem) Manrope,sans-serif}
-    .bank-marquee{overflow:hidden;position:relative;width:100%;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-    .bank-track{display:flex;align-items:center;width:max-content;gap:clamp(2.2rem,4vw,4.6rem);padding:1rem 2rem;animation:xteca-bank-scroll 58s linear infinite}
-    .bank-marquee:hover .bank-track,.bank-marquee:focus-within .bank-track{animation-play-state:paused}
-    .bank-logo{height:76px;min-width:150px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-    .bank-logo img{display:block;width:128px;height:62px;max-width:128px;object-fit:contain;flex:0 0 auto}
-    .bank-strip-note{max-width:980px;margin:1rem auto 0;padding:0 1.25rem;text-align:center;color:#0B1F3B;font:700 clamp(.88rem,1.2vw,1rem) Manrope,sans-serif;letter-spacing:.01em;line-height:1.55}
-    .bank-strip-legal{max-width:980px;margin:.35rem auto 0;padding:0 1.25rem;text-align:center;color:#718096;font-size:.66rem;line-height:1.5}
-    @keyframes xteca-bank-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-    @media(max-width:760px){.bank-strip{padding:1.8rem 0 1.35rem}.bank-strip-heading{padding-bottom:.8rem}.bank-track{gap:1.5rem;padding:.8rem 1.25rem;animation-duration:48s}.bank-logo{min-width:112px;height:62px}.bank-logo img{width:100px;height:52px;max-width:100px}.bank-strip-note{font-size:.84rem}.bank-strip-legal{font-size:.62rem}}
-    @media(prefers-reduced-motion:reduce){.bank-track{animation:none;flex-wrap:wrap;justify-content:center;width:100%;transform:none}.bank-track .bank-logo:nth-child(n+21){display:none}.bank-marquee{mask-image:none}}
-  </style>
-
 </head>
 <body>
   <header class="site-header">
@@ -167,135 +160,43 @@
     </section>
 
 
-    <!-- Carrusel de entidades: marcas en sus colores corporativos; no implica acuerdos ni avales. -->
-    <section class="bank-strip" aria-label="Entidades financieras del mercado español">
-      <div class="bank-strip-inner">
-        <div class="bank-marquee" role="region" aria-label="Carrusel de entidades financieras">
-          <div class="bank-track" role="list">
-      <div class="bank-logo" role="listitem" aria-label="Banco Santander">
-        <img src="https://www.google.com/s2/favicons?domain=santander.com&sz=128" alt="Logotipo de Banco Santander" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="BBVA">
-        <img src="https://www.google.com/s2/favicons?domain=bbva.com&sz=128" alt="Logotipo de BBVA" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="CaixaBank">
-        <img src="https://www.google.com/s2/favicons?domain=caixabank.com&sz=128" alt="Logotipo de CaixaBank" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Banco Sabadell">
-        <img src="https://www.google.com/s2/favicons?domain=bancsabadell.com&sz=128" alt="Logotipo de Banco Sabadell" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Bankinter">
-        <img src="https://www.google.com/s2/favicons?domain=bankinter.com&sz=128" alt="Logotipo de Bankinter" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Unicaja">
-        <img src="https://www.google.com/s2/favicons?domain=unicajabanco.es&sz=128" alt="Logotipo de Unicaja" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Ibercaja">
-        <img src="https://www.google.com/s2/favicons?domain=ibercaja.es&sz=128" alt="Logotipo de Ibercaja" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="ABANCA">
-        <img src="https://www.google.com/s2/favicons?domain=abanca.com&sz=128" alt="Logotipo de ABANCA" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Kutxabank">
-        <img src="https://www.google.com/s2/favicons?domain=kutxabank.es&sz=128" alt="Logotipo de Kutxabank" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Cajamar">
-        <img src="https://www.google.com/s2/favicons?domain=grupocooperativocajamar.es&sz=128" alt="Logotipo de Cajamar" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Caja Rural">
-        <img src="https://www.google.com/s2/favicons?domain=cajarural.es&sz=128" alt="Logotipo de Caja Rural" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Laboral Kutxa">
-        <img src="https://www.google.com/s2/favicons?domain=laboralkutxa.com&sz=128" alt="Logotipo de Laboral Kutxa" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="ING">
-        <img src="https://www.google.com/s2/favicons?domain=ing.es&sz=128" alt="Logotipo de ING" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Openbank">
-        <img src="https://www.google.com/s2/favicons?domain=openbank.es&sz=128" alt="Logotipo de Openbank" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="MyInvestor">
-        <img src="https://www.google.com/s2/favicons?domain=myinvestor.es&sz=128" alt="Logotipo de MyInvestor" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Banco Mediolanum">
-        <img src="https://www.google.com/s2/favicons?domain=bancomediolanum.es&sz=128" alt="Logotipo de Banco Mediolanum" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Globalcaja">
-        <img src="https://www.google.com/s2/favicons?domain=globalcaja.es&sz=128" alt="Logotipo de Globalcaja" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Cajasiete">
-        <img src="https://www.google.com/s2/favicons?domain=cajasiete.com&sz=128" alt="Logotipo de Cajasiete" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Banca March">
-        <img src="https://www.google.com/s2/favicons?domain=bancamarch.es&sz=128" alt="Logotipo de Banca March" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Arquia Banca">
-        <img src="https://www.google.com/s2/favicons?domain=arquia.com&sz=128" alt="Logotipo de Arquia Banca" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Banco Santander">
-        <img src="https://www.google.com/s2/favicons?domain=santander.com&sz=128" alt="Logotipo de Banco Santander" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="BBVA">
-        <img src="https://www.google.com/s2/favicons?domain=bbva.com&sz=128" alt="Logotipo de BBVA" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="CaixaBank">
-        <img src="https://www.google.com/s2/favicons?domain=caixabank.com&sz=128" alt="Logotipo de CaixaBank" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Banco Sabadell">
-        <img src="https://www.google.com/s2/favicons?domain=bancsabadell.com&sz=128" alt="Logotipo de Banco Sabadell" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Bankinter">
-        <img src="https://www.google.com/s2/favicons?domain=bankinter.com&sz=128" alt="Logotipo de Bankinter" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Unicaja">
-        <img src="https://www.google.com/s2/favicons?domain=unicajabanco.es&sz=128" alt="Logotipo de Unicaja" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Ibercaja">
-        <img src="https://www.google.com/s2/favicons?domain=ibercaja.es&sz=128" alt="Logotipo de Ibercaja" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="ABANCA">
-        <img src="https://www.google.com/s2/favicons?domain=abanca.com&sz=128" alt="Logotipo de ABANCA" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Kutxabank">
-        <img src="https://www.google.com/s2/favicons?domain=kutxabank.es&sz=128" alt="Logotipo de Kutxabank" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Cajamar">
-        <img src="https://www.google.com/s2/favicons?domain=grupocooperativocajamar.es&sz=128" alt="Logotipo de Cajamar" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Caja Rural">
-        <img src="https://www.google.com/s2/favicons?domain=cajarural.es&sz=128" alt="Logotipo de Caja Rural" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Laboral Kutxa">
-        <img src="https://www.google.com/s2/favicons?domain=laboralkutxa.com&sz=128" alt="Logotipo de Laboral Kutxa" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="ING">
-        <img src="https://www.google.com/s2/favicons?domain=ing.es&sz=128" alt="Logotipo de ING" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Openbank">
-        <img src="https://www.google.com/s2/favicons?domain=openbank.es&sz=128" alt="Logotipo de Openbank" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="MyInvestor">
-        <img src="https://www.google.com/s2/favicons?domain=myinvestor.es&sz=128" alt="Logotipo de MyInvestor" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Banco Mediolanum">
-        <img src="https://www.google.com/s2/favicons?domain=bancomediolanum.es&sz=128" alt="Logotipo de Banco Mediolanum" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Globalcaja">
-        <img src="https://www.google.com/s2/favicons?domain=globalcaja.es&sz=128" alt="Logotipo de Globalcaja" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Cajasiete">
-        <img src="https://www.google.com/s2/favicons?domain=cajasiete.com&sz=128" alt="Logotipo de Cajasiete" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Banca March">
-        <img src="https://www.google.com/s2/favicons?domain=bancamarch.es&sz=128" alt="Logotipo de Banca March" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
-      <div class="bank-logo" role="listitem" aria-label="Arquia Banca">
-        <img src="https://www.google.com/s2/favicons?domain=arquia.com&sz=128" alt="Logotipo de Arquia Banca" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">
-      </div>
+    <section class="xteca-banks" aria-label="Entidades financieras" id="entidades">
+      <div class="xteca-banks-inner">
+        <div class="xteca-banks-track-wrap">
+          <div class="xteca-banks-track">
+            <div class="xteca-bank-logo"><img src="assets/bancos/ing.svg" alt="ING" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/deutsche-bank.svg" alt="Deutsche Bank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/santander.svg" alt="Santander" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banc-sabadell.svg" alt="Banc Sabadell" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/globalcaja.svg" alt="Globalcaja" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/eurocaja-rural.svg" alt="Eurocaja Rural" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/bbva.svg" alt="BBVA" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/caixabank.svg" alt="CaixaBank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/openbank.svg" alt="openbank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banco-pichincha.svg" alt="Banco Pichincha" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/laboral-kutxa.svg" alt="LABORAL Kutxa" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/kutxabank.svg" alt="kutxabank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/unicaja.svg" alt="Unicaja" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/ibercaja.svg" alt="Ibercaja" loading="eager" decoding="async"></div>
+          </div>
+          <div class="xteca-banks-track" aria-hidden="true">
+            <div class="xteca-bank-logo"><img src="assets/bancos/ing.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/deutsche-bank.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/santander.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banc-sabadell.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/globalcaja.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/eurocaja-rural.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/bbva.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/caixabank.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/openbank.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banco-pichincha.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/laboral-kutxa.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/kutxabank.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/unicaja.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/ibercaja.svg" alt="" loading="eager" decoding="async"></div>
           </div>
         </div>
-        <p class="bank-strip-note">Entidades colaboradoras con XTeca</p>
-        <p class="bank-strip-legal">La financiación y las condiciones dependen del análisis de cada operación y de la aprobación de la entidad correspondiente.</p>
+        <p class="xteca-banks-caption">Entidades colaboradoras con XTeca</p>
       </div>
     </section>
 
@@ -322,7 +223,7 @@
           <p>Cada operación tiene sus particularidades. Por eso doy importancia al análisis, a la comunicación clara y al seguimiento de cada paso, desde el primer estudio hasta la firma.</p>
           <div class="founder-signature">
             <span class="founder-signature-mark" aria-hidden="true">X</span>
-            <span><strong>Xavi Picazo</strong><small>Atención personal · Financiación hipotecaria</small></span>
+            <span><strong>Al frente de XTeca</strong><small>Atención personal · Financiación hipotecaria</small></span>
           </div>
           <a class="text-link blue-link" href="#contacto">Hablemos de tu proyecto <span>→</span></a>
         </div>
