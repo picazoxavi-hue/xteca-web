@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B1F3B">
-  <meta name="description" content="XTeca. Acompañamiento y soluciones de financiación inmobiliaria. Cuéntanos tu proyecto y solicita un primer contacto.">
+  <meta name="description" content="XTeca: especialistas en financiación hipotecaria, operaciones de hasta el 100% y soluciones adaptadas a cada proyecto. Estudia tu hipoteca con nosotros.">
   <title>XTeca | The Best Hipoteca</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +35,25 @@
     .founder-signature small{display:block;margin-top:.2rem;color:var(--muted,#667085);font-size:.8rem}
     @media(max-width:760px){.founder-section{padding:4rem 1.25rem}.founder-grid{grid-template-columns:1fr;gap:2rem}.founder-photo{order:0}.founder-copy{order:1}.founder-photo img{aspect-ratio:4/3}}
 
+
+    /* Hero XTeca: vivienda como protagonista */
+    .hero{position:relative;isolation:isolate;overflow:hidden;min-height:650px;background:#0B1F3B;color:#fff}
+    .hero-photo{position:absolute;z-index:-2;inset:0 0 0 auto;width:62%;background-image:url('xteca-hero-vivienda.webp');background-size:cover;background-position:center 48%;}
+    .hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#0B1F3B 0%,#0B1F3B 34%,rgba(11,31,59,.96) 43%,rgba(11,31,59,.62) 57%,rgba(11,31,59,.08) 78%,rgba(11,31,59,.02) 100%)}
+    .hero-grid{position:relative;display:block;max-width:1200px;margin:0 auto;padding:clamp(4.5rem,8vw,7rem) 0 2.5rem}
+    .hero-copy{width:min(58%,660px);position:relative;z-index:1}
+    .hero-copy h1{max-width:680px}
+    .hero-lead{max-width:590px}
+    .hero-benefits{display:grid;gap:.85rem;margin:1.55rem 0 1.65rem;max-width:590px}
+    .hero-benefit{display:flex;align-items:center;gap:.85rem;color:#fff;font-size:clamp(.96rem,1.35vw,1.12rem);line-height:1.35}
+    .hero-benefit-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid rgba(112,177,242,.85);border-radius:11px;background:rgba(30,95,175,.32);color:#fff;font-size:1.35rem}
+    .hero-benefit strong{color:#8fc2ff}
+    .hero-disclaimer{margin:.8rem 0 0;color:rgba(255,255,255,.66);font-size:.72rem;line-height:1.5;max-width:570px}
+    .hero-note{margin-top:1.3rem}
+    .hero-art{display:none!important}
+    .hero-bottom{position:relative;max-width:1200px;margin:0 auto}
+    @media(max-width:900px){.hero{min-height:unset}.hero-photo{width:70%;opacity:.65}.hero:before{background:linear-gradient(90deg,#0B1F3B 0%,rgba(11,31,59,.97) 42%,rgba(11,31,59,.72) 70%,rgba(11,31,59,.28) 100%)}.hero-grid{padding:4.5rem 1.5rem 2rem}.hero-copy{width:min(78%,650px)}.hero-bottom{margin:0 1.5rem}}
+    @media(max-width:600px){.hero-photo{inset:auto 0 0;width:100%;height:44%;opacity:.55;background-position:center}.hero:before{background:linear-gradient(180deg,#0B1F3B 0%,#0B1F3B 48%,rgba(11,31,59,.88) 67%,rgba(11,31,59,.35) 100%)}.hero-grid{padding:3.5rem 1.25rem 2rem}.hero-copy{width:100%}.hero-benefit{font-size:.94rem}.hero-bottom{margin:0 1.25rem}}
   </style>
 
 </head>
@@ -55,26 +74,22 @@
 
   <main>
     <section class="hero" id="inicio">
+      <div class="hero-photo" role="img" aria-label="Vivienda contemporánea con jardín y una familia llegando a su nuevo hogar"></div>
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> FINANCIACIÓN INMOBILIARIA</p>
           <h1>Tu próximo hogar.<br><em>Una estrategia</em><br>bien estudiada.</h1>
           <p class="hero-lead">Analizamos tu situación y te acompañamos para que puedas tomar decisiones de financiación con más claridad y confianza.</p>
+          <div class="hero-benefits">
+            <div class="hero-benefit"><span class="hero-benefit-icon" aria-hidden="true">⌂</span><span>Especialistas en operaciones de <strong>hasta el 100% de financiación y sin ahorros.</strong></span></div>
+            <div class="hero-benefit"><span class="hero-benefit-icon" aria-hidden="true">◇</span><span>Buscamos las mejores condiciones para cumplir <strong>tus proyectos y sueños.</strong></span></div>
+          </div>
           <div class="hero-actions">
             <a class="button button-primary" href="#contacto">Quiero estudiar mi hipoteca <span>→</span></a>
             <a class="text-link" href="#proceso">Descubre cómo trabajamos</a>
           </div>
           <div class="hero-note"><span class="note-icon">✓</span> Atención cercana · Análisis personalizado · Acompañamiento</div>
-        </div>
-        <div class="hero-art" aria-label="Composición gráfica corporativa XTeca">
-          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-          <div class="art-panel">
-            <div class="art-top"><span>XTeca</span><span class="art-dot"></span></div>
-            <div class="art-x"><i></i><b></b></div>
-            <p>THE BEST<br><strong>HIPOTECA</strong></p>
-            <div class="art-bottom"><span>ESTRATEGIA</span><span>CONFIANZA</span><span>FUTURO</span></div>
-          </div>
-          <div class="floating-tag"><span class="tag-check">✓</span><span><b>Tu proyecto</b><small>Empieza con una conversación</small></span></div>
+          <p class="hero-disclaimer">Cada operación está sujeta al estudio de viabilidad y a la aprobación de la entidad financiera. La financiación del 100% no está garantizada.</p>
         </div>
       </div>
       <div class="hero-bottom"><span>XTeca</span><span>THE BEST HIPOTECA</span><span>01 — FINANCIACIÓN CON CRITERIO</span></div>
