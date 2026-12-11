@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F3B">
+  <meta name="description" content="XTeca: especialistas en financiación hipotecaria, operaciones de hasta el 100% y soluciones adaptadas a cada proyecto. Estudia tu hipoteca con nosotros.">
+  <title>XTeca | The Best Hipoteca</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Pie corporativo XTeca inspirado en la referencia aportada */
+    .xteca-trust{background:#f5f7fa;color:#0B1F3B;padding:2rem 5vw;border-top:1px solid rgba(11,31,59,.08)}
+    .xteca-trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(2rem,7vw,6rem);min-height:100px}
+    .xteca-trust-item{display:flex;align-items:center;gap:.8rem;min-height:62px}
+    .xteca-register{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.12rem;padding-left:1rem;border-left:3px solid #1E5FAF}
+    .xteca-register-name{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:#64748b;font-weight:700}
+    .xteca-register strong{font:700 1.12rem Manrope,sans-serif;color:#0B1F3B}
+    .xteca-register>span:last-child{font-size:.82rem;color:#526174}
+    .xteca-register b{color:#1E5FAF}
+    .xteca-bde-logo{display:block;width:min(315px,42vw);height:auto;max-height:80px;object-fit:contain;background:#fff}
+    .xteca-register{flex-direction:column;align-items:flex-start;gap:.45rem}
+    .xteca-register-number{font-size:.76rem;color:#526174;letter-spacing:.02em}
+    .xteca-register-number strong{color:#0B1F3B}
+    .xteca-trust-separator{height:54px;width:1px;background:rgba(11,31,59,.18)}
+    .xteca-data img{display:block;flex:0 0 auto}
+    .xteca-data span{display:grid;gap:.25rem}
+    .xteca-data strong{font:700 .95rem Manrope,sans-serif;color:#0B1F3B}
+    .xteca-data small{max-width:270px;color:#64748b;line-height:1.45;font-size:.78rem}
+    .xteca-footer{background:#0B1F3B;color:#eaf2fb;padding:3.2rem max(5vw,calc((100vw - 1400px)/2)) 1.35rem}
+    .xteca-footer-main{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(280px,1.5fr) minmax(150px,.65fr) minmax(240px,.9fr);gap:clamp(2rem,6vw,6rem);padding-bottom:2.5rem}
+    .xteca-footer-brand{display:inline-flex;align-items:center;gap:.65rem;color:#fff;text-decoration:none;font:800 1.8rem Manrope,sans-serif}
+    .xteca-footer-brand img{width:38px;height:38px;object-fit:contain}
+    .xteca-footer-tagline{margin:.35rem 0 1.2rem 3.05rem;color:#83b8f1;font-size:.65rem;letter-spacing:.2em;font-weight:700}
+    .xteca-footer-brandcol p{max-width:440px;margin:0;color:#d0dceb;line-height:1.65;font-size:.94rem}
+    .xteca-footer-values{display:flex;align-items:center;gap:.7rem;margin-top:1.35rem;color:#8fb9e7;font-size:.65rem;letter-spacing:.15em;font-weight:700}
+    .xteca-footer-values i{width:3px;height:3px;border-radius:50%;background:#4b91d7}
+    .xteca-footer h2{margin:.3rem 0 1.25rem;color:#fff;font:700 1.05rem Manrope,sans-serif}
+    .xteca-footer-nav,.xteca-footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+    .xteca-footer-nav a,.xteca-footer-contact a,.xteca-footer-location{color:#d0dceb;text-decoration:none;font-size:.92rem;line-height:1.45;transition:color .2s}
+    .xteca-footer-nav a:hover,.xteca-footer-contact a:hover,.xteca-footer-bottom a:hover{color:#83b8f1}
+    .xteca-footer-contact h2 span,.xteca-footer-contact a span,.xteca-footer-location span{display:inline-block;width:1.55rem;color:#83b8f1;font-size:1.1rem}
+    .xteca-footer-bottom{max-width:1400px;margin:0 auto;padding-top:1.25rem;border-top:1px solid rgba(218,234,250,.35);display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+    .xteca-footer-bottom small{color:#c3d2e3;font-size:.8rem}
+    .xteca-footer-bottom nav{display:flex;flex-wrap:wrap;gap:clamp(.8rem,2vw,1.8rem)}
+    .xteca-footer-bottom a{color:#d0dceb;text-decoration:none;font-size:.8rem}
+    .xteca-footer-disclaimer{max-width:1400px;margin:1.15rem auto 0;color:#9eb2c9;font-size:.7rem;line-height:1.55}
+    @media(max-width:760px){.xteca-trust{padding:1.6rem 1.25rem}.xteca-trust-inner{flex-direction:column;align-items:flex-start;gap:1.25rem}.xteca-trust-separator{height:1px;width:100%}.xteca-bde-logo{width:min(315px,85vw);max-height:76px}.xteca-footer{padding:2.6rem 1.25rem 1.2rem}.xteca-footer-main{grid-template-columns:1fr;gap:2.2rem;padding-bottom:2rem}.xteca-footer-bottom{align-items:flex-start;flex-direction:column;gap:1rem}.xteca-footer-bottom nav{gap:.8rem 1.2rem}.xteca-footer-disclaimer{font-size:.68rem}}
+
+    /* Accesos directos de contacto: WhatsApp y llamada */
+    .xteca-quick-contact{position:fixed;right:24px;bottom:24px;z-index:1000;display:flex;flex-direction:column;gap:10px}
+    .xteca-quick-contact a{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:50px;padding:.78rem 1.15rem;border-radius:999px;color:#fff;text-decoration:none;font:700 .9rem Manrope,sans-serif;box-shadow:0 8px 24px rgba(4,17,36,.22);transition:transform .2s,box-shadow .2s}
+    .xteca-quick-contact a:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(4,17,36,.28)}
+    .xteca-quick-contact a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .xteca-quick-whatsapp{background:#168a50}
+    .xteca-quick-call{background:#1E5FAF}
+    .xteca-quick-contact svg{width:21px;height:21px;flex:0 0 21px;fill:currentColor}
+    @media(max-width:600px){.xteca-quick-contact{right:12px;bottom:12px;gap:8px}.xteca-quick-contact a{min-height:46px;padding:.68rem .95rem;font-size:.82rem}.xteca-quick-contact svg{width:19px;height:19px;flex-basis:19px}}
+  
+/* Carrusel local de entidades financieras XTeca */
+.xteca-banks{background:#fff;padding:2.1rem 0 1.65rem;border-top:1px solid rgba(11,31,59,.07);border-bottom:1px solid rgba(11,31,59,.07);overflow:hidden}
+.xteca-banks-inner{max-width:1240px;margin:0 auto;padding:0 24px}
+.xteca-banks-track-wrap{overflow:hidden;position:relative;display:flex;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.xteca-banks-track{display:flex;align-items:center;width:max-content;gap:clamp(2rem,4vw,4.2rem);animation:xteca-bank-scroll 46s linear infinite;flex-shrink:0}
+.xteca-banks-track:hover{animation-play-state:paused}
+.xteca-bank-logo{width:180px;height:68px;display:flex;align-items:center;justify-content:center;flex:0 0 180px}
+.xteca-bank-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.xteca-banks-caption{text-align:center;margin:1.15rem 0 0;color:#0B1F3B;font:700 .82rem Manrope,sans-serif;letter-spacing:.08em}
+@keyframes xteca-bank-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.xteca-banks-track{animation:none;flex-wrap:wrap;width:100%;justify-content:center}.xteca-banks-track-wrap{mask-image:none}}
+@media(max-width:600px){.xteca-banks{padding:1.5rem 0 1.2rem}.xteca-bank-logo{width:145px;height:56px;flex-basis:145px}.xteca-banks-track{gap:1.8rem}.xteca-banks-caption{font-size:.72rem}}
+</style>
+
+
+  <style>
+    .form-intro{margin:0 0 1.25rem;color:var(--muted,#667085);line-height:1.6}
+    .operation-fields{margin:1rem 0;padding:1.1rem;border:1px solid rgba(30,95,175,.22);border-radius:14px;background:rgba(30,95,175,.045)}
+    .operation-fields h3{margin:0 0 1rem;color:var(--navy,#0B1F3B);font:700 1rem Manrope,sans-serif}
+    .operation-fields[hidden]{display:none}
+    .form-divider{margin:1.5rem 0 1rem;padding-bottom:.7rem;border-bottom:1px solid rgba(11,31,59,.14);font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--blue,#1E5FAF)}
+    .lead-form label a{color:var(--blue,#1E5FAF);text-decoration:underline}
+    .lead-form input:disabled{opacity:.55;cursor:not-allowed}
+
+    /* Perfil profesional XTeca */
+    .founder-section{padding:clamp(4rem,8vw,7rem) max(5vw,calc((100vw - 1200px)/2));background:#f5f7fa}
+    .founder-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(2rem,5vw,5rem);align-items:center;max-width:1200px;margin:0 auto}
+    .founder-photo{margin:0;overflow:hidden;border-radius:18px;background:#e8edf3;box-shadow:0 22px 55px rgba(11,31,59,.13)}
+    .founder-photo img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;object-position:center}
+    .founder-copy h2{margin:.8rem 0 1.25rem;color:var(--navy,#0B1F3B);font:800 clamp(2rem,4vw,3.35rem)/1.12 Manrope,sans-serif;letter-spacing:-.04em}
+    .founder-copy h2 em{color:var(--blue,#1E5FAF);font-style:normal}
+    .founder-copy p{color:var(--muted,#667085);line-height:1.75;margin:0 0 1rem}
+    .founder-signature{display:flex;align-items:center;gap:.8rem;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(11,31,59,.13)}
+    .founder-signature-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--navy,#0B1F3B);color:white;font:800 1.1rem Manrope,sans-serif}
+    .founder-signature strong{display:block;color:var(--navy,#0B1F3B);font:700 .95rem Manrope,sans-serif}
+    .founder-signature small{display:block;margin-top:.2rem;color:var(--muted,#667085);font-size:.8rem}
+    @media(max-width:760px){.founder-section{padding:4rem 1.25rem}.founder-grid{grid-template-columns:1fr;gap:2rem}.founder-photo{order:0}.founder-copy{order:1}.founder-photo img{aspect-ratio:4/3}}
+
+
+    /* Hero XTeca: vivienda como protagonista */
+    .hero{position:relative;isolation:isolate;overflow:hidden;min-height:650px;background:#0B1F3B;color:#fff}
+    .hero-photo{position:absolute;z-index:-2;inset:0 0 0 auto;width:62%;background-image:url('xteca-hero-vivienda.webp');background-size:cover;background-position:center 48%;}
+    .hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#0B1F3B 0%,#0B1F3B 34%,rgba(11,31,59,.96) 43%,rgba(11,31,59,.62) 57%,rgba(11,31,59,.08) 78%,rgba(11,31,59,.02) 100%)}
+    .hero-grid{position:relative;display:block;max-width:1200px;margin:0 auto;padding:clamp(4.5rem,8vw,7rem) 0 2.5rem}
+    .hero-copy{width:min(58%,660px);position:relative;z-index:1}
+    .hero-copy h1{max-width:680px}
+    .hero-lead{max-width:590px}
+    .hero-benefits{display:grid;gap:.85rem;margin:1.55rem 0 1.65rem;max-width:590px}
+    .hero-benefit{display:flex;align-items:center;gap:.85rem;color:#fff;font-size:clamp(.96rem,1.35vw,1.12rem);line-height:1.35}
+    .hero-benefit-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid rgba(112,177,242,.85);border-radius:11px;background:rgba(30,95,175,.32);color:#fff;font-size:1.35rem}
+    .hero-benefit strong{color:#8fc2ff}
+    .hero-disclaimer{margin:.8rem 0 0;color:rgba(255,255,255,.66);font-size:.72rem;line-height:1.5;max-width:570px}
+    .hero-note{margin-top:1.3rem}
+    .hero-art{display:none!important}
+    .hero-bottom{position:relative;max-width:1200px;margin:0 auto}
+    @media(max-width:900px){.hero{min-height:unset}.hero-photo{width:70%;opacity:.65}.hero:before{background:linear-gradient(90deg,#0B1F3B 0%,rgba(11,31,59,.97) 42%,rgba(11,31,59,.72) 70%,rgba(11,31,59,.28) 100%)}.hero-grid{padding:4.5rem 1.5rem 2rem}.hero-copy{width:min(78%,650px)}.hero-bottom{margin:0 1.5rem}}
+    @media(max-width:600px){.hero-photo{inset:auto 0 0;width:100%;height:44%;opacity:.55;background-position:center}.hero:before{background:linear-gradient(180deg,#0B1F3B 0%,#0B1F3B 48%,rgba(11,31,59,.88) 67%,rgba(11,31,59,.35) 100%)}.hero-grid{padding:3.5rem 1.25rem 2rem}.hero-copy{width:100%}.hero-benefit{font-size:.94rem}.hero-bottom{margin:0 1.25rem}}
+  </style>
+
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="XTeca, inicio">
+      <img src="assets/xteca-mark.svg" alt="" class="brand-mark">
+      <span>XTeca</span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#fundador">Quién soy</a>
+      <a class="nav-cta" href="#contacto">Solicitar estudio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-photo" role="img" aria-label="Vivienda contemporánea con jardín y una familia llegando a su nuevo hogar"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> FINANCIACIÓN INMOBILIARIA</p>
+          <h1>Tu próximo hogar.<br><em>Una estrategia</em><br>bien estudiada.</h1>
+          <p class="hero-lead">Analizamos tu situación y te acompañamos para que puedas tomar decisiones de financiación con más claridad y confianza.</p>
+          <div class="hero-benefits">
+            <div class="hero-benefit"><span class="hero-benefit-icon" aria-hidden="true">⌂</span><span>Especialistas en operaciones de <strong>hasta el 100% de financiación y sin ahorros.</strong></span></div>
+            <div class="hero-benefit"><span class="hero-benefit-icon" aria-hidden="true">◇</span><span>Buscamos las mejores condiciones para cumplir <strong>tus proyectos y sueños.</strong></span></div>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contacto">Quiero estudiar mi hipoteca <span>→</span></a>
+            <a class="text-link" href="#proceso">Descubre cómo trabajamos</a>
+          </div>
+          <div class="hero-note"><span class="note-icon">✓</span> Atención cercana · Análisis personalizado · Acompañamiento</div>
+          <p class="hero-disclaimer">Cada operación está sujeta al estudio de viabilidad y a la aprobación de la entidad financiera. La financiación del 100% no está garantizada.</p>
+        </div>
+      </div>
+      <div class="hero-bottom"><span>XTeca</span><span>THE BEST HIPOTECA</span><span>01 — FINANCIACIÓN CON CRITERIO</span></div>
+    </section>
+
+
+    <section class="xteca-banks" aria-label="Entidades financieras" id="entidades">
+      <div class="xteca-banks-inner">
+        <div class="xteca-banks-track-wrap">
+          <div class="xteca-banks-track">
+            <div class="xteca-bank-logo"><img src="assets/bancos/ing.svg" alt="ING" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/deutsche-bank.svg" alt="Deutsche Bank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/santander.svg" alt="Santander" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banc-sabadell.svg" alt="Banc Sabadell" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/globalcaja.svg" alt="Globalcaja" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/eurocaja-rural.svg" alt="Eurocaja Rural" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/bbva.svg" alt="BBVA" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/caixabank.svg" alt="CaixaBank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/openbank.svg" alt="openbank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banco-pichincha.svg" alt="Banco Pichincha" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/laboral-kutxa.svg" alt="LABORAL Kutxa" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/kutxabank.svg" alt="kutxabank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/unicaja.svg" alt="Unicaja" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/ibercaja.svg" alt="Ibercaja" loading="eager" decoding="async"></div>
+          </div>
+          <div class="xteca-banks-track" aria-hidden="true">
+            <div class="xteca-bank-logo"><img src="assets/bancos/ing.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/deutsche-bank.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/santander.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banc-sabadell.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/globalcaja.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/eurocaja-rural.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/bbva.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/caixabank.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/openbank.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banco-pichincha.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/laboral-kutxa.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/kutxabank.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/unicaja.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/ibercaja.svg" alt="" loading="eager" decoding="async"></div>
+          </div>
+        </div>
+        <p class="xteca-banks-caption">Entidades colaboradoras con XTeca</p>
+      </div>
+    </section>
+
+    <section class="intro section" id="nosotros">
+      <div class="section-kicker">01 / QUIÉNES SOMOS</div>
+      <div class="intro-content">
+        <h2>Las decisiones importantes merecen <em>un buen acompañamiento.</em></h2>
+        <div><p>En XTeca ponemos el foco en entender tu proyecto, estudiar tu perfil y ayudarte a valorar las alternativas de financiación disponibles.</p><p>Un trato directo, explicaciones claras y seguimiento durante el proceso.</p><a class="text-link blue-link" href="#contacto">Hablemos de tu proyecto <span>→</span></a></div>
+      </div>
+    </section>
+
+
+    <section class="founder-section" id="fundador" aria-labelledby="founder-title">
+      <div class="founder-grid">
+        <figure class="founder-photo">
+          <img src="xteca-retrato-principal.webp"
+               alt="Xavier, fundador de XTeca, en su espacio de trabajo"
+               loading="lazy" decoding="async" width="1672" height="941">
+        </figure>
+        <div class="founder-copy">
+          <div class="section-kicker">02 / QUIÉN ESTÁ DETRÁS DE XTECA</div>
+          <h2 id="founder-title">Un trato directo.<br><em>Una persona detrás de cada operación.</em></h2>
+          <p>En XTeca encontrarás un acompañamiento cercano y profesional durante todo el proceso hipotecario. Mi trabajo empieza por escuchar tu situación, entender qué necesitas y estudiar contigo las alternativas disponibles.</p>
+          <p>Cada operación tiene sus particularidades. Por eso doy importancia al análisis, a la comunicación clara y al seguimiento de cada paso, desde el primer estudio hasta la firma.</p>
+          <div class="founder-signature">
+            <span class="founder-signature-mark" aria-hidden="true">X</span>
+            <span><strong>Al frente de XTeca</strong><small>Atención personal · Financiación hipotecaria</small></span>
+          </div>
+          <a class="text-link blue-link" href="#contacto">Hablemos de tu proyecto <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section" id="servicios">
+      <div class="section-kicker">02 / QUÉ PODEMOS ESTUDIAR</div>
+      <div class="section-heading"><h2>Soluciones pensadas<br>para tu <em>proyecto.</em></h2><p>Cada operación es distinta. El primer paso es conocer tus necesidades y circunstancias.</p></div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-number">01</div><div class="service-icon">⌂</div><h3>Compra de vivienda</h3><p>Estudio de financiación para la compra de tu primera vivienda o de una nueva propiedad.</p><a href="#contacto" aria-label="Consultar compra de vivienda">↗</a></article>
+        <article class="service-card"><div class="service-number">02</div><div class="service-icon">↗</div><h3>Perfiles autónomos</h3><p>Analizamos ingresos, actividad y documentación para entender las opciones de financiación.</p><a href="#contacto" aria-label="Consultar financiación para autónomos">↗</a></article>
+        <article class="service-card"><div class="service-number">03</div><div class="service-icon">⌁</div><h3>Cambio de vivienda</h3><p>Valoramos contigo las necesidades financieras de una nueva etapa residencial.</p><a href="#contacto" aria-label="Consultar cambio de vivienda">↗</a></article>
+        <article class="service-card"><div class="service-number">04</div><div class="service-icon">＋</div><h3>Otras operaciones</h3><p>Cuéntanos tu situación. Revisaremos si podemos ayudarte y cuál sería el siguiente paso.</p><a href="#contacto" aria-label="Consultar otras operaciones">↗</a></article>
+      </div>
+    </section>
+
+    <section class="process section" id="proceso">
+      <div class="section-kicker">03 / CÓMO TRABAJAMOS</div>
+      <div class="process-layout"><h2>Un proceso claro.<br><em>Paso a paso.</em></h2>
+        <div class="steps">
+          <div class="step"><span>01</span><div><h3>Nos cuentas tu proyecto</h3><p>Recibimos tu solicitud y contactamos contigo para conocer lo que necesitas.</p></div></div>
+          <div class="step"><span>02</span><div><h3>Estudiamos tu perfil</h3><p>Revisamos la información necesaria y analizamos posibles alternativas.</p></div></div>
+          <div class="step"><span>03</span><div><h3>Valoramos opciones</h3><p>Te explicamos las vías que podrían encajar y sus condiciones relevantes.</p></div></div>
+          <div class="step"><span>04</span><div><h3>Te acompañamos</h3><p>Si decides avanzar, hacemos seguimiento de los siguientes pasos de la operación.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contacto">
+      <div class="contact-intro">
+        <div class="section-kicker light-kicker">04 / EMPECEMOS</div>
+        <h2>Tu proyecto merece<br>una buena <em>conversación.</em></h2>
+        <p>Déjanos tus datos y una breve descripción. El equipo de XTeca se pondrá en contacto contigo.</p>
+        <div class="contact-detail"><span>EMAIL</span><a href="mailto:admin@xteca.es">admin@xteca.es</a></div>
+        <div class="contact-detail"><span>WEB</span><a href="https://www.xteca.es">www.xteca.es</a></div>
+      </div>
+      <form class="lead-form" action="https://script.google.com/macros/s/AKfycbyfzwRvfV7G0pZLNYmKkCNvSa8pqhUQFi8XGrpgmIP67wLyA63gjl2aZKNey1dBHLcFbA/exec" method="POST">
+        <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
+
+        <div class="form-title"><span>SOLICITA TU ESTUDIO HIPOTECARIO</span><small>* Campos obligatorios</small></div>
+        <p class="form-intro">Selecciona tu operación y cuéntanos los datos básicos. Revisaremos tu solicitud y contactaremos contigo.</p>
+
+        <label>¿Qué operación necesitas? *
+          <select name="tipo_de_operacion" id="tipoOperacion" required>
+            <option value="">Selecciona una operación</option>
+            <option value="Compra">Compra de vivienda</option>
+            <option value="Inversion">Inversión inmobiliaria</option>
+            <option value="Subrogacion">Subrogación o cambio de banco</option>
+            <option value="Refinanciacion">Refinanciación o reunificación</option>
+          </select>
+        </label>
+
+        <div class="operation-fields" id="camposCompra" hidden>
+          <h3>Datos de la compra</h3>
+          <div class="form-row">
+            <label>Precio de compra estimado (€) *<input name="compra_precio" data-required="true" type="number" min="0" step="1000" placeholder="Ej. 250000"></label>
+            <label>¿Es vivienda habitual?<select name="compra_vivienda_habitual"><option value="">Selecciona</option><option>Sí</option><option>No, segunda residencia</option></select></label>
+          </div>
+          <label>¿La vivienda está elegida o reservada?<select name="compra_estado"><option value="">Selecciona</option><option>Estoy buscando</option><option>Ya he encontrado vivienda</option><option>He firmado reserva o arras</option></select></label>
+        </div>
+
+        <div class="operation-fields" id="camposInversion" hidden>
+          <h3>Datos de la inversión</h3>
+          <div class="form-row">
+            <label>Precio de compra estimado (€) *<input name="inversion_precio" data-required="true" type="number" min="0" step="1000" placeholder="Ej. 180000"></label>
+            <label>Finalidad de la inversión<select name="inversion_finalidad"><option value="">Selecciona</option><option>Alquiler residencial</option><option>Alquiler turístico</option><option>Reforma y posterior venta</option><option>Otra inversión</option></select></label>
+          </div>
+          <label>¿Tienes experiencia como inversor?<select name="inversion_experiencia"><option value="">Selecciona</option><option>Sí</option><option>No, sería mi primera inversión</option></select></label>
+        </div>
+
+        <div class="operation-fields" id="camposSubrogacion" hidden>
+          <h3>Datos de tu hipoteca actual</h3>
+          <div class="form-row">
+            <label>Banco actual<input name="subrogacion_banco" placeholder="Entidad bancaria"></label>
+            <label>Capital pendiente aproximado (€) *<input name="subrogacion_capital" data-required="true" type="number" min="0" step="1000" placeholder="Ej. 150000"></label>
+          </div>
+          <div class="form-row">
+            <label>Cuota mensual actual (€)<input name="subrogacion_cuota" type="number" min="0" step="10" placeholder="Ej. 850"></label>
+            <label>Años pendientes<input name="subrogacion_plazo" type="number" min="0" max="50" step="1" placeholder="Ej. 22"></label>
+          </div>
+        </div>
+
+        <div class="operation-fields" id="camposRefinanciacion" hidden>
+          <h3>Datos de la refinanciación</h3>
+          <div class="form-row">
+            <label>Capital hipotecario pendiente (€)<input name="refinanciacion_hipoteca" type="number" min="0" step="1000" placeholder="Si tienes hipoteca"></label>
+            <label>Importe adicional que necesitas (€)<input name="refinanciacion_liquidez" type="number" min="0" step="1000" placeholder="Si necesitas liquidez"></label>
+          </div>
+          <label>¿Qué necesitas refinanciar?<select name="refinanciacion_objetivo"><option value="">Selecciona</option><option>Mejorar condiciones de mi hipoteca</option><option>Reunificar préstamos y deudas</option><option>Obtener liquidez</option><option>Otra finalidad</option></select></label>
+        </div>
+
+        <div class="form-divider"><span>DATOS PERSONALES Y FINANCIEROS</span></div>
+        <div class="form-row">
+          <label>Nombre y apellidos *<input name="nombre" autocomplete="name" required placeholder="Cómo te llamas"></label>
+          <label>Teléfono *<input name="telefono" type="tel" autocomplete="tel" required placeholder="Tu teléfono de contacto"></label>
+        </div>
+        <label>Correo electrónico *<input name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></label>
+        <div class="form-row">
+          <label>Situación laboral *
+            <select name="situacion_laboral" required>
+              <option value="">Selecciona una opción</option>
+              <option>Indefinido</option><option>Funcionario</option><option>Temporal</option><option>Pensionista</option><option>Autónomo</option>
+            </select>
+          </label>
+          <label>Ingresos netos mensuales (€) *<input name="ingresos_netos_mensuales" type="number" min="0" step="50" required placeholder="Ej. 3000"></label>
+        </div>
+        <div class="form-row">
+          <label>¿Tienes otros préstamos u obligaciones? *
+            <select name="otros_prestamos" id="otrosPrestamos" required><option value="">Selecciona</option><option value="No">No</option><option value="Si">Sí</option></select>
+          </label>
+          <label>Cuota mensual total de otros préstamos (€)<input name="cuota_otros_prestamos" id="cuotaOtros" type="number" min="0" step="10" placeholder="Ej. 350" disabled></label>
+        </div>
+        <div class="form-row">
+          <label><span id="labelProvincia">Provincia de compra</span> *<select name="provincia" required>
+            <option value="">Selecciona provincia</option>
+            <option>Álava</option><option>Albacete</option><option>Alicante</option><option>Almería</option><option>Asturias</option><option>Ávila</option><option>Badajoz</option><option>Barcelona</option><option>Burgos</option><option>Cáceres</option><option>Cádiz</option><option>Cantabria</option><option>Castellón</option><option>Ciudad Real</option><option>Córdoba</option><option>Cuenca</option><option>Girona</option><option>Granada</option><option>Guadalajara</option><option>Gipuzkoa</option><option>Huelva</option><option>Huesca</option><option>Illes Balears</option><option>Jaén</option><option>La Coruña</option><option>La Rioja</option><option>Las Palmas</option><option>León</option><option>Lleida</option><option>Lugo</option><option>Madrid</option><option>Málaga</option><option>Murcia</option><option>Navarra</option><option>Ourense</option><option>Palencia</option><option>Pontevedra</option><option>Salamanca</option><option>Santa Cruz de Tenerife</option><option>Segovia</option><option>Sevilla</option><option>Soria</option><option>Tarragona</option><option>Teruel</option><option>Toledo</option><option>Valencia</option><option>Valladolid</option><option>Bizkaia</option><option>Zamora</option><option>Zaragoza</option><option>Ceuta</option><option>Melilla</option>
+          </select></label>
+          <label>Ahorro o inversión de capital prevista (€) *<input name="ahorro_capital_previsto" type="number" min="0" step="500" required placeholder="Ej. 50000"></label>
+        </div>
+        <label>Información adicional (opcional)<textarea name="mensaje" rows="3" placeholder="Cuéntanos cualquier detalle relevante de tu operación."></textarea></label>
+
+        <label class="consent"><input type="checkbox" name="consentimiento" value="Acepto la política de privacidad y el tratamiento de mis datos para gestionar esta solicitud" required><span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y consiento el tratamiento de mis datos para gestionar y responder a mi solicitud. *</span></label>
+        <p class="privacy-hint">En esta fase solo solicitamos información inicial. No adjuntes DNI, nóminas, declaraciones fiscales ni extractos bancarios.</p>
+        <button class="button button-primary form-submit" type="submit">Enviar solicitud <span>→</span></button>
+        <p class="form-footnote">El envío de esta solicitud no implica aprobación ni concesión de financiación.</p>
+      </form>
+    </section>
+  </main>
+
+  <section class="xteca-trust" aria-label="Información de registro y protección de datos">
+    <div class="xteca-trust-inner">
+      <div class="xteca-trust-item xteca-register">
+        <img class="xteca-bde-logo" src="xteca-logo-banco-espana.webp" alt="Banco de España · Eurosistema" width="315" height="160" loading="lazy">
+        <span class="xteca-register-number">Registro de intermediarios: <strong>D472</strong></span>
+      </div>
+      <div class="xteca-trust-separator" aria-hidden="true"></div>
+      <div class="xteca-trust-item xteca-data">
+        <img src="xteca-proteccion-datos.svg" alt="" width="54" height="54" loading="lazy">
+        <span><strong>Protección de datos</strong><small>Información y tratamiento conforme a la normativa aplicable</small></span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="xteca-footer">
+    <div class="xteca-footer-main">
+      <div class="xteca-footer-brandcol">
+        <a class="xteca-footer-brand" href="#inicio" aria-label="XTeca, volver al inicio"><img src="assets/xteca-mark.svg" alt=""><span>XTeca</span></a>
+        <div class="xteca-footer-tagline">THE BEST HIPOTECA</div>
+        <p>Especialistas en intermediación hipotecaria. Estudiamos tu operación y te acompañamos para encontrar soluciones de financiación adaptadas a tu proyecto, con transparencia y cercanía.</p>
+        <div class="xteca-footer-values"><span>ESTRATEGIA</span><i></i><span>CONFIANZA</span><i></i><span>FUTURO</span></div>
+      </div>
+      <nav class="xteca-footer-nav" aria-label="Enlaces de XTeca">
+        <h2>XTeca</h2>
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#fundador">Quién soy</a>
+        <a href="#contacto">Solicitar estudio</a>
+      </nav>
+      <div class="xteca-footer-contact">
+        <h2><span aria-hidden="true">⌕</span> Contacto</h2>
+        <a href="mailto:admin@xteca.es"><span aria-hidden="true">✉</span> admin@xteca.es</a>
+        <a href="https://wa.me/34644921579" target="_blank" rel="noopener"><span aria-hidden="true">◉</span> +34 644 921 579</a>
+        <span class="xteca-footer-location"><span aria-hidden="true">⌖</span> Barcelona y área metropolitana</span>
+      </div>
+    </div>
+    <div class="xteca-footer-bottom">
+      <small>© <span id="year"></span> XTeca. Todos los derechos reservados.</small>
+      <nav aria-label="Información legal">
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="cookies.html">Política de cookies</a>
+      </nav>
+    </div>
+    <p class="xteca-footer-disclaimer">XTeca actúa como intermediario de crédito inmobiliario. La concesión, importe y condiciones de cualquier financiación corresponden exclusivamente a la entidad prestamista y están sujetos a su análisis y aprobación.</p>
+  </footer>
+  <script src="script.js"></script>
+
+  <script>
+    (() => {
+      const operation = document.getElementById('tipoOperacion');
+      const groups = {
+        Compra: document.getElementById('camposCompra'),
+        Inversion: document.getElementById('camposInversion'),
+        Subrogacion: document.getElementById('camposSubrogacion'),
+        Refinanciacion: document.getElementById('camposRefinanciacion')
+      };
+      const provinceLabel = document.getElementById('labelProvincia');
+      const loans = document.getElementById('otrosPrestamos');
+      const loanPayment = document.getElementById('cuotaOtros');
+
+      function updateOperation() {
+        Object.entries(groups).forEach(([key, element]) => {
+          const active = operation.value === key;
+          element.hidden = !active;
+          element.querySelectorAll('input, select, textarea').forEach(field => {
+            field.required = active && field.dataset.required === 'true';
+          });
+        });
+        provinceLabel.textContent = operation.value === 'Compra' || operation.value === 'Inversion'
+          ? 'Provincia de compra' : 'Provincia del inmueble';
+      }
+      operation.addEventListener('change', updateOperation);
+      loans.addEventListener('change', () => {
+        loanPayment.disabled = loans.value !== 'Si';
+        if (loanPayment.disabled) loanPayment.value = '';
+      });
+      updateOperation();
+    })();
+  </script>
+
+
+
+
+  <div class="xteca-quick-contact" aria-label="Contacto directo con XTeca">
+    <a class="xteca-quick-whatsapp" href="https://wa.me/34644921579?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20hipoteca." target="_blank" rel="noopener noreferrer" aria-label="Escribir a XTeca por WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.34.15 11.92c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.19-1.24-6.19-3.48-8.43ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.45-9.9 9.91-9.9a9.84 9.84 0 0 1 7.01 2.9 9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.9-9.92 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="xteca-quick-call" href="tel:+34644921579" aria-label="Llamar a XTeca al +34 644 921 579">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.19 2.45.56 3.57a1 1 0 0 1-.25 1.02l-2.19 2.2Z"/></svg>
+      <span>Llamar</span>
+    </a>
+  </div>
+</body>
+</html>
