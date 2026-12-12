@@ -99,6 +99,47 @@
     @media(max-width:900px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.service-grid{grid-template-columns:1fr}}
 
+
+    /* Blog y noticias XTeca */
+    .xteca-blog-home{padding:clamp(3.5rem,7vw,6rem) max(5vw,calc((100vw - 1200px)/2));background:#f5f7fa}
+    .xteca-blog-home-inner{max-width:1200px;margin:0 auto}
+    .xteca-blog-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
+    .xteca-blog-head h2{margin:.65rem 0 0;color:#0B1F3B;font:800 clamp(2rem,4vw,3rem)/1.12 Manrope,sans-serif;letter-spacing:-.04em}
+    .xteca-blog-head h2 em{color:#1E5FAF;font-style:normal}
+    .xteca-blog-head p{max-width:460px;color:#667085;line-height:1.65;margin:.7rem 0 0}
+    .xteca-blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+    .xteca-blog-card{display:flex;flex-direction:column;min-height:260px;padding:1.5rem;background:#fff;border:1px solid rgba(11,31,59,.09);border-radius:16px;box-shadow:0 10px 28px rgba(11,31,59,.045)}
+    .xteca-blog-tag{color:#1E5FAF;font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .xteca-blog-card h3{margin:.9rem 0 .7rem;color:#0B1F3B;font:700 1.18rem/1.35 Manrope,sans-serif}
+    .xteca-blog-card p{margin:0;color:#667085;line-height:1.65;font-size:.92rem}
+    .xteca-blog-card a{margin-top:auto;padding-top:1.2rem;color:#1E5FAF;text-decoration:none;font-weight:700;font-size:.9rem}
+    .xteca-blog-card a:hover{text-decoration:underline}
+    .xteca-blog-all{display:inline-flex;margin-top:1.6rem;color:#1E5FAF;text-decoration:none;font-weight:700}
+    .xteca-blog-page{max-width:1120px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px}
+    .xteca-blog-page .blog-eyebrow{color:#1E5FAF;font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .xteca-blog-page h1{max-width:850px;margin:.8rem 0 1rem;color:#0B1F3B;font:800 clamp(2.3rem,5vw,4rem)/1.08 Manrope,sans-serif;letter-spacing:-.045em}
+    .xteca-blog-page .blog-intro{max-width:760px;color:#667085;font-size:1.1rem;line-height:1.7}
+    .xteca-blog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
+    .xteca-blog-list article{padding:1.6rem;border:1px solid rgba(11,31,59,.1);border-radius:16px;background:#fff}
+    .xteca-blog-list h2{margin:.7rem 0;color:#0B1F3B;font:700 1.35rem/1.3 Manrope,sans-serif}
+    .xteca-blog-list p{color:#667085;line-height:1.65}
+    .xteca-blog-list a,.xteca-article a{color:#1E5FAF}
+    .xteca-article{max-width:850px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px;color:#344054}
+    .xteca-article h1{color:#0B1F3B;font:800 clamp(2.2rem,5vw,3.7rem)/1.1 Manrope,sans-serif;letter-spacing:-.04em;margin:.8rem 0 1.2rem}
+    .xteca-article h2{margin:2.4rem 0 .8rem;color:#0B1F3B;font:700 1.55rem/1.25 Manrope,sans-serif}
+    .xteca-article h3{color:#0B1F3B;font:700 1.12rem Manrope,sans-serif}
+    .xteca-article p,.xteca-article li{font-size:1.02rem;line-height:1.8}
+    .xteca-article li{margin:.45rem 0}
+    .xteca-article .article-lead{font-size:1.2rem;color:#526174;line-height:1.7}
+    .xteca-article .article-note{padding:1.1rem 1.25rem;border-left:4px solid #1E5FAF;background:#f2f6fb;border-radius:0 10px 10px 0;color:#344054}
+    .xteca-article .article-cta{margin:2.5rem 0;padding:1.7rem;border-radius:16px;background:#0B1F3B;color:#fff}
+    .xteca-article .article-cta h2{margin-top:0;color:#fff}
+    .xteca-article .article-cta p{color:#d0dceb}
+    .xteca-article .article-cta a{display:inline-block;margin-top:.5rem;padding:.85rem 1.1rem;border-radius:8px;background:#1E5FAF;color:white;text-decoration:none;font-weight:700}
+    .xteca-blog-breadcrumb{margin-bottom:1.5rem;font-size:.88rem;color:#667085}
+    .xteca-blog-breadcrumb a{color:#1E5FAF}
+    @media(max-width:760px){.xteca-blog-head{display:block}.xteca-blog-grid,.xteca-blog-list{grid-template-columns:1fr}.xteca-blog-card{min-height:unset}}
+
 </style>
 
 
@@ -172,6 +213,7 @@
       <a href="#servicios">Servicios</a>
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#fundador">Quién soy</a>
+      <a href="blog.html">Blogs y Noticias</a>
       <a class="nav-cta" href="#contacto">Solicitar estudio</a>
     </nav>
   </header>
@@ -282,6 +324,41 @@
         <article class="service-card"><div class="service-number">06</div><div class="service-icon">⌂</div><h3>Segunda residencia e inversión</h3><p>Financiación para adquirir una segunda vivienda o estudiar proyectos de inversión inmobiliaria.</p><a class="service-card-link" href="hipotecas-segunda-residencia-inversion.html">Descubrir esta hipoteca <span>↗</span></a></article>
         <article class="service-card"><div class="service-number">07</div><div class="service-icon">⌁</div><h3>Operaciones hipotecarias especiales</h3><p>Analizamos operaciones complejas que requieren un estudio específico y una estrategia adaptada.</p><a class="service-card-link" href="operaciones-hipotecarias-especiales.html">Descubrir esta hipoteca <span>↗</span></a></article>
         <article class="service-card"><div class="service-number">08</div><div class="service-icon">⇄</div><h3>Mejora y cambio de hipoteca</h3><p>Revisamos tu hipoteca actual para valorar alternativas de mejora de condiciones o cambio de entidad.</p><a class="service-card-link" href="mejora-cambio-hipoteca.html">Descubrir esta hipoteca <span>↗</span></a></article>
+      </div>
+    </section>
+
+
+    <section class="xteca-blog-home" id="blog" aria-labelledby="blog-home-title">
+      <div class="xteca-blog-home-inner">
+        <div class="xteca-blog-head">
+          <div>
+            <div class="section-kicker">ACTUALIDAD Y CONOCIMIENTO</div>
+            <h2 id="blog-home-title">Blogs y <em>Noticias.</em></h2>
+            <p>Información clara para entender mejor la financiación hipotecaria, preparar tu operación y tomar decisiones con criterio.</p>
+          </div>
+          <a class="text-link blue-link" href="blog.html">Ver todos los artículos <span>→</span></a>
+        </div>
+        <div class="xteca-blog-grid">
+          <article class="xteca-blog-card">
+            <span class="xteca-blog-tag">Financiación · Guía</span>
+            <h3>Cómo conseguir una hipoteca al 100 % sin ahorros</h3>
+            <p>Qué estudia el banco, qué perfiles pueden tener opciones y qué aspectos conviene preparar antes de solicitar financiación.</p>
+            <a href="como-conseguir-hipoteca-100-sin-ahorros.html">Leer artículo <span>↗</span></a>
+          </article>
+          <article class="xteca-blog-card">
+            <span class="xteca-blog-tag">Planificación</span>
+            <h3>Prepara tu perfil antes de buscar hipoteca</h3>
+            <p>Una visión general de los ingresos, gastos, deudas y documentación que conviene tener ordenados.</p>
+            <a href="blog.html">Próximamente <span>→</span></a>
+          </article>
+          <article class="xteca-blog-card">
+            <span class="xteca-blog-tag">Mercado hipotecario</span>
+            <h3>Qué debes comparar al valorar una oferta hipotecaria</h3>
+            <p>Tipo de interés, vinculaciones, comisiones y coste total: claves para leer una propuesta con perspectiva.</p>
+            <a href="blog.html">Próximamente <span>→</span></a>
+          </article>
+        </div>
+        <a class="xteca-blog-all" href="blog.html">Explorar el blog de XTeca →</a>
       </div>
     </section>
 
@@ -425,6 +502,7 @@
         <a href="#servicios">Servicios</a>
         <a href="#proceso">Cómo trabajamos</a>
         <a href="#fundador">Quién soy</a>
+        <a href="blog.html">Blogs y Noticias</a>
         <a href="#contacto">Solicitar estudio</a>
       </nav>
       <div class="xteca-footer-contact">
