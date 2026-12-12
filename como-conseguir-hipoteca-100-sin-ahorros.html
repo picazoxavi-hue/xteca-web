@@ -1,0 +1,190 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B1F3B">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+    /* Blog y noticias XTeca */
+    .xteca-blog-home{padding:clamp(3.5rem,7vw,6rem) max(5vw,calc((100vw - 1200px)/2));background:#f5f7fa}
+    .xteca-blog-home-inner{max-width:1200px;margin:0 auto}
+    .xteca-blog-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
+    .xteca-blog-head h2{margin:.65rem 0 0;color:#0B1F3B;font:800 clamp(2rem,4vw,3rem)/1.12 Manrope,sans-serif;letter-spacing:-.04em}
+    .xteca-blog-head h2 em{color:#1E5FAF;font-style:normal}
+    .xteca-blog-head p{max-width:460px;color:#667085;line-height:1.65;margin:.7rem 0 0}
+    .xteca-blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+    .xteca-blog-card{display:flex;flex-direction:column;min-height:260px;padding:1.5rem;background:#fff;border:1px solid rgba(11,31,59,.09);border-radius:16px;box-shadow:0 10px 28px rgba(11,31,59,.045)}
+    .xteca-blog-tag{color:#1E5FAF;font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .xteca-blog-card h3{margin:.9rem 0 .7rem;color:#0B1F3B;font:700 1.18rem/1.35 Manrope,sans-serif}
+    .xteca-blog-card p{margin:0;color:#667085;line-height:1.65;font-size:.92rem}
+    .xteca-blog-card a{margin-top:auto;padding-top:1.2rem;color:#1E5FAF;text-decoration:none;font-weight:700;font-size:.9rem}
+    .xteca-blog-card a:hover{text-decoration:underline}
+    .xteca-blog-all{display:inline-flex;margin-top:1.6rem;color:#1E5FAF;text-decoration:none;font-weight:700}
+    .xteca-blog-page{max-width:1120px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px}
+    .xteca-blog-page .blog-eyebrow{color:#1E5FAF;font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .xteca-blog-page h1{max-width:850px;margin:.8rem 0 1rem;color:#0B1F3B;font:800 clamp(2.3rem,5vw,4rem)/1.08 Manrope,sans-serif;letter-spacing:-.045em}
+    .xteca-blog-page .blog-intro{max-width:760px;color:#667085;font-size:1.1rem;line-height:1.7}
+    .xteca-blog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
+    .xteca-blog-list article{padding:1.6rem;border:1px solid rgba(11,31,59,.1);border-radius:16px;background:#fff}
+    .xteca-blog-list h2{margin:.7rem 0;color:#0B1F3B;font:700 1.35rem/1.3 Manrope,sans-serif}
+    .xteca-blog-list p{color:#667085;line-height:1.65}
+    .xteca-blog-list a,.xteca-article a{color:#1E5FAF}
+    .xteca-article{max-width:850px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px;color:#344054}
+    .xteca-article h1{color:#0B1F3B;font:800 clamp(2.2rem,5vw,3.7rem)/1.1 Manrope,sans-serif;letter-spacing:-.04em;margin:.8rem 0 1.2rem}
+    .xteca-article h2{margin:2.4rem 0 .8rem;color:#0B1F3B;font:700 1.55rem/1.25 Manrope,sans-serif}
+    .xteca-article h3{color:#0B1F3B;font:700 1.12rem Manrope,sans-serif}
+    .xteca-article p,.xteca-article li{font-size:1.02rem;line-height:1.8}
+    .xteca-article li{margin:.45rem 0}
+    .xteca-article .article-lead{font-size:1.2rem;color:#526174;line-height:1.7}
+    .xteca-article .article-note{padding:1.1rem 1.25rem;border-left:4px solid #1E5FAF;background:#f2f6fb;border-radius:0 10px 10px 0;color:#344054}
+    .xteca-article .article-cta{margin:2.5rem 0;padding:1.7rem;border-radius:16px;background:#0B1F3B;color:#fff}
+    .xteca-article .article-cta h2{margin-top:0;color:#fff}
+    .xteca-article .article-cta p{color:#d0dceb}
+    .xteca-article .article-cta a{display:inline-block;margin-top:.5rem;padding:.85rem 1.1rem;border-radius:8px;background:#1E5FAF;color:white;text-decoration:none;font-weight:700}
+    .xteca-blog-breadcrumb{margin-bottom:1.5rem;font-size:.88rem;color:#667085}
+    .xteca-blog-breadcrumb a{color:#1E5FAF}
+    @media(max-width:760px){.xteca-blog-head{display:block}.xteca-blog-grid,.xteca-blog-list{grid-template-columns:1fr}.xteca-blog-card{min-height:unset}}
+
+.xteca-blog-page{min-height:55vh}
+.xteca-quick-contact{position:fixed;right:24px;bottom:24px;z-index:1000;display:flex;flex-direction:column;gap:10px}
+.xteca-quick-contact a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;text-decoration:none;font-weight:800;box-shadow:0 8px 24px rgba(4,17,36,.22)}
+.xteca-quick-whatsapp{background:#168a50}.xteca-quick-call{background:#1E5FAF}
+@media(max-width:600px){.xteca-quick-contact{right:12px;bottom:12px}.xteca-quick-contact a{width:42px;height:42px}}
+
+.xteca-footer{background:#0B1F3B;color:#eaf2fb;padding:3.2rem max(5vw,calc((100vw - 1400px)/2)) 1.35rem}
+.xteca-footer-main{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(280px,1.5fr) minmax(150px,.65fr) minmax(240px,.9fr);gap:clamp(2rem,6vw,6rem);padding-bottom:2.5rem}
+.xteca-footer-brand{display:inline-flex;align-items:center;gap:.65rem;color:#fff;text-decoration:none;font:800 1.8rem Manrope,sans-serif}
+.xteca-footer-brand img{width:38px;height:38px;object-fit:contain}
+.xteca-footer-tagline{margin:.35rem 0 1.2rem 3.05rem;color:#83b8f1;font-size:.65rem;letter-spacing:.2em;font-weight:700}
+.xteca-footer-brandcol p{max-width:440px;margin:0;color:#d0dceb;line-height:1.65;font-size:.94rem}
+.xteca-footer-values{display:flex;align-items:center;gap:.7rem;margin-top:1.35rem;color:#8fb9e7;font-size:.65rem;letter-spacing:.15em;font-weight:700}
+.xteca-footer-values i{width:3px;height:3px;border-radius:50%;background:#4b91d7}
+.xteca-footer h2{margin:.3rem 0 1.25rem;color:#fff;font:700 1.05rem Manrope,sans-serif}
+.xteca-footer-nav,.xteca-footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+.xteca-footer-nav a,.xteca-footer-contact a,.xteca-footer-location{color:#d0dceb;text-decoration:none;font-size:.92rem;line-height:1.45}
+.xteca-footer-bottom{max-width:1400px;margin:0 auto;padding-top:1.25rem;border-top:1px solid rgba(218,234,250,.35);display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.xteca-footer-bottom small{color:#c3d2e3;font-size:.8rem}
+.xteca-footer-bottom nav{display:flex;flex-wrap:wrap;gap:clamp(.8rem,2vw,1.8rem)}
+.xteca-footer-bottom a{color:#d0dceb;text-decoration:none;font-size:.8rem}
+.xteca-footer-disclaimer{max-width:1400px;margin:1.15rem auto 0;color:#9eb2c9;font-size:.7rem;line-height:1.55}
+.nav-dropdown{position:relative;display:inline-flex;align-items:center}
+.nav-dropdown summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;color:inherit;font:inherit}
+.nav-dropdown summary::-webkit-details-marker{display:none}
+.nav-dropdown summary:after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.nav-dropdown[open] summary:after{transform:rotate(225deg) translate(-1px,-1px)}
+.nav-dropdown-menu{position:absolute;top:calc(100% + 15px);left:0;z-index:1100;min-width:290px;padding:.55rem;background:#fff;border:1px solid rgba(11,31,59,.1);border-radius:13px;box-shadow:0 18px 42px rgba(11,31,59,.16);display:grid;gap:2px}
+.nav-dropdown-menu a{display:block;padding:.72rem .85rem;border-radius:8px;color:#0B1F3B;text-decoration:none;font-size:.88rem;line-height:1.35;white-space:normal}
+@media(max-width:900px){.nav-dropdown{display:block;width:100%}.nav-dropdown summary{width:100%;justify-content:space-between;padding:.7rem 0}.nav-dropdown-menu{position:static;min-width:0;width:100%;margin:.15rem 0 .65rem;padding:.35rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);box-shadow:none;border-radius:10px}.nav-dropdown-menu a{color:inherit;padding:.68rem .75rem}}
+@media(max-width:760px){.xteca-footer{padding:2.6rem 1.25rem 1.2rem}.xteca-footer-main{grid-template-columns:1fr;gap:2.2rem;padding-bottom:2rem}.xteca-footer-bottom{align-items:flex-start;flex-direction:column;gap:1rem}.xteca-footer-bottom nav{gap:.8rem 1.2rem}}
+</style>
+<title>Cómo conseguir una hipoteca al 100 % sin ahorros | XTeca</title>
+<meta name="description" content="¿Es posible conseguir una hipoteca al 100 % sin ahorros? Conoce qué estudia el banco, qué perfiles pueden tener opciones y cómo preparar tu operación.">
+<link rel="canonical" href="https://www.xteca.es/como-conseguir-hipoteca-100-sin-ahorros.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Cómo conseguir una hipoteca al 100 % sin ahorros | XTeca"><meta property="og:description" content="Opciones, requisitos y aspectos que analiza el banco para financiar hasta el 100 % del precio de compra."><meta property="og:url" content="https://www.xteca.es/como-conseguir-hipoteca-100-sin-ahorros.html">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo conseguir una hipoteca al 100 % sin ahorros: opciones y requisitos", "description": "Guía sobre financiación hipotecaria de hasta el 100 % del precio de compra, análisis bancario y preparación de la operación.", "author": {"@type": "Organization", "name": "XTeca"}, "publisher": {"@type": "Organization", "name": "XTeca", "url": "https://www.xteca.es"}, "mainEntityOfPage": "https://www.xteca.es/como-conseguir-hipoteca-100-sin-ahorros.html", "datePublished": "2026-12-12", "dateModified": "2026-12-12"}</script>
+</head><body><header class="site-header">
+  <a class="brand" href="index.html#inicio" aria-label="XTeca, inicio"><img src="assets/xteca-mark.svg" alt="" class="brand-mark"><span>XTeca</span></a>
+  <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav class="nav" aria-label="Navegación principal">
+    <details class="nav-dropdown"><summary>Tipos de Hipoteca</summary><div class="nav-dropdown-menu">
+      <a href="hipoteca-100-sin-ahorros.html">01 · Hipoteca 100% sin ahorros</a>
+      <a href="hipoteca-100-mas-gastos.html">02 · Hipoteca 100% + gastos</a>
+      <a href="hipoteca-joven.html">03 · Hipoteca joven</a>
+      <a href="hipotecas-funcionarios.html">04 · Hipotecas para funcionarios</a>
+      <a href="hipotecas-autonomos-pymes-sociedades.html">05 · Hipotecas para autónomos, pymes y sociedades</a>
+      <a href="hipotecas-segunda-residencia-inversion.html">06 · Hipotecas para segunda residencia e inversión</a>
+      <a href="operaciones-hipotecarias-especiales.html">07 · Operaciones hipotecarias especiales</a>
+      <a href="mejora-cambio-hipoteca.html">08 · Mejora y cambio de hipoteca</a>
+    </div></details>
+    <a href="simulador-hipoteca.html">Simulador</a><a href="index.html#servicios">Servicios</a>
+    <a href="blog.html" aria-current="page">Blogs y Noticias</a><a class="nav-cta" href="index.html#contacto">Solicitar estudio</a>
+  </nav>
+</header>
+<main class="xteca-article">
+  <div class="xteca-blog-breadcrumb"><a href="index.html">Inicio</a> / <a href="blog.html">Blogs y Noticias</a> / Hipoteca 100 %</div>
+  <span class="blog-eyebrow">GUÍA HIPOTECARIA · FINANCIACIÓN</span>
+  <h1>Cómo conseguir una hipoteca al 100 % sin ahorros: opciones y requisitos</h1>
+  <p class="article-lead">Comprar una vivienda sin disponer del ahorro habitual para la entrada puede parecer complicado. Aunque la financiación de hasta el 100 % del precio no es la opción estándar, existen operaciones en las que puede estudiarse. La clave está en el perfil económico, la vivienda y las garantías que puedan respaldar la solicitud.</p>
+  <p><small>Lectura orientativa · XTeca</small></p>
+
+  <h2>¿Qué significa una hipoteca al 100 %?</h2>
+  <p>Cuando se habla de una hipoteca al 100 %, normalmente se hace referencia a financiar hasta el 100 % del precio de compraventa de la vivienda. No significa necesariamente que el banco cubra también impuestos, notaría, registro, gestoría, tasación u otros gastos asociados a la operación.</p>
+  <p>Por eso es importante distinguir entre financiar el precio de compra y conseguir una financiación que incluya además parte de los gastos. Son escenarios diferentes y cada entidad aplica sus propios criterios.</p>
+  <div class="article-note"><strong>Importante:</strong> una financiación del 100 % no está garantizada. La concesión y el importe dependen del análisis de solvencia, de la tasación, de las políticas de riesgo de la entidad y de las características concretas de la operación.</div>
+
+  <h2>¿Es posible comprar una vivienda sin tener ahorrado el 20 %?</h2>
+  <p>En muchas operaciones habituales, las entidades no financian la totalidad del precio de compra. Por eso, el comprador suele necesitar fondos propios para cubrir una parte del precio y los gastos. Sin embargo, algunas situaciones pueden permitir estudiar porcentajes de financiación superiores a los habituales.</p>
+  <p>No existe una fórmula universal. La viabilidad debe analizarse caso por caso y no basta con tener ingresos elevados o un contrato estable: el banco también valora el conjunto de compromisos financieros y el valor de la garantía.</p>
+
+  <h2>¿Qué perfiles pueden tener opciones?</h2>
+  <ul>
+    <li><strong>Personas con ingresos estables:</strong> una trayectoria laboral sólida y capacidad de ahorro demostrable pueden ayudar a acreditar solvencia.</li>
+    <li><strong>Funcionarios y empleados públicos:</strong> la estabilidad laboral puede ser un elemento favorable, aunque no supone aprobación automática.</li>
+    <li><strong>Jóvenes compradores:</strong> determinados programas públicos o acuerdos específicos pueden contemplar garantías adicionales, según la comunidad autónoma y los requisitos vigentes.</li>
+    <li><strong>Autónomos y empresarios:</strong> pueden estudiarse operaciones con ingresos suficientes y documentación consistente que permita entender la evolución de la actividad.</li>
+    <li><strong>Operaciones con garantías adicionales:</strong> en ciertos casos, la existencia de garantías o avalistas puede ser relevante, siempre que la entidad lo admita y se valoren sus riesgos.</li>
+  </ul>
+
+  <h2>¿Qué analiza el banco antes de conceder el 100 %?</h2>
+  <p>La entidad prestamista debe valorar la capacidad del solicitante para afrontar las cuotas y el riesgo global de la operación. Entre otros elementos, puede revisar:</p>
+  <ul>
+    <li><strong>Ingresos:</strong> importe, regularidad, procedencia y perspectivas de continuidad.</li>
+    <li><strong>Estabilidad laboral o profesional:</strong> antigüedad, tipo de contrato o evolución de la actividad en el caso de autónomos.</li>
+    <li><strong>Deudas y compromisos:</strong> préstamos, tarjetas, cuotas y otras obligaciones periódicas.</li>
+    <li><strong>Historial crediticio:</strong> comportamiento de pago y riesgos registrados.</li>
+    <li><strong>Vivienda y tasación:</strong> características del inmueble y valoración realizada por una sociedad de tasación homologada.</li>
+    <li><strong>Ahorros y patrimonio:</strong> recursos disponibles, capacidad de afrontar gastos y margen financiero.</li>
+    <li><strong>Garantías:</strong> cuando existan, su naturaleza, suficiencia y aceptación por parte de la entidad.</li>
+  </ul>
+
+  <h2>¿Qué documentación conviene preparar?</h2>
+  <p>La documentación concreta depende de la situación personal y de los requisitos de cada banco. Como punto de partida, suelen solicitarse documentos que permitan acreditar identidad, ingresos, empleo o actividad, deudas y situación patrimonial.</p>
+  <ul>
+    <li>Documento de identidad y datos personales.</li>
+    <li>Últimas nóminas y vida laboral, si trabajas por cuenta ajena.</li>
+    <li>Declaraciones fiscales y documentación contable, si eres autónomo o empresario.</li>
+    <li>Información sobre préstamos y otras cuotas vigentes.</li>
+    <li>Datos de la vivienda y documentación de la compraventa, cuando ya esté identificada.</li>
+    <li>Información sobre ahorros, patrimonio o garantías adicionales, si procede.</li>
+  </ul>
+  <p>Es recomendable compartir documentación financiera únicamente mediante canales seguros y cuando sea necesaria para el estudio.</p>
+
+  <h2>¿Hipoteca al 100 % y hipoteca al 100 % más gastos son lo mismo?</h2>
+  <p>No. La primera expresión suele referirse al precio de compra. La segunda implica estudiar si, además, puede financiarse parte o la totalidad de los gastos asociados. Esto último es más excepcional y depende de la política de riesgo de la entidad, del perfil del solicitante y de la estructura de la operación.</p>
+  <p>Puedes conocer el servicio de <a href="hipoteca-100-sin-ahorros.html">hipoteca 100 % sin ahorros</a> y el de <a href="hipoteca-100-mas-gastos.html">hipoteca 100 % más gastos</a>.</p>
+
+  <h2>Cómo puede ayudarte XTeca</h2>
+  <p>En XTeca estudiamos las características de cada operación para valorar qué alternativas de financiación podrían encajar con el proyecto y el perfil del solicitante. El análisis inicial permite identificar fortalezas, aspectos que conviene preparar y posibles vías a explorar.</p>
+  <p>El estudio inicial es gratuito. Si la operación avanza, las condiciones de contratación y los honorarios aplicables se informan previamente. La decisión final de conceder financiación corresponde siempre a la entidad prestamista.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  <h3>¿Puedo conseguir una hipoteca al 100 % si no tengo ahorros?</h3>
+  <p>Puede estudiarse en determinados casos, pero no existe aprobación automática. La entidad valorará la solvencia, la vivienda, la tasación y las garantías disponibles.</p>
+  <h3>¿El 100 % incluye impuestos y gastos de compraventa?</h3>
+  <p>No necesariamente. La financiación del precio y la financiación de los gastos son conceptos distintos. Debe confirmarse qué conceptos contempla cada propuesta.</p>
+  <h3>¿Tener un contrato indefinido garantiza que me concedan el 100 %?</h3>
+  <p>No. La estabilidad laboral es solo uno de los factores. También se analizan ingresos, deudas, capacidad de pago, tasación y riesgo global.</p>
+  <h3>¿La tasación puede influir en el importe financiado?</h3>
+  <p>Sí. La entidad puede tener en cuenta el valor de tasación y compararlo con el precio de compra, aplicando sus propios criterios de financiación.</p>
+
+  <div class="article-cta"><h2>¿Quieres saber si tu operación puede encajar?</h2><p>Cuéntanos tu situación y estudiaremos las posibles alternativas de financiación.</p><a href="index.html#contacto">Solicitar estudio hipotecario</a></div>
+  <p><a href="blog.html">← Volver a Blogs y Noticias</a></p>
+  <p><small>Contenido informativo y general, actualizado a diciembre de 2026. No constituye una oferta de financiación, una aprobación bancaria ni asesoramiento jurídico o financiero individual. Las condiciones y requisitos pueden variar según la entidad y la normativa aplicable.</small></p>
+</main><footer class="xteca-footer">
+  <div class="xteca-footer-main">
+    <div class="xteca-footer-brandcol"><a class="xteca-footer-brand" href="index.html#inicio"><img src="assets/xteca-mark.svg" alt=""><span>XTeca</span></a>
+      <div class="xteca-footer-tagline">THE BEST HIPOTECA</div>
+      <p>Especialistas en intermediación hipotecaria. Estudiamos tu operación y te acompañamos para encontrar soluciones de financiación adaptadas a tu proyecto, con transparencia y cercanía.</p>
+      <div class="xteca-footer-values"><span>ESTRATEGIA</span><i></i><span>CONFIANZA</span><i></i><span>FUTURO</span></div>
+    </div>
+    <nav class="xteca-footer-nav" aria-label="Enlaces de XTeca"><h2>XTeca</h2><a href="index.html#servicios">Servicios</a><a href="index.html#proceso">Cómo trabajamos</a><a href="blog.html">Blogs y Noticias</a><a href="index.html#contacto">Solicitar estudio</a></nav>
+    <div class="xteca-footer-contact"><h2>Contacto</h2><a href="mailto:admin@xteca.es">✉ admin@xteca.es</a><a href="https://wa.me/34644921579" target="_blank" rel="noopener">◉ +34 644 921 579</a><span class="xteca-footer-location">Barcelona y área metropolitana</span></div>
+  </div>
+  <div class="xteca-footer-bottom"><small>© 2026 XTeca. Todos los derechos reservados.</small><nav aria-label="Información legal"><a href="privacidad.html">Política de privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="cookies.html">Política de cookies</a></nav></div>
+  <p class="xteca-footer-disclaimer">XTeca actúa como intermediario de crédito inmobiliario. La concesión, importe y condiciones de cualquier financiación corresponden exclusivamente a la entidad prestamista y están sujetos a su análisis y aprobación.</p>
+</footer>
+<div class="xteca-quick-contact" aria-label="Contacto directo con XTeca">
+  <a class="xteca-quick-whatsapp" href="https://wa.me/34644921579?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20hipoteca." target="_blank" rel="noopener noreferrer" aria-label="Escribir a XTeca por WhatsApp">WA</a>
+  <a class="xteca-quick-call" href="tel:+34644921579" aria-label="Llamar a XTeca">☎</a>
+</div>
+<script src="script.js"></script></body></html>
