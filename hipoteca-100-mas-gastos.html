@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F3B">
+  <meta name="description" content="Hipoteca 100% + gastos con XTeca. Estudiamos si tu perfil y la operación permiten financiar el precio de compra y parte o la totalidad de los gastos iniciales. Solicita un estudio inicial gratuito.">
+  <title>Hipoteca 100% + gastos | XTeca – The Best Hipoteca</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root{--x-navy:#0B1F3B;--x-blue:#1E5FAF;--x-pale:#f3f6fa;--x-text:#526174}
+    .detail-hero{background:linear-gradient(112deg,#0B1F3B 0%,#123b69 66%,#1E5FAF 100%);color:#fff;padding:clamp(4rem,8vw,7rem) max(5vw,calc((100vw - 1200px)/2)) 4.5rem;position:relative;overflow:hidden}
+    .detail-hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-100px;top:-190px;box-shadow:0 0 0 48px rgba(255,255,255,.035),0 0 0 96px rgba(255,255,255,.025)}
+    .detail-hero-inner{max-width:1200px;margin:auto;position:relative;z-index:1}
+    .detail-eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:800;color:#9bcaff;text-transform:uppercase}
+    .detail-hero h1{font:800 clamp(2.5rem,6vw,4.7rem)/1.04 Manrope,sans-serif;letter-spacing:-.045em;max-width:850px;margin:1.1rem 0}
+    .detail-hero p{font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.7;color:#e0eaf6;max-width:760px}
+    .detail-actions{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap;margin-top:2rem}
+    .detail-back{color:#e1efff;text-decoration:none;font-weight:600}
+    .detail-wrap{max-width:1200px;margin:0 auto;padding:clamp(3rem,6vw,5rem) 24px}
+    .detail-intro{display:grid;grid-template-columns:1fr .8fr;gap:3rem;align-items:start}
+    .detail-kicker{color:var(--x-blue);font-size:.7rem;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+    .detail-wrap h2{font:800 clamp(1.8rem,3.5vw,2.7rem)/1.12 Manrope,sans-serif;letter-spacing:-.035em;color:var(--x-navy);margin:.7rem 0 1rem}
+    .detail-wrap h2 em{font-style:normal;color:var(--x-blue)}
+    .detail-wrap p{color:var(--x-text);line-height:1.75}
+    .detail-note{background:var(--x-pale);border-left:3px solid var(--x-blue);padding:1.4rem 1.5rem;border-radius:0 12px 12px 0}
+    .detail-note strong{font:700 1rem Manrope,sans-serif;color:var(--x-navy)}
+    .detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:3rem}
+    .detail-panel{padding:clamp(1.4rem,3vw,2.2rem);border:1px solid rgba(11,31,59,.1);border-radius:16px;background:#fff;box-shadow:0 12px 35px rgba(11,31,59,.045)}
+    .detail-panel ul{padding-left:1.2rem;margin:1.2rem 0 0;color:var(--x-text);line-height:1.8}
+    .detail-panel li{padding-left:.2rem;margin:.5rem 0}
+    .detail-process{background:var(--x-pale)}
+    .detail-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.8rem}
+    .detail-step{background:#fff;border-radius:14px;padding:1.25rem;border:1px solid rgba(11,31,59,.07)}
+    .detail-step b{color:var(--x-blue);font:800 .78rem Manrope,sans-serif;letter-spacing:.1em}
+    .detail-step h3{color:var(--x-navy);font:700 1rem Manrope,sans-serif;margin:.65rem 0}
+    .detail-step p{font-size:.9rem;margin:0}
+    .faq-list{max-width:900px;margin:1.5rem auto 0}
+    .faq-item{border-bottom:1px solid rgba(11,31,59,.14);padding:1.1rem 0}
+    .faq-item summary{cursor:pointer;color:var(--x-navy);font:700 1rem Manrope,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+    .faq-item summary:after{content:'+';color:var(--x-blue);font-size:1.4rem;line-height:1}
+    .faq-item[open] summary:after{content:'−'}
+    .faq-item p{max-width:820px;margin:.8rem 0 0}
+    .detail-cta{background:#0B1F3B;color:#fff;text-align:center;padding:clamp(3rem,6vw,5rem) 24px}
+    .detail-cta h2{color:#fff;font:800 clamp(2rem,4vw,3rem)/1.12 Manrope,sans-serif;margin:0 auto 1rem;max-width:760px}
+    .detail-cta p{color:#d5e3f3;max-width:680px;margin:0 auto 1.6rem;line-height:1.7}
+    .detail-cta .button{display:inline-flex}
+    .detail-footer{background:#0B1F3B;color:#d0dceb;padding:1.6rem 24px;text-align:center;font-size:.82rem}
+    .detail-footer a{color:#fff;text-decoration:none}
+    .xteca-quick-contact{position:fixed;right:24px;bottom:24px;z-index:1000;display:flex;flex-direction:column;gap:10px}
+    .xteca-quick-contact a{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.7rem 1rem;border-radius:999px;color:#fff;text-decoration:none;font:700 .85rem Manrope,sans-serif;box-shadow:0 8px 24px rgba(4,17,36,.22)}
+    .xteca-quick-whatsapp{background:#168a50}.xteca-quick-call{background:#1E5FAF}
+    @media(max-width:760px){.detail-intro,.detail-columns{grid-template-columns:1fr;gap:1.2rem}.detail-steps{grid-template-columns:1fr 1fr}.detail-hero{padding:3.5rem 1.25rem}.detail-wrap{padding:3rem 1.25rem}}
+    @media(max-width:480px){.detail-steps{grid-template-columns:1fr}.xteca-quick-contact{right:12px;bottom:12px}.xteca-quick-contact a{min-height:43px;padding:.6rem .8rem;font-size:.78rem}}
+  
+    /* Menú persistente de tipos de hipoteca en todas las páginas del catálogo */
+    .nav-dropdown{position:relative;display:inline-flex;align-items:center}
+    .nav-dropdown summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;color:inherit;font:inherit}
+    .nav-dropdown summary::-webkit-details-marker{display:none}
+    .nav-dropdown summary:after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s}
+    .nav-dropdown[open] summary:after{transform:rotate(225deg) translate(-1px,-1px)}
+    .nav-dropdown-menu{position:absolute;top:calc(100% + 15px);left:0;z-index:1100;min-width:310px;max-width:min(420px,90vw);padding:.55rem;background:#fff;border:1px solid rgba(11,31,59,.1);border-radius:13px;box-shadow:0 18px 42px rgba(11,31,59,.16);display:grid;gap:2px}
+    .nav-dropdown-menu a{display:block;padding:.68rem .82rem;border-radius:8px;color:#0B1F3B;text-decoration:none;font-size:.86rem;line-height:1.35;white-space:normal;transition:background .18s,color .18s}
+    .nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#edf4fc;color:#1E5FAF;outline:none}
+    .nav-dropdown summary:focus-visible{outline:2px solid #1E5FAF;outline-offset:5px;border-radius:3px}
+    @media(max-width:900px){.nav-dropdown{display:block;width:100%}.nav-dropdown summary{width:100%;justify-content:space-between;padding:.7rem 0}.nav-dropdown-menu{position:static;min-width:0;max-width:none;width:100%;margin:.15rem 0 .65rem;padding:.35rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);box-shadow:none;border-radius:10px}.nav-dropdown-menu a{color:inherit;padding:.68rem .75rem}.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:rgba(30,95,175,.22);color:inherit}}
+  
+    /* Menú persistente de tipos de hipoteca en todas las páginas del catálogo */
+    .nav-dropdown{position:relative;display:inline-flex;align-items:center}
+    .nav-dropdown summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;color:inherit;font:inherit}
+    .nav-dropdown summary::-webkit-details-marker{display:none}
+    .nav-dropdown summary:after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s}
+    .nav-dropdown[open] summary:after{transform:rotate(225deg) translate(-1px,-1px)}
+    .nav-dropdown-menu{position:absolute;top:calc(100% + 15px);left:0;z-index:1100;min-width:310px;max-width:min(420px,90vw);padding:.55rem;background:#fff;border:1px solid rgba(11,31,59,.1);border-radius:13px;box-shadow:0 18px 42px rgba(11,31,59,.16);display:grid;gap:2px}
+    .nav-dropdown-menu a{display:block;padding:.68rem .82rem;border-radius:8px;color:#0B1F3B;text-decoration:none;font-size:.86rem;line-height:1.35;white-space:normal;transition:background .18s,color .18s}
+    .nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:#edf4fc;color:#1E5FAF;outline:none}
+    .nav-dropdown summary:focus-visible{outline:2px solid #1E5FAF;outline-offset:5px;border-radius:3px}
+    @media(max-width:900px){.nav-dropdown{display:block;width:100%}.nav-dropdown summary{width:100%;justify-content:space-between;padding:.7rem 0}.nav-dropdown-menu{position:static;min-width:0;max-width:none;width:100%;margin:.15rem 0 .65rem;padding:.35rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);box-shadow:none;border-radius:10px}.nav-dropdown-menu a{color:inherit;padding:.68rem .75rem}.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:rgba(30,95,175,.22);color:inherit}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#inicio" aria-label="XTeca, inicio"><img src="assets/xteca-mark.svg" alt="" class="brand-mark"><span>XTeca</span></a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Navegación principal"><details class="nav-dropdown">
+        <summary>Tipos de Hipoteca</summary>
+        <div class="nav-dropdown-menu">
+          <a href="hipoteca-100-sin-ahorros.html">01 · Hipoteca 100% sin ahorros</a>
+          <a href="hipoteca-100-mas-gastos.html">02 · Hipoteca 100% + gastos</a>
+          <a href="hipoteca-joven.html">03 · Hipoteca joven</a>
+          <a href="hipotecas-funcionarios.html">04 · Hipotecas para funcionarios</a>
+          <a href="hipotecas-autonomos-pymes-sociedades.html">05 · Hipotecas para autónomos, pymes y sociedades</a>
+          <a href="hipotecas-segunda-residencia-inversion.html">06 · Hipotecas para segunda residencia e inversión</a>
+          <a href="operaciones-hipotecarias-especiales.html">07 · Operaciones hipotecarias especiales</a>
+          <a href="mejora-cambio-hipoteca.html">08 · Mejora y cambio de hipoteca</a>
+        </div>
+      </details><a href="index.html#servicios">Servicios</a><a href="index.html#proceso">Cómo trabajamos</a><a href="index.html#fundador">Quién soy</a><a class="nav-cta" href="index.html#contacto">Solicitar estudio</a></nav>
+  </header>
+  <main>
+    <section class="detail-hero"><div class="detail-hero-inner"><div class="detail-eyebrow">XTeca · The Best Hipoteca · Servicio 02</div><h1>Hipoteca 100% + gastos</h1><p>Una solución de financiación de alta exigencia que puede permitir cubrir el precio de compra y, en determinadas operaciones, también parte o la totalidad de los gastos iniciales. Analizamos tu perfil, las garantías y las condiciones reales antes de valorar su viabilidad.</p><div class="detail-actions"><a class="button button-primary" href="index.html#contacto">Solicitar estudio gratuito <span>→</span></a><a class="detail-back" href="index.html#servicios">← Ver todos los servicios</a></div></div></section>
+    <section class="detail-wrap"><div class="detail-intro"><div><div class="detail-kicker">A QUIÉN VA DIRIGIDO</div><h2>Una financiación más amplia <em>exige un análisis más completo.</em></h2><p>Personas o familias con ingresos estables y capacidad de pago que quieren comprar una vivienda, pero no cuentan con ahorro suficiente para afrontar la entrada y los costes iniciales de la operación.</p></div><aside class="detail-note"><strong>Primer estudio gratuito</strong><p>Revisamos tu situación inicial para valorar si tiene sentido estudiar una financiación del 100% más gastos. La disponibilidad depende del perfil, la vivienda, la tasación y los criterios de cada entidad.</p></aside></div>
+      <div class="detail-columns"><article class="detail-panel"><div class="detail-kicker">VENTAJAS DE UN ESTUDIO ESPECIALIZADO</div><h2>Analizamos el conjunto <em>de la operación.</em></h2><ul><li>Estudiamos alternativas para financiar hasta el 100% del precio de compra.</li><li>Valoramos si la entidad podría incluir parte o la totalidad de los gastos iniciales.</li><li>Identificamos qué entidades podrían estudiar una operación de financiación elevada.</li><li>Comparamos cuota, plazo, tipo de interés, garantías y coste total de cada alternativa disponible.</li><li>Te explicamos qué conceptos podrían financiarse y cuáles tendrías que aportar.</li></ul></article><article class="detail-panel"><div class="detail-kicker">REQUISITOS Y PUNTOS CLAVE</div><h2>Qué puede valorar <em>la entidad.</em></h2><ul><li>Historial crediticio sólido y ausencia de impagos relevantes.</li><li>Ingresos estables, demostrables y suficientes para asumir la cuota.</li><li>Nivel de endeudamiento y capacidad de pago adecuados.</li><li>Precio de compra y tasación coherentes con el importe solicitado.</li><li>Posibles garantías adicionales, avalistas o doble garantía, si la entidad los exige.</li><li>La financiación de gastos no está disponible en todas las entidades ni cubre necesariamente todos los conceptos.</li></ul></article></div>
+    </section>
+    <section class="detail-wrap detail-process"><div class="detail-kicker">CÓMO PODEMOS MEJORAR TUS OPCIONES</div><h2>Una operación de alta financiación <em>requiere estrategia.</em></h2><div class="detail-steps"><article class="detail-step"><b>01</b><h3>Solvencia demostrable</h3><p>Ingresos recurrentes, estabilidad y una capacidad de pago suficiente.</p></article><article class="detail-step"><b>02</b><h3>Deudas controladas</h3><p>Revisamos préstamos, tarjetas y compromisos para calcular tu endeudamiento.</p></article><article class="detail-step"><b>03</b><h3>Garantías adecuadas</h3><p>Valoramos si puede ser necesaria una garantía adicional o un avalista.</p></article><article class="detail-step"><b>04</b><h3>Documentación ordenada</h3><p>Preparamos la información necesaria para presentar la operación con claridad.</p></article></div></section>
+    <section class="detail-wrap"><div class="detail-kicker">CÓMO TRABAJAMOS EN XTECA</div><h2>Te acompañamos <em>de principio a fin.</em></h2><div class="detail-steps"><article class="detail-step"><b>01</b><h3>Escuchamos tu proyecto</h3><p>Conocemos la vivienda, el precio y el ahorro disponible.</p></article><article class="detail-step"><b>02</b><h3>Analizamos tu perfil</h3><p>Estudiamos ingresos, deudas, estabilidad y garantías.</p></article><article class="detail-step"><b>03</b><h3>Valoramos alternativas</h3><p>Consultamos opciones y condiciones que puedan encajar con tu caso.</p></article><article class="detail-step"><b>04</b><h3>Seguimiento hasta la firma</h3><p>Si decides avanzar, te acompañamos durante la tramitación.</p></article></div></section>
+    <section class="detail-wrap"><div class="detail-kicker">PREGUNTAS FRECUENTES</div><h2>Resolvemos tus <em>dudas.</em></h2><div class="faq-list">
+      <details class="faq-item"><summary>¿Qué es una hipoteca 100% + gastos?</summary><p>Es una operación que puede financiar el 100% del precio de compra y, si la entidad lo admite y el perfil cumple sus criterios, también parte o la totalidad de determinados gastos asociados. No todas las entidades ofrecen esta posibilidad.</p></details>
+      <details class="faq-item"><summary>¿Puedo comprar una vivienda sin aportar ahorros?</summary><p>En algunos casos pueden estudiarse operaciones con aportación reducida o sin ahorro propio, pero suelen exigir una solvencia especialmente sólida y, en ocasiones, garantías adicionales. No se puede garantizar su aprobación.</p></details>
+      <details class="faq-item"><summary>¿Qué gastos podrían incluirse?</summary><p>Depende de la entidad y de la estructura de la operación. Los impuestos, notaría, registro, tasación y otros costes pueden recibir un tratamiento distinto. En el estudio se detallará qué conceptos podrían financiarse y cuáles quedarían a tu cargo.</p></details>
+      <details class="faq-item"><summary>¿Qué requisitos suelen pedir?</summary><p>Se suelen valorar ingresos estables y demostrables, historial crediticio, endeudamiento, capacidad de pago, tasación y garantías. En operaciones de este nivel la entidad puede aplicar criterios más exigentes.</p></details>
+      <details class="faq-item"><summary>¿Necesito un avalista o una segunda garantía?</summary><p>No siempre, pero algunas entidades pueden solicitar un avalista, una garantía adicional o una estructura de garantías distinta. Se estudia según el importe, la vivienda y tu perfil.</p></details>
+      <details class="faq-item"><summary>¿El estudio inicial tiene coste?</summary><p>El estudio inicial de XTeca es gratuito. Antes de contratar cualquier servicio de intermediación se te informará de sus condiciones y honorarios, si proceden.</p></details>
+      <details class="faq-item"><summary>¿La hipoteca 100% + gastos está garantizada?</summary><p>No. La concesión, el importe y las condiciones dependen exclusivamente de la entidad prestamista y de su análisis de solvencia, tasación y garantías.</p></details>
+    </div></section>
+    <section class="detail-cta"><h2>¿Estudiamos tu operación?</h2><p>Cuéntanos qué vivienda quieres comprar y cuál es tu situación económica. Revisaremos si puede existir una vía de financiación que encaje contigo, sin compromiso de concesión.</p><a class="button button-primary" href="index.html#contacto">Solicitar mi estudio <span>→</span></a></section>
+  </main>
+  <footer class="detail-footer"><strong>XTeca · THE BEST HIPOTECA</strong><p>Barcelona y área metropolitana · <a href="mailto:admin@xteca.es">admin@xteca.es</a> · +34 644 921 579</p><p><a href="index.html">Inicio</a> · <a href="index.html#servicios">Servicios</a> · <a href="privacidad.html">Privacidad</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="cookies.html">Cookies</a></p><small>La concesión, importe y condiciones de la financiación corresponden exclusivamente a la entidad prestamista y están sujetos a su análisis y aprobación.</small></footer>
+  <script src="script.js"></script>
+  <div class="xteca-quick-contact" aria-label="Contacto directo con XTeca"><a class="xteca-quick-whatsapp" href="https://wa.me/34644921579?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20hipoteca." target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="xteca-quick-call" href="tel:+34644921579">Llamar</a></div>
+</body></html>
