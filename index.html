@@ -574,6 +574,7 @@
         event.preventDefault();
         if (submit.disabled) return;
         const values = new URLSearchParams(new FormData(form));
+        if (new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase() === 'instagram') values.set('utm_source', 'instagram');
         if (values.get('_honey')) return;
         submit.disabled = true;
         showStatus('Enviando solicitud…');
