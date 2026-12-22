@@ -382,7 +382,7 @@
         <div class="contact-detail"><span>EMAIL</span><a href="mailto:admin@xteca.es">admin@xteca.es</a></div>
         <div class="contact-detail"><span>WEB</span><a href="https://www.xteca.es">www.xteca.es</a></div>
       </div>
-      <form class="lead-form" action="https://script.google.com/macros/s/AKfycbyfzwRvfV7G0pZLNYmKkCNvSa8pqhUQFi8XGrpgmIP67wLyA63gjl2aZKNey1dBHLcFbA/exec" method="POST">
+      <form class="lead-form" action="https://crm.xteca.es/api/web-leads" data-backup-action="https://script.google.com/macros/s/AKfycbyfzwRvfV7G0pZLNYmKkCNvSa8pqhUQFi8XGrpgmIP67wLyA63gjl2aZKNey1dBHLcFbA/exec" method="POST">
         <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
 
         <div class="form-title"><span>SOLICITA TU ESTUDIO HIPOTECARIO</span><small>* Campos obligatorios</small></div>
@@ -469,6 +469,7 @@
 
         <label class="consent"><input type="checkbox" name="consentimiento" value="Acepto la política de privacidad y el tratamiento de mis datos para gestionar esta solicitud" required><span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y consiento el tratamiento de mis datos para gestionar y responder a mi solicitud. *</span></label>
         <p class="privacy-hint">En esta fase solo solicitamos información inicial. No adjuntes DNI, nóminas, declaraciones fiscales ni extractos bancarios.</p>
+        <p class="form-status" role="status" aria-live="polite" hidden></p>
         <button class="button button-primary form-submit" type="submit">Enviar solicitud <span>→</span></button>
         <p class="form-footnote">El envío de esta solicitud no implica aprobación ni concesión de financiación.</p>
       </form>
@@ -542,6 +543,7 @@
           const active = operation.value === key;
           element.hidden = !active;
           element.querySelectorAll('input, select, textarea').forEach(field => {
+            field.disabled = !active;
             field.required = active && field.dataset.required === 'true';
           });
         });
@@ -554,6 +556,63 @@
         if (loanPayment.disabled) loanPayment.value = '';
       });
       updateOperation();
+
+      const form = operation.form;
+      const submit = form.querySelector('.form-submit');
+      const status = form.querySelector('.form-status');
+      function showStatus(text) {
+        status.textContent = text;
+        status.hidden = !text;
+      }
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+          submit.disabled = false;
+          showStatus('');
+        }
+      });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
+        const values = new URLSearchParams(new FormData(form));
+        if (values.get('_honey')) return;
+        submit.disabled = true;
+        showStatus('Enviando solicitud…');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 18000);
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST', body: values, credentials: 'omit', signal: controller.signal
+          });
+          if (!response.ok || !(await response.json()).ok) {
+            showStatus(response.status === 400
+              ? 'Revisa los datos, el teléfono y el correo electrónico antes de volver a enviar.'
+              : 'No se pudo confirmar la solicitud. Espera unos minutos y vuelve a enviarla.');
+            submit.disabled = false;
+            return;
+          }
+        } catch {
+          showStatus('No se pudo confirmar la solicitud. Comprueba tu conexión y vuelve a intentarlo.');
+          submit.disabled = false;
+          return;
+        } finally {
+          clearTimeout(timer);
+        }
+        showStatus('Solicitud recibida. Contactaremos contigo.');
+        // Keep the existing Apps Script workflow and its confirmation page.
+        const delivery = document.createElement('form');
+        delivery.hidden = true;
+        delivery.method = 'POST';
+        delivery.action = form.dataset.backupAction;
+        values.forEach((value, name) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = value;
+          delivery.appendChild(input);
+        });
+        document.body.appendChild(delivery);
+        delivery.submit();
+      });
     })();
   </script>
 
