@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B1F3B"><meta name="description" content="Solicita tu estudio hipotecario con XTeca."><title>Solicita tu estudio hipotecario | XTeca</title>
+<link rel="canonical" href="https://www.xteca.es/estudio/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0B1F3B;color:#fff;font-family:'DM Sans',system-ui,sans-serif}.landing{width:min(100% - 32px,780px);margin:auto}.landing-header{padding:25px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20}.landing-brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:#fff;font:800 26px Manrope,sans-serif}.brand-icon{width:37px;height:37px;background:#fff;border-radius:8px;display:grid;place-items:center}.brand-icon img{width:29px;height:29px}.home-link{color:#d3ddeb;text-decoration:none;font-size:13px}.landing-intro{padding:35px 0 25px}.landing-intro h1{font:800 clamp(32px,6vw,52px)/1.13 Manrope,sans-serif;letter-spacing:-1.6px;margin:0 0 12px}.landing-intro p{font-size:16px;line-height:1.55;color:#d0dceb;margin:0;max-width:620px}.lead-form{border-radius:16px;padding:32px;background:#fff;color:#0B1F3B;box-shadow:0 18px 48px #0002}.form-intro{margin:0 0 1.25rem;color:#526174;line-height:1.6}.form-divider{margin:1.5rem 0 1rem;padding-bottom:.7rem;border-bottom:1px solid rgba(11,31,59,.14);font-size:.72rem;font-weight:800;letter-spacing:.1em;color:#1E5FAF}.lead-form label{font-size:14px}.lead-form input:not([type=checkbox]),.lead-form select,.lead-form textarea{font-size:16px;border-radius:7px;min-height:44px}.lead-form input:disabled{opacity:.55;cursor:not-allowed}.lead-form label a{color:#1E5FAF;text-decoration:underline}.operation-fields{padding:18px;background:#f3f6fa;border-radius:10px;margin-bottom:18px}.operation-fields h3{margin:0 0 14px;font-size:14px}.form-submit{width:100%;border:0;border-radius:8px;min-height:50px;cursor:pointer;font-size:15px}.form-submit:disabled{opacity:.6;cursor:wait}.form-status{font-size:14px;background:#eaf2fc;border-radius:8px;padding:12px;line-height:1.5}.privacy-hint,.form-footnote{font-size:12px;line-height:1.5;color:#526174}.landing-footer{padding:25px 0 34px;font-size:12px;color:#c1cedd;line-height:1.6}.landing-footer a{color:#d0dceb;text-decoration:underline;margin-right:15px}.landing [hidden]{display:none!important}.consent{display:flex!important;gap:9px;align-items:flex-start;line-height:1.5}.consent input{flex:0 0 auto;margin-top:3px}.honeypot{position:absolute!important;left:-9999px!important}@media(max-width:600px){.landing-intro{padding:26px 0 20px}.lead-form{padding:20px 16px}.landing-header{padding:18px 0}.home-link{font-size:12px}.operation-fields{padding:12px}.form-row{grid-template-columns:1fr;gap:0}}
+</style></head>
+<body><main class="landing"><header class="landing-header"><a class="landing-brand" href="/" aria-label="XTeca, página de inicio"><span class="brand-icon"><img src="/assets/xteca-mark.svg" alt=""></span>XTeca</a><a class="home-link" href="/">Volver a la web</a></header><section class="landing-intro"><h1>Tu vivienda empieza aquí.</h1><p>Cuéntanos qué necesitas. Estudiaremos tu situación y contactaremos contigo para valorar tus opciones de financiación.</p></section>
+<form class="lead-form" action="https://crm.xteca.es/api/web-leads" data-backup-action="https://script.google.com/macros/s/AKfycbyfzwRvfV7G0pZLNYmKkCNvSa8pqhUQFi8XGrpgmIP67wLyA63gjl2aZKNey1dBHLcFbA/exec" method="POST">
+        <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
+
+        <div class="form-title"><span>SOLICITA TU ESTUDIO HIPOTECARIO</span><small>* Campos obligatorios</small></div>
+        <p class="form-intro">Selecciona tu operación y cuéntanos los datos básicos. Revisaremos tu solicitud y contactaremos contigo.</p>
+
+        <label>¿Qué operación necesitas? *
+          <select name="tipo_de_operacion" id="tipoOperacion" required>
+            <option value="">Selecciona una operación</option>
+            <option value="Compra">Compra de vivienda</option>
+            <option value="Inversion">Inversión inmobiliaria</option>
+            <option value="Subrogacion">Subrogación o cambio de banco</option>
+            <option value="Refinanciacion">Refinanciación o reunificación</option>
+          </select>
+        </label>
+
+        <div class="operation-fields" id="camposCompra" hidden>
+          <h3>Datos de la compra</h3>
+          <div class="form-row">
+            <label>Precio de compra estimado (€) *<input name="compra_precio" data-required="true" type="number" min="0" step="1000" placeholder="Ej. 250000"></label>
+            <label>¿Es vivienda habitual?<select name="compra_vivienda_habitual"><option value="">Selecciona</option><option>Sí</option><option>No, segunda residencia</option></select></label>
+          </div>
+          <label>¿La vivienda está elegida o reservada?<select name="compra_estado"><option value="">Selecciona</option><option>Estoy buscando</option><option>Ya he encontrado vivienda</option><option>He firmado reserva o arras</option></select></label>
+        </div>
+
+        <div class="operation-fields" id="camposInversion" hidden>
+          <h3>Datos de la inversión</h3>
+          <div class="form-row">
+            <label>Precio de compra estimado (€) *<input name="inversion_precio" data-required="true" type="number" min="0" step="1000" placeholder="Ej. 180000"></label>
+            <label>Finalidad de la inversión<select name="inversion_finalidad"><option value="">Selecciona</option><option>Alquiler residencial</option><option>Alquiler turístico</option><option>Reforma y posterior venta</option><option>Otra inversión</option></select></label>
+          </div>
+          <label>¿Tienes experiencia como inversor?<select name="inversion_experiencia"><option value="">Selecciona</option><option>Sí</option><option>No, sería mi primera inversión</option></select></label>
+        </div>
+
+        <div class="operation-fields" id="camposSubrogacion" hidden>
+          <h3>Datos de tu hipoteca actual</h3>
+          <div class="form-row">
+            <label>Banco actual<input name="subrogacion_banco" placeholder="Entidad bancaria"></label>
+            <label>Capital pendiente aproximado (€) *<input name="subrogacion_capital" data-required="true" type="number" min="0" step="1000" placeholder="Ej. 150000"></label>
+          </div>
+          <div class="form-row">
+            <label>Cuota mensual actual (€)<input name="subrogacion_cuota" type="number" min="0" step="10" placeholder="Ej. 850"></label>
+            <label>Años pendientes<input name="subrogacion_plazo" type="number" min="0" max="50" step="1" placeholder="Ej. 22"></label>
+          </div>
+        </div>
+
+        <div class="operation-fields" id="camposRefinanciacion" hidden>
+          <h3>Datos de la refinanciación</h3>
+          <div class="form-row">
+            <label>Capital hipotecario pendiente (€)<input name="refinanciacion_hipoteca" type="number" min="0" step="1000" placeholder="Si tienes hipoteca"></label>
+            <label>Importe adicional que necesitas (€)<input name="refinanciacion_liquidez" type="number" min="0" step="1000" placeholder="Si necesitas liquidez"></label>
+          </div>
+          <label>¿Qué necesitas refinanciar?<select name="refinanciacion_objetivo"><option value="">Selecciona</option><option>Mejorar condiciones de mi hipoteca</option><option>Reunificar préstamos y deudas</option><option>Obtener liquidez</option><option>Otra finalidad</option></select></label>
+        </div>
+
+        <div class="form-divider"><span>DATOS PERSONALES Y FINANCIEROS</span></div>
+        <div class="form-row">
+          <label>Nombre y apellidos *<input name="nombre" autocomplete="name" required placeholder="Cómo te llamas"></label>
+          <label>Teléfono *<input name="telefono" type="tel" autocomplete="tel" required placeholder="Tu teléfono de contacto"></label>
+        </div>
+        <label>Correo electrónico *<input name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></label>
+        <div class="form-row">
+          <label>Situación laboral *
+            <select name="situacion_laboral" required>
+              <option value="">Selecciona una opción</option>
+              <option>Indefinido</option><option>Funcionario</option><option>Temporal</option><option>Pensionista</option><option>Autónomo</option>
+            </select>
+          </label>
+          <label>Ingresos netos mensuales (€) *<input name="ingresos_netos_mensuales" type="number" min="0" step="50" required placeholder="Ej. 3000"></label>
+        </div>
+        <div class="form-row">
+          <label>¿Tienes otros préstamos u obligaciones? *
+            <select name="otros_prestamos" id="otrosPrestamos" required><option value="">Selecciona</option><option value="No">No</option><option value="Si">Sí</option></select>
+          </label>
+          <label>Cuota mensual total de otros préstamos (€)<input name="cuota_otros_prestamos" id="cuotaOtros" type="number" min="0" step="10" placeholder="Ej. 350" disabled></label>
+        </div>
+        <div class="form-row">
+          <label><span id="labelProvincia">Provincia de compra</span> *<select name="provincia" required>
+            <option value="">Selecciona provincia</option>
+            <option>Álava</option><option>Albacete</option><option>Alicante</option><option>Almería</option><option>Asturias</option><option>Ávila</option><option>Badajoz</option><option>Barcelona</option><option>Burgos</option><option>Cáceres</option><option>Cádiz</option><option>Cantabria</option><option>Castellón</option><option>Ciudad Real</option><option>Córdoba</option><option>Cuenca</option><option>Girona</option><option>Granada</option><option>Guadalajara</option><option>Gipuzkoa</option><option>Huelva</option><option>Huesca</option><option>Illes Balears</option><option>Jaén</option><option>La Coruña</option><option>La Rioja</option><option>Las Palmas</option><option>León</option><option>Lleida</option><option>Lugo</option><option>Madrid</option><option>Málaga</option><option>Murcia</option><option>Navarra</option><option>Ourense</option><option>Palencia</option><option>Pontevedra</option><option>Salamanca</option><option>Santa Cruz de Tenerife</option><option>Segovia</option><option>Sevilla</option><option>Soria</option><option>Tarragona</option><option>Teruel</option><option>Toledo</option><option>Valencia</option><option>Valladolid</option><option>Bizkaia</option><option>Zamora</option><option>Zaragoza</option><option>Ceuta</option><option>Melilla</option>
+          </select></label>
+          <label>Ahorro o inversión de capital prevista (€) *<input name="ahorro_capital_previsto" type="number" min="0" step="500" required placeholder="Ej. 50000"></label>
+        </div>
+        <label>Información adicional (opcional)<textarea name="mensaje" rows="3" placeholder="Cuéntanos cualquier detalle relevante de tu operación."></textarea></label>
+
+        <label class="consent"><input type="checkbox" name="consentimiento" value="Acepto la política de privacidad y el tratamiento de mis datos para gestionar esta solicitud" required><span>He leído la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y consiento el tratamiento de mis datos para gestionar y responder a mi solicitud. *</span></label>
+        <p class="privacy-hint">En esta fase solo solicitamos información inicial. No adjuntes DNI, nóminas, declaraciones fiscales ni extractos bancarios.</p>
+        <p class="form-status" role="status" aria-live="polite" hidden></p>
+        <button class="button button-primary form-submit" type="submit">Enviar solicitud <span>→</span></button>
+        <p class="form-footnote">El envío de esta solicitud no implica aprobación ni concesión de financiación.</p>
+      </form>
+<footer class="landing-footer"><p>XTeca · Registro de intermediarios D472. La concesión y las condiciones de financiación están sujetas al análisis y aprobación de la entidad prestamista.</p><a href="/privacidad.html">Privacidad</a><a href="/aviso-legal.html">Aviso legal</a><a href="/cookies.html">Cookies</a></footer>
+</main>  <script>
+    (() => {
+      const operation = document.getElementById('tipoOperacion');
+      const groups = {
+        Compra: document.getElementById('camposCompra'),
+        Inversion: document.getElementById('camposInversion'),
+        Subrogacion: document.getElementById('camposSubrogacion'),
+        Refinanciacion: document.getElementById('camposRefinanciacion')
+      };
+      const provinceLabel = document.getElementById('labelProvincia');
+      const loans = document.getElementById('otrosPrestamos');
+      const loanPayment = document.getElementById('cuotaOtros');
+
+      function updateOperation() {
+        Object.entries(groups).forEach(([key, element]) => {
+          const active = operation.value === key;
+          element.hidden = !active;
+          element.querySelectorAll('input, select, textarea').forEach(field => {
+            field.disabled = !active;
+            field.required = active && field.dataset.required === 'true';
+          });
+        });
+        provinceLabel.textContent = operation.value === 'Compra' || operation.value === 'Inversion'
+          ? 'Provincia de compra' : 'Provincia del inmueble';
+      }
+      operation.addEventListener('change', updateOperation);
+      loans.addEventListener('change', () => {
+        loanPayment.disabled = loans.value !== 'Si';
+        if (loanPayment.disabled) loanPayment.value = '';
+      });
+      updateOperation();
+
+      const form = operation.form;
+      const submit = form.querySelector('.form-submit');
+      const status = form.querySelector('.form-status');
+      function showStatus(text) {
+        status.textContent = text;
+        status.hidden = !text;
+      }
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+          submit.disabled = false;
+          showStatus('');
+        }
+      });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
+        const values = new URLSearchParams(new FormData(form));
+        if (new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase() === 'instagram') values.set('utm_source', 'instagram');
+        if (values.get('_honey')) return;
+        submit.disabled = true;
+        showStatus('Enviando solicitud…');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 18000);
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST', body: values, credentials: 'omit', signal: controller.signal
+          });
+          if (!response.ok || !(await response.json()).ok) {
+            showStatus(response.status === 400
+              ? 'Revisa los datos, el teléfono y el correo electrónico antes de volver a enviar.'
+              : 'No se pudo confirmar la solicitud. Espera unos minutos y vuelve a enviarla.');
+            submit.disabled = false;
+            return;
+          }
+        } catch {
+          showStatus('No se pudo confirmar la solicitud. Comprueba tu conexión y vuelve a intentarlo.');
+          submit.disabled = false;
+          return;
+        } finally {
+          clearTimeout(timer);
+        }
+        showStatus('Solicitud recibida. Contactaremos contigo.');
+        // Keep the existing Apps Script workflow and its confirmation page.
+        const delivery = document.createElement('form');
+        delivery.hidden = true;
+        delivery.method = 'POST';
+        delivery.action = form.dataset.backupAction;
+        values.forEach((value, name) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = value;
+          delivery.appendChild(input);
+        });
+        document.body.appendChild(delivery);
+        delivery.submit();
+      });
+    })();
+  </script></body></html>
