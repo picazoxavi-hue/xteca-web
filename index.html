@@ -471,7 +471,7 @@
 
         <label class="consent"><input type="checkbox" name="consentimiento" value="Acepto la política de privacidad y el tratamiento de mis datos para gestionar esta solicitud" required><span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y consiento el tratamiento de mis datos para gestionar y responder a mi solicitud. *</span></label>
         <p class="privacy-hint">En esta fase solo solicitamos información inicial. No adjuntes DNI, nóminas, declaraciones fiscales ni extractos bancarios.</p>
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG90CgaISo9qaY6G" data-action="web_lead" data-theme="auto" data-appearance="interaction-only"></div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAG90CgaISo9qaY6G" data-action="web_lead" data-theme="auto" data-appearance="interaction-only" data-language="es" data-error-callback="xtecaTurnstileError" data-expired-callback="xtecaTurnstileExpired" data-callback="xtecaTurnstileSuccess"></div>
         <p class="form-status" role="status" aria-live="polite" hidden></p>
         <button class="button button-primary form-submit" type="submit">Enviar solicitud <span>→</span></button>
         <p class="form-footnote">El envío de esta solicitud no implica aprobación ni concesión de financiación.</p>
@@ -528,8 +528,8 @@
   </footer>
   <script src="script.js"></script>
 
+  <script src="/assets/lead-form.js?v=20261223-2"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script src="/assets/lead-form.js"></script>
 
 
 
