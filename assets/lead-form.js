@@ -37,9 +37,15 @@
         status.textContent = text;
         status.hidden = !text;
       }
+      function resetVerification() {
+        if (window.turnstile) {
+          try { window.turnstile.reset('.cf-turnstile'); } catch { /* widget may still be loading */ }
+        }
+      }
       window.addEventListener('pageshow', event => {
         if (event.persisted) {
           submit.disabled = false;
+          resetVerification();
           showStatus('');
         }
       });
@@ -49,6 +55,10 @@
         const values = new URLSearchParams(new FormData(form));
         if (new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase() === 'instagram') values.set('utm_source', 'instagram');
         if (values.get('_honey')) return;
+        if (!values.get('cf-turnstile-response')) {
+          showStatus('Espera a que termine la verificación de seguridad y vuelve a enviar. Si no aparece, recarga la página.');
+          return;
+        }
         submit.disabled = true;
         showStatus('Enviando solicitud…');
         const controller = new AbortController();
@@ -58,14 +68,18 @@
             method: 'POST', body: values, credentials: 'omit', signal: controller.signal
           });
           if (!response.ok || !(await response.json()).ok) {
-            showStatus(response.status === 400
+            showStatus(response.status === 403
+              ? 'La verificación de seguridad ha caducado o no se ha completado. Inténtalo de nuevo.'
+              : response.status === 400
               ? 'Revisa los datos, el teléfono y el correo electrónico antes de volver a enviar.'
               : 'No se pudo confirmar la solicitud. Espera unos minutos y vuelve a enviarla.');
+            resetVerification();
             submit.disabled = false;
             return;
           }
         } catch {
           showStatus('No se pudo confirmar la solicitud. Comprueba tu conexión y vuelve a intentarlo.');
+          resetVerification();
           submit.disabled = false;
           return;
         } finally {
@@ -77,6 +91,7 @@
         delivery.hidden = true;
         delivery.method = 'POST';
         delivery.action = form.dataset.backupAction;
+        values.delete('cf-turnstile-response');
         values.forEach((value, name) => {
           const input = document.createElement('input');
           input.type = 'hidden';
