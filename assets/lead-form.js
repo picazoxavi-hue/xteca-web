@@ -1,0 +1,91 @@
+
+    (() => {
+      const operation = document.getElementById('tipoOperacion');
+      const groups = {
+        Compra: document.getElementById('camposCompra'),
+        Inversion: document.getElementById('camposInversion'),
+        Subrogacion: document.getElementById('camposSubrogacion'),
+        Refinanciacion: document.getElementById('camposRefinanciacion')
+      };
+      const provinceLabel = document.getElementById('labelProvincia');
+      const loans = document.getElementById('otrosPrestamos');
+      const loanPayment = document.getElementById('cuotaOtros');
+
+      function updateOperation() {
+        Object.entries(groups).forEach(([key, element]) => {
+          const active = operation.value === key;
+          element.hidden = !active;
+          element.querySelectorAll('input, select, textarea').forEach(field => {
+            field.disabled = !active;
+            field.required = active && field.dataset.required === 'true';
+          });
+        });
+        provinceLabel.textContent = operation.value === 'Compra' || operation.value === 'Inversion'
+          ? 'Provincia de compra' : 'Provincia del inmueble';
+      }
+      operation.addEventListener('change', updateOperation);
+      loans.addEventListener('change', () => {
+        loanPayment.disabled = loans.value !== 'Si';
+        if (loanPayment.disabled) loanPayment.value = '';
+      });
+      updateOperation();
+
+      const form = operation.form;
+      const submit = form.querySelector('.form-submit');
+      const status = form.querySelector('.form-status');
+      function showStatus(text) {
+        status.textContent = text;
+        status.hidden = !text;
+      }
+      window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+          submit.disabled = false;
+          showStatus('');
+        }
+      });
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
+        const values = new URLSearchParams(new FormData(form));
+        if (new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase() === 'instagram') values.set('utm_source', 'instagram');
+        if (values.get('_honey')) return;
+        submit.disabled = true;
+        showStatus('Enviando solicitud…');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 18000);
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST', body: values, credentials: 'omit', signal: controller.signal
+          });
+          if (!response.ok || !(await response.json()).ok) {
+            showStatus(response.status === 400
+              ? 'Revisa los datos, el teléfono y el correo electrónico antes de volver a enviar.'
+              : 'No se pudo confirmar la solicitud. Espera unos minutos y vuelve a enviarla.');
+            submit.disabled = false;
+            return;
+          }
+        } catch {
+          showStatus('No se pudo confirmar la solicitud. Comprueba tu conexión y vuelve a intentarlo.');
+          submit.disabled = false;
+          return;
+        } finally {
+          clearTimeout(timer);
+        }
+        showStatus('Solicitud recibida. Contactaremos contigo.');
+        // Keep the existing Apps Script workflow and its confirmation page.
+        const delivery = document.createElement('form');
+        delivery.hidden = true;
+        delivery.method = 'POST';
+        delivery.action = form.dataset.backupAction;
+        values.forEach((value, name) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = value;
+          delivery.appendChild(input);
+        });
+        document.body.appendChild(delivery);
+        delivery.submit();
+      });
+    })();
+  
