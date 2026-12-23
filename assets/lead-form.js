@@ -24,11 +24,13 @@
           ? 'Provincia de compra' : 'Provincia del inmueble';
       }
       operation.addEventListener('change', updateOperation);
-      loans.addEventListener('change', () => {
+      function updateLoans() {
         loanPayment.disabled = loans.value !== 'Si';
         if (loanPayment.disabled) loanPayment.value = '';
-      });
+      }
+      loans.addEventListener('change', updateLoans);
       updateOperation();
+      updateLoans();
 
       const form = operation.form;
       const submit = form.querySelector('.form-submit');
@@ -37,12 +39,33 @@
         status.textContent = text;
         status.hidden = !text;
       }
+      let verificationNotice = '';
+      function showVerificationNotice(text) {
+        verificationNotice = text;
+        if (!submit.disabled) showStatus(text);
+      }
+      // Cloudflare can reject a challenge. Give the visitor actionable feedback
+      // without accepting an unverified submission or changing the security mode.
+      window.xtecaTurnstileError = () => {
+        showVerificationNotice('No se ha podido completar la comprobación de seguridad. Tus datos no se han enviado. Vuelve a intentarlo o contacta con XTeca.');
+        return true;
+      };
+      window.xtecaTurnstileExpired = () => {
+        showVerificationNotice('La comprobación de seguridad ha caducado. Completa la verificación de nuevo.');
+      };
+      window.xtecaTurnstileSuccess = () => {
+        if (!submit.disabled && status.textContent === verificationNotice) showStatus('');
+        verificationNotice = '';
+      };
       function resetVerification() {
         if (window.turnstile) {
           try { window.turnstile.reset('.cf-turnstile'); } catch { /* widget may still be loading */ }
         }
       }
       window.addEventListener('pageshow', event => {
+        // Browsers may restore form selection after the initial script executes.
+        updateOperation();
+        updateLoans();
         if (event.persisted) {
           submit.disabled = false;
           resetVerification();
@@ -56,7 +79,7 @@
         if (new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase() === 'instagram') values.set('utm_source', 'instagram');
         if (values.get('_honey')) return;
         if (!values.get('cf-turnstile-response')) {
-          showStatus('Espera a que termine la verificación de seguridad y vuelve a enviar. Si no aparece, recarga la página.');
+          showVerificationNotice(verificationNotice || 'Completa la verificación de seguridad y vuelve a enviar. Si no aparece, recarga la página.');
           return;
         }
         submit.disabled = true;
