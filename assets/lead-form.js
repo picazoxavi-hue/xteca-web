@@ -109,21 +109,8 @@
           clearTimeout(timer);
         }
         showStatus('Solicitud recibida. Contactaremos contigo.');
-        // Keep the existing Apps Script workflow and its confirmation page.
-        const delivery = document.createElement('form');
-        delivery.hidden = true;
-        delivery.method = 'POST';
-        delivery.action = form.dataset.backupAction;
-        values.delete('cf-turnstile-response');
-        values.forEach((value, name) => {
-          const input = document.createElement('input');
-          input.type = 'hidden';
-          input.name = name;
-          input.value = value;
-          delivery.appendChild(input);
-        });
-        document.body.appendChild(delivery);
-        delivery.submit();
+        // The CRM has confirmed receipt. Keep the confirmation on XTeca.
+        window.location.replace('/gracias.html');
       });
     })();
   
