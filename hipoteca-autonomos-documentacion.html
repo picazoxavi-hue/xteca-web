@@ -1,0 +1,174 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B1F3B">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+    /* Blog y noticias XTeca */
+    .xteca-blog-home{padding:clamp(3.5rem,7vw,6rem) max(5vw,calc((100vw - 1200px)/2));background:#f5f7fa}
+    .xteca-blog-home-inner{max-width:1200px;margin:0 auto}
+    .xteca-blog-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
+    .xteca-blog-head h2{margin:.65rem 0 0;color:#0B1F3B;font:800 clamp(2rem,4vw,3rem)/1.12 Manrope,sans-serif;letter-spacing:-.04em}
+    .xteca-blog-head h2 em{color:#1E5FAF;font-style:normal}
+    .xteca-blog-head p{max-width:460px;color:#667085;line-height:1.65;margin:.7rem 0 0}
+    .xteca-blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+    .xteca-blog-card{display:flex;flex-direction:column;min-height:260px;padding:1.5rem;background:#fff;border:1px solid rgba(11,31,59,.09);border-radius:16px;box-shadow:0 10px 28px rgba(11,31,59,.045)}
+    .xteca-blog-tag{color:#1E5FAF;font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .xteca-blog-card h3{margin:.9rem 0 .7rem;color:#0B1F3B;font:700 1.18rem/1.35 Manrope,sans-serif}
+    .xteca-blog-card p{margin:0;color:#667085;line-height:1.65;font-size:.92rem}
+    .xteca-blog-card a{margin-top:auto;padding-top:1.2rem;color:#1E5FAF;text-decoration:none;font-weight:700;font-size:.9rem}
+    .xteca-blog-card a:hover{text-decoration:underline}
+    .xteca-blog-all{display:inline-flex;margin-top:1.6rem;color:#1E5FAF;text-decoration:none;font-weight:700}
+    .xteca-blog-page{max-width:1120px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px}
+    .xteca-blog-page .blog-eyebrow{color:#1E5FAF;font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .xteca-blog-page h1{max-width:850px;margin:.8rem 0 1rem;color:#0B1F3B;font:800 clamp(2.3rem,5vw,4rem)/1.08 Manrope,sans-serif;letter-spacing:-.045em}
+    .xteca-blog-page .blog-intro{max-width:760px;color:#667085;font-size:1.1rem;line-height:1.7}
+    .xteca-blog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
+    .xteca-blog-list article{padding:1.6rem;border:1px solid rgba(11,31,59,.1);border-radius:16px;background:#fff}
+    .xteca-blog-list h2{margin:.7rem 0;color:#0B1F3B;font:700 1.35rem/1.3 Manrope,sans-serif}
+    .xteca-blog-list p{color:#667085;line-height:1.65}
+    .xteca-blog-list a,.xteca-article a{color:#1E5FAF}
+    .xteca-article{max-width:850px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px;color:#344054}
+    .xteca-article h1{color:#0B1F3B;font:800 clamp(2.2rem,5vw,3.7rem)/1.1 Manrope,sans-serif;letter-spacing:-.04em;margin:.8rem 0 1.2rem}
+    .xteca-article h2{margin:2.4rem 0 .8rem;color:#0B1F3B;font:700 1.55rem/1.25 Manrope,sans-serif}
+    .xteca-article h3{color:#0B1F3B;font:700 1.12rem Manrope,sans-serif}
+    .xteca-article p,.xteca-article li{font-size:1.02rem;line-height:1.8}
+    .xteca-article li{margin:.45rem 0}
+    .xteca-article .article-lead{font-size:1.2rem;color:#526174;line-height:1.7}
+    .xteca-article .article-note{padding:1.1rem 1.25rem;border-left:4px solid #1E5FAF;background:#f2f6fb;border-radius:0 10px 10px 0;color:#344054}
+    .xteca-article .article-cta{margin:2.5rem 0;padding:1.7rem;border-radius:16px;background:#0B1F3B;color:#fff}
+    .xteca-article .article-cta h2{margin-top:0;color:#fff}
+    .xteca-article .article-cta p{color:#d0dceb}
+    .xteca-article .article-cta a{display:inline-block;margin-top:.5rem;padding:.85rem 1.1rem;border-radius:8px;background:#1E5FAF;color:white;text-decoration:none;font-weight:700}
+    .xteca-blog-breadcrumb{margin-bottom:1.5rem;font-size:.88rem;color:#667085}
+    .xteca-blog-breadcrumb a{color:#1E5FAF}
+    @media(max-width:760px){.xteca-blog-head{display:block}.xteca-blog-grid,.xteca-blog-list{grid-template-columns:1fr}.xteca-blog-card{min-height:unset}}
+
+.xteca-blog-page{min-height:55vh}
+.xteca-quick-contact{position:fixed;right:24px;bottom:24px;z-index:1000;display:flex;flex-direction:column;gap:10px}
+.xteca-quick-contact a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;text-decoration:none;font-weight:800;box-shadow:0 8px 24px rgba(4,17,36,.22)}
+.xteca-quick-whatsapp{background:#168a50}.xteca-quick-call{background:#1E5FAF}
+@media(max-width:600px){.xteca-quick-contact{right:12px;bottom:12px}.xteca-quick-contact a{width:42px;height:42px}}
+
+.xteca-footer{background:#0B1F3B;color:#eaf2fb;padding:3.2rem max(5vw,calc((100vw - 1400px)/2)) 1.35rem}
+.xteca-footer-main{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(280px,1.5fr) minmax(150px,.65fr) minmax(240px,.9fr);gap:clamp(2rem,6vw,6rem);padding-bottom:2.5rem}
+.xteca-footer-brand{display:inline-flex;align-items:center;gap:.65rem;color:#fff;text-decoration:none;font:800 1.8rem Manrope,sans-serif}
+.xteca-footer-brand img{width:38px;height:38px;object-fit:contain}
+.xteca-footer-tagline{margin:.35rem 0 1.2rem 3.05rem;color:#83b8f1;font-size:.65rem;letter-spacing:.2em;font-weight:700}
+.xteca-footer-brandcol p{max-width:440px;margin:0;color:#d0dceb;line-height:1.65;font-size:.94rem}
+.xteca-footer-values{display:flex;align-items:center;gap:.7rem;margin-top:1.35rem;color:#8fb9e7;font-size:.65rem;letter-spacing:.15em;font-weight:700}
+.xteca-footer-values i{width:3px;height:3px;border-radius:50%;background:#4b91d7}
+.xteca-footer h2{margin:.3rem 0 1.25rem;color:#fff;font:700 1.05rem Manrope,sans-serif}
+.xteca-footer-nav,.xteca-footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+.xteca-footer-nav a,.xteca-footer-contact a,.xteca-footer-location{color:#d0dceb;text-decoration:none;font-size:.92rem;line-height:1.45}
+.xteca-footer-bottom{max-width:1400px;margin:0 auto;padding-top:1.25rem;border-top:1px solid rgba(218,234,250,.35);display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.xteca-footer-bottom small{color:#c3d2e3;font-size:.8rem}
+.xteca-footer-bottom nav{display:flex;flex-wrap:wrap;gap:clamp(.8rem,2vw,1.8rem)}
+.xteca-footer-bottom a{color:#d0dceb;text-decoration:none;font-size:.8rem}
+.xteca-footer-disclaimer{max-width:1400px;margin:1.15rem auto 0;color:#9eb2c9;font-size:.7rem;line-height:1.55}
+.nav-dropdown{position:relative;display:inline-flex;align-items:center}
+.nav-dropdown summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;color:inherit;font:inherit}
+.nav-dropdown summary::-webkit-details-marker{display:none}
+.nav-dropdown summary:after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.nav-dropdown[open] summary:after{transform:rotate(225deg) translate(-1px,-1px)}
+.nav-dropdown-menu{position:absolute;top:calc(100% + 15px);left:0;z-index:1100;min-width:290px;padding:.55rem;background:#fff;border:1px solid rgba(11,31,59,.1);border-radius:13px;box-shadow:0 18px 42px rgba(11,31,59,.16);display:grid;gap:2px}
+.nav-dropdown-menu a{display:block;padding:.72rem .85rem;border-radius:8px;color:#0B1F3B;text-decoration:none;font-size:.88rem;line-height:1.35;white-space:normal}
+@media(max-width:900px){.nav-dropdown{display:block;width:100%}.nav-dropdown summary{width:100%;justify-content:space-between;padding:.7rem 0}.nav-dropdown-menu{position:static;min-width:0;width:100%;margin:.15rem 0 .65rem;padding:.35rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);box-shadow:none;border-radius:10px}.nav-dropdown-menu a{color:inherit;padding:.68rem .75rem}}
+@media(max-width:760px){.xteca-footer{padding:2.6rem 1.25rem 1.2rem}.xteca-footer-main{grid-template-columns:1fr;gap:2.2rem;padding-bottom:2rem}.xteca-footer-bottom{align-items:flex-start;flex-direction:column;gap:1rem}.xteca-footer-bottom nav{gap:.8rem 1.2rem}}
+</style>
+<title>Hipoteca para autónomos: documentación y requisitos | XTeca</title>
+<meta name="description" content="Aprende a preparar una hipoteca como autónomo: ingresos reales, declaraciones fiscales, préstamos, actividad y documentación para el estudio bancario.">
+<link rel="canonical" href="https://www.xteca.es/hipoteca-autonomos-documentacion.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hipoteca para autónomos: documentación y requisitos | XTeca">
+<meta property="og:description" content="Aprende a preparar una hipoteca como autónomo: ingresos reales, declaraciones fiscales, préstamos, actividad y documentación para el estudio bancario.">
+<meta property="og:url" content="https://www.xteca.es/hipoteca-autonomos-documentacion.html">
+<meta property="og:site_name" content="XTeca">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://www.xteca.es/xteca-hero-vivienda.webp">
+<meta property="og:image:type" content="image/webp">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Hipoteca para autónomos: qué documentación preparar y cómo acreditar tus ingresos","description":"Aprende a preparar una hipoteca como autónomo: ingresos reales, declaraciones fiscales, préstamos, actividad y documentación para el estudio bancario.","author":{"@type":"Organization","@id":"https://www.xteca.es/#organizacion","name":"XTeca","url":"https://www.xteca.es/"},"publisher":{"@type":"Organization","@id":"https://www.xteca.es/#organizacion","name":"XTeca","url":"https://www.xteca.es/"},"mainEntityOfPage":"https://www.xteca.es/hipoteca-autonomos-documentacion.html","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"es-ES","image":"https://www.xteca.es/xteca-hero-vivienda.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.xteca.es/"},{"@type":"ListItem","position":2,"name":"Blogs y Noticias","item":"https://www.xteca.es/blog.html"},{"@type":"ListItem","position":3,"name":"Hipotecas para autónomos","item":"https://www.xteca.es/hipoteca-autonomos-documentacion.html"}]}</script>
+</head><body><header class="site-header">
+  <a class="brand" href="/#inicio" aria-label="XTeca, inicio"><img src="assets/xteca-mark.svg" alt="" class="brand-mark"><span>XTeca</span></a>
+  <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav class="nav" aria-label="Navegación principal">
+    <details class="nav-dropdown"><summary>Tipos de Hipoteca</summary><div class="nav-dropdown-menu">
+      <a href="hipoteca-100-sin-ahorros.html">01 · Hipoteca 100% sin ahorros</a>
+      <a href="hipoteca-100-mas-gastos.html">02 · Hipoteca 100% + gastos</a>
+      <a href="hipoteca-joven.html">03 · Hipoteca joven</a>
+      <a href="hipotecas-funcionarios.html">04 · Hipotecas para funcionarios</a>
+      <a href="hipotecas-autonomos-pymes-sociedades.html">05 · Hipotecas para autónomos, pymes y sociedades</a>
+      <a href="hipotecas-segunda-residencia-inversion.html">06 · Hipotecas para segunda residencia e inversión</a>
+      <a href="operaciones-hipotecarias-especiales.html">07 · Operaciones hipotecarias especiales</a>
+      <a href="mejora-cambio-hipoteca.html">08 · Mejora y cambio de hipoteca</a>
+    </div></details>
+    <a href="simulador-hipoteca.html">Simulador</a><a href="/#servicios">Servicios</a>
+    <a href="blog.html" aria-current="page">Blogs y Noticias</a><a class="nav-cta" href="/estudio/">Solicitar estudio</a>
+  </nav>
+</header>
+<main class="xteca-article">
+  <nav class="xteca-blog-breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <a href="blog.html">Blogs y Noticias</a> / <span aria-current="page">Hipotecas para autónomos</span></nav>
+  <span class="blog-eyebrow">GUÍA HIPOTECARIA · TRABAJO POR CUENTA PROPIA</span>
+  <h1>Hipoteca para autónomos: qué documentación preparar y cómo acreditar tus ingresos</h1>
+  <p class="article-lead">Ser autónomo no impide pedir una hipoteca. La clave es presentar la situación económica de forma comprensible y explicar cómo se generan los ingresos que permitirían devolver el préstamo. Esta guía te ayuda a organizar la información antes de solicitar financiación.</p>
+  <p><small>Información general de XTeca · <time datetime="2026-12-24">24 de diciembre de 2026</time></small></p>
+  <h2>Facturación, beneficio e ingresos disponibles no son lo mismo</h2>
+  <p>La facturación de un negocio no es la renta personal con la que se paga una hipoteca. Hay que separar el IVA cuando corresponda, los costes del negocio, las obligaciones fiscales y los compromisos de financiación. La entidad hará su propio cálculo de solvencia y puede considerar distintos periodos de actividad.</p>
+  <div class="article-note"><strong>Ejemplo únicamente ilustrativo:</strong> una actividad que factura 60.000 € anuales sin IVA y soporta 24.000 € de gastos de actividad tiene una diferencia de 36.000 € antes de los ajustes e impuestos que correspondan. Eso no equivale automáticamente a 3.000 € netos mensuales disponibles para pagar una hipoteca. Hay que verificar la documentación fiscal, la tesorería y los gastos personales.</div>
+
+  <h2>Checklist para preparar la documentación</h2>
+  <p>No todas las entidades piden los mismos documentos, ni todos los autónomos presentan las mismas declaraciones. Prepara los justificantes que correspondan a tu situación y confirma con el gestor qué documentación es realmente necesaria.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;margin:1.25rem 0">
+    <section style="border:1px solid #d5e0ed;background:#f7f9fc;padding:1.1rem;border-radius:12px">
+      <h3 style="margin-top:0">Identidad y actividad</h3><ul><li>Identificación y situación laboral.</li><li>Alta de actividad y antigüedad.</li><li>Descripción del negocio, principales fuentes de ingresos y estabilidad.</li></ul>
+    </section>
+    <section style="border:1px solid #d5e0ed;background:#f7f9fc;padding:1.1rem;border-radius:12px">
+      <h3 style="margin-top:0">Ingresos y fiscalidad</h3><ul><li>Declaraciones de IRPF disponibles.</li><li>Pagos fraccionados (modelos 130 o 131), si proceden.</li><li>Declaraciones de IVA, cuando exista obligación.</li><li>Información contable y justificantes de ingresos, si se necesitan.</li></ul>
+    </section>
+    <section style="border:1px solid #d5e0ed;background:#f7f9fc;padding:1.1rem;border-radius:12px">
+      <h3 style="margin-top:0">Tesorería y compromisos</h3><ul><li>Pólizas, préstamos y cuotas del negocio.</li><li>Deudas personales y otras obligaciones.</li><li>Información de cuentas y ahorro acreditable, cuando la entidad la solicite.</li></ul>
+    </section>
+    <section style="border:1px solid #d5e0ed;background:#f7f9fc;padding:1.1rem;border-radius:12px">
+      <h3 style="margin-top:0">Operación hipotecaria</h3><ul><li>Precio aproximado de compra.</li><li>Aportación inicial y gastos previstos.</li><li>Finalidad del inmueble, titulares y situación de la vivienda.</li></ul>
+    </section>
+  </div>
+  <p>Consulta la <a href="https://sede.agenciatributaria.gob.es/Sede/irpf/retenciones-ingresos-cuenta-pagos-fraccionados/pagos-fraccionados/plazos-declaracion-ingreso.html">información oficial de la AEAT sobre pagos fraccionados</a> para entender qué modelos afectan a tu actividad. No presentes declaraciones que no te correspondan solo para solicitar una hipoteca.</p>
+
+  <h2>Cómo explicar ingresos irregulares o estacionales</h2>
+  <p>Un mes excepcionalmente bueno no basta para medir la capacidad de pago de una hipoteca a largo plazo. Conviene ordenar la evolución de la actividad por ejercicios y meses, distinguir ingresos puntuales de recurrentes y explicar cualquier cambio significativo. Si has empezado hace poco, presenta los periodos y documentos disponibles sin inventar historial. Cada entidad decidirá qué antigüedad y qué pruebas exige.</p>
+  <p>Para el estudio inicial, estima tus gastos personales y las cuotas de otras deudas, no solo el beneficio del negocio. El <a href="simulador-hipoteca.html">simulador hipotecario</a> permite comparar una cuota orientativa y el esfuerzo del hogar si introduces un ingreso neto mensual fundamentado. Si tu ingreso es variable, prueba escenarios prudentes; el resultado no sustituye el análisis bancario.</p>
+
+  <h2>¿Y si soy socio de una SL o administrador?</h2>
+  <p>El titular persona física y la sociedad son entidades distintas. Si la compra se realiza a título personal, puede ser necesario justificar las percepciones personales (retribución, nómina, dividendos cuando correspondan) y la situación de la empresa. Si la compradora es la sociedad, la finalidad, la documentación y las garantías pueden ser diferentes. No mezcles el saldo de la empresa con el ahorro personal sin analizar su disponibilidad efectiva.</p>
+  <p>En XTeca revisamos estas diferencias desde el inicio. Conoce el servicio de <a href="hipotecas-autonomos-pymes-sociedades.html">hipotecas para autónomos, pymes y sociedades</a>.</p>
+
+  <h2>¿Puedo conseguir financiación de hasta el 100 % siendo autónomo?</h2>
+  <p>Puede estudiarse en casos concretos, pero no existe aprobación automática por facturar determinado importe ni por llevar cierto tiempo de alta. El banco analizará la capacidad de pago, el inmueble y las garantías; puede conceder una financiación inferior o no aprobarla. Consulta la <a href="hipoteca-100-sin-ahorros.html">financiación de hasta el 100 %</a> y la <a href="cuanto-dinero-necesito-para-comprar-vivienda.html">guía de ahorros para comprar vivienda</a>.</p>
+  <h2>Cómo iniciar el estudio sin compartir documentación sensible</h2>
+  <p>Para el primer contacto basta con describir tu actividad y situación de forma general, indicando los datos solicitados en el formulario. No envíes DNI, declaraciones fiscales, extractos bancarios ni fotografías de documentos por campos libres o canales no verificados. Si procede avanzar, solicita un canal seguro y una relación específica de la documentación necesaria.</p>
+  <p>Como referencia sobre el proceso de evaluación, consulta la <a href="https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html">guía de contratación de una hipoteca del Banco de España</a>.</p>
+  <div class="article-cta"><h2>¿Quieres estudiar tu hipoteca como autónomo?</h2><p>Explícanos la naturaleza de tu actividad, tu objetivo y la información básica solicitada. El estudio inicial de XTeca es gratuito y no implica aprobación de financiación.</p><a href="/estudio/">Solicitar estudio hipotecario</a></div>
+  <p><a href="blog.html">← Volver a Blogs y Noticias</a></p>
+  <p><small>Información general y orientativa. No constituye una oferta, una aprobación de financiación ni asesoramiento financiero o fiscal individual. Comprueba los requisitos vigentes y las condiciones concretas de la operación.</small></p>
+</main><footer class="xteca-footer">
+  <div class="xteca-footer-main">
+    <div class="xteca-footer-brandcol"><a class="xteca-footer-brand" href="/#inicio"><img src="assets/xteca-mark.svg" alt=""><span>XTeca</span></a>
+      <div class="xteca-footer-tagline">THE BEST HIPOTECA</div>
+      <p>Especialistas en intermediación hipotecaria. Estudiamos tu operación y te acompañamos para encontrar soluciones de financiación adaptadas a tu proyecto, con transparencia y cercanía.</p>
+      <div class="xteca-footer-values"><span>ESTRATEGIA</span><i></i><span>CONFIANZA</span><i></i><span>FUTURO</span></div>
+    </div>
+    <nav class="xteca-footer-nav" aria-label="Enlaces de XTeca"><h2>XTeca</h2><a href="/#servicios">Servicios</a><a href="/#proceso">Cómo trabajamos</a><a href="blog.html">Blogs y Noticias</a><a href="/estudio/">Solicitar estudio</a></nav>
+    <div class="xteca-footer-contact"><h2>Contacto</h2><a href="mailto:admin@xteca.es">✉ admin@xteca.es</a><a href="https://wa.me/34644921579" target="_blank" rel="noopener">◉ +34 644 921 579</a><span class="xteca-footer-location">Barcelona y área metropolitana</span></div>
+  </div>
+  <div class="xteca-footer-bottom"><small>© 2026 XTeca. Todos los derechos reservados.</small><nav aria-label="Información legal"><a href="privacidad.html">Política de privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="cookies.html">Política de cookies</a></nav></div>
+  <p class="xteca-footer-disclaimer">XTeca actúa como intermediario de crédito inmobiliario. La concesión, importe y condiciones de cualquier financiación corresponden exclusivamente a la entidad prestamista y están sujetos a su análisis y aprobación.</p>
+</footer>
+<div class="xteca-quick-contact" aria-label="Contacto directo con XTeca">
+  <a class="xteca-quick-whatsapp" href="https://wa.me/34644921579?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20hipoteca." target="_blank" rel="noopener noreferrer" aria-label="Escribir a XTeca por WhatsApp">WA</a>
+  <a class="xteca-quick-call" href="tel:+34644921579" aria-label="Llamar a XTeca">☎</a>
+</div>
+<script src="/script.js?v=20261224-attribution"></script></body></html>
