@@ -61,3 +61,18 @@ test('formulario de colaboraciones también usa el canal canónico',async()=>{
  const blocked=simulate('../assets/partners-form.js','youtube','');
  await blocked.submit();assert.equal(blocked.calls.length,0);
 });
+
+test('navegación campaña → contenido → simulador → estudio conserva solo el canal', () => {
+ const pages=['blog.html','como-conseguir-hipoteca-100-sin-ahorros.html','comparar-ofertas-hipotecarias.html','preparar-perfil-antes-de-pedir-hipoteca.html','reunificacion-de-deudas.html','hipoteca-100-mas-gastos.html','hipoteca-100-sin-ahorros.html','hipoteca-joven.html','hipotecas-autonomos-pymes-sociedades.html','hipotecas-funcionarios.html','hipotecas-segunda-residencia-inversion.html','mejora-cambio-hipoteca.html','operaciones-hipotecarias-especiales.html','simulador-hipoteca.html'];
+ for (const page of pages) {
+   const html=fs.readFileSync(require('node:path').join(__dirname,'..',page),'utf8');
+   assert.ok(html.includes('src="/script.js?v=20261224-attribution"'),page+' falta script versionado');
+   assert.ok(html.includes('href="/estudio/"'),page+' no lleva al estudio');
+   assert.ok(!html.includes('href="index.html#contacto"'),page+' conserva CTA indirecto');
+   for(const channel of ['instagram','tiktok','linkedin','google','facebook','youtube','bing']){
+     const base='https://www.xteca.es/'+page+'?utm_source='+channel+'&income=3000';
+     assert.equal(internalHref('/estudio/',base,channel),'https://www.xteca.es/estudio/?utm_source='+channel);
+   }
+ }
+ assert.equal(internalHref('simulador-hipoteca.html','https://www.xteca.es/blog.html?utm_source=tiktok','tiktok'),'https://www.xteca.es/simulador-hipoteca.html?utm_source=tiktok');
+});
