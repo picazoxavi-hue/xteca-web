@@ -30,8 +30,9 @@
     if (submit.disabled || !form.reportValidity()) return;
     const values = new URLSearchParams(new FormData(form));
     if (values.get('_honey')) return;
-    const source = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
-    if (['instagram', 'linkedin', 'tiktok'].includes(source)) values.set('utm_source', source);
+    const fallback = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+    const source = window.XTecaAttribution?.currentSource() || (['instagram', 'linkedin', 'tiktok'].includes(fallback) ? fallback : 'web');
+    values.set('utm_source', source);
     if (!values.get('cf-turnstile-response')) {
       show(verificationNotice || 'Completa la verificación de seguridad y vuelve a enviar.', 'error');
       return;

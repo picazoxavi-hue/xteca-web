@@ -76,7 +76,8 @@
         event.preventDefault();
         if (submit.disabled) return;
         const values = new URLSearchParams(new FormData(form));
-        if (new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase() === 'instagram') values.set('utm_source', 'instagram');
+        const source = window.XTecaAttribution?.currentSource() || (new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase() === 'instagram' ? 'instagram' : 'web');
+        values.set('utm_source', source);
         if (values.get('_honey')) return;
         if (!values.get('cf-turnstile-response')) {
           showVerificationNotice(verificationNotice || 'Completa la verificación de seguridad y vuelve a enviar. Si no aparece, recarga la página.');
