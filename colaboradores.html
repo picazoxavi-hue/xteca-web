@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://crm.xteca.es; object-src 'none'; base-uri 'none'; frame-src https://challenges.cloudflare.com; form-action 'self' https://crm.xteca.es; manifest-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F3B">
+  <meta name="description" content="Descubre las condiciones de colaboración profesional de XTeca para inmobiliarias, agentes de la propiedad inmobiliaria y colaboradores. Solicita información directamente.">
+  <title>Colaboradores &amp; API's | XTeca Partners</title>
+  <link rel="canonical" href="https://www.xteca.es/colaboradores.html">
+  <meta property="og:title" content="XTeca Partners · Colaboradores y API">
+  <meta property="og:description" content="Un espacio para profesionales del sector inmobiliario. Conoce nuestras condiciones de colaboración.">
+  <meta property="og:url" content="https://www.xteca.es/colaboradores.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/partners.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#inicio" aria-label="XTeca, inicio">
+      <img src="assets/xteca-mark.svg" alt="" class="brand-mark">
+      <span>XTeca</span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Navegación principal">
+      <details class="nav-dropdown">
+        <summary>Tipos de Hipoteca</summary>
+        <div class="nav-dropdown-menu">
+          <a href="hipoteca-100-sin-ahorros.html">01 · Hipoteca 100% sin ahorros</a>
+          <a href="hipoteca-100-mas-gastos.html">02 · Hipoteca 100% + gastos</a>
+          <a href="hipoteca-joven.html">03 · Hipoteca joven</a>
+          <a href="hipotecas-funcionarios.html">04 · Hipotecas para funcionarios</a>
+          <a href="hipotecas-autonomos-pymes-sociedades.html">05 · Hipotecas para autónomos, pymes y sociedades</a>
+          <a href="hipotecas-segunda-residencia-inversion.html">06 · Hipotecas para segunda residencia e inversión</a>
+          <a href="operaciones-hipotecarias-especiales.html">07 · Operaciones hipotecarias especiales</a>
+          <a href="mejora-cambio-hipoteca.html">08 · Mejora y cambio de hipoteca</a>
+        </div>
+      </details>
+      <a href="simulador-hipoteca.html">Simulador</a>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#proceso">Cómo trabajamos</a>
+      <a href="index.html#fundador">Quién soy</a>
+      <a href="blog.html">Blogs y Noticias</a>
+      <a class="nav-partners" href="colaboradores.html" aria-current="page">Colaboradores &amp; API&#39;s</a>
+      <a class="nav-cta" href="index.html#contacto">Solicitar estudio</a>
+    </nav>
+  </header>
+  <main>
+    <section class="partner-main" aria-labelledby="partner-heading">
+      <div class="partner-inner">
+        <div class="partner-intro">
+          <div class="partner-brand"><img src="assets/xteca-mark.svg" width="31" height="31" alt=""><span>XTeca <strong>Partners</strong></span></div>
+          <h1 id="partner-heading">Colaboradores<br>&amp; API's</h1>
+          <p class="partner-lead">Una alianza para crecer juntos.</p>
+          <p class="partner-copy">Si eres una inmobiliaria, agente de la propiedad inmobiliaria (API) o profesional del sector, exploremos cómo colaborar para acompañar a tus clientes en su proyecto de vivienda.</p>
+          <div class="partner-benefits">
+            <div><span class="partner-check" aria-hidden="true">✓</span><div><h2>Relación directa</h2><p>Un interlocutor para coordinar consultas y conversar sobre cada caso.</p></div></div>
+            <div><span class="partner-check" aria-hidden="true">✓</span><div><h2>Condiciones claras</h2><p>Definimos contigo el modelo de colaboración y su alcance antes de empezar.</p></div></div>
+            <div><span class="partner-check" aria-hidden="true">✓</span><div><h2>Seguimiento profesional</h2><p>Una comunicación organizada, respetando la confidencialidad de los clientes.</p></div></div>
+          </div>
+          <p class="partner-other">¿Prefieres escribirnos? <a href="mailto:admin@xteca.es?subject=Colaboraci%C3%B3n%20profesional%20XTeca">admin@xteca.es</a></p>
+        </div>
+        <section class="partner-form-card" id="solicitud" aria-labelledby="form-heading">
+          <h2 id="form-heading">Solicita las condiciones de colaboración</h2>
+          <p>Cuéntanos quién eres y cómo podemos trabajar juntos. Te contactaremos para conocer tu propuesta.</p>
+          <form id="partner-form" class="lead-form" method="POST" action="https://crm.xteca.es/api/partner-contact">
+            <div class="form-row">
+              <label>Nombre y apellidos *
+                <input name="nombre" autocomplete="name" required maxlength="100" placeholder="Tu nombre y apellidos">
+              </label>
+              <label>Empresa o nombre comercial *
+                <input name="empresa" autocomplete="organization" required maxlength="160" placeholder="Nombre de tu empresa">
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Tipo de actividad *
+                <select name="tipo" required>
+                  <option value="" selected disabled>Selecciona tu actividad</option>
+                  <option value="inmobiliaria">Agencia inmobiliaria</option>
+                  <option value="api">Agente de la Propiedad Inmobiliaria (API)</option>
+                  <option value="asesor">Asesor / colaborador profesional</option>
+                  <option value="otro">Otro profesional</option>
+                </select>
+              </label>
+              <label>Provincia o zona de trabajo *
+                <input name="provincia" required maxlength="100" placeholder="Ej. Barcelona">
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Correo profesional *
+                <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nombre@empresa.es">
+              </label>
+              <label>Teléfono de contacto
+                <input name="telefono" type="tel" autocomplete="tel" maxlength="35" placeholder="+34 600 000 000">
+              </label>
+            </div>
+            <label>¿Cómo te gustaría colaborar? (opcional)
+              <textarea name="mensaje" rows="3" maxlength="1500" placeholder="Cuéntanos brevemente tu actividad y tu propuesta."></textarea>
+            </label>
+            <div class="honeypot" aria-hidden="true"><label>No rellenar<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
+            <label class="consent"><input type="checkbox" name="consentimiento" value="Acepto la política de privacidad para gestionar mi solicitud de colaboración" required><span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto el tratamiento de mis datos para gestionar mi solicitud de colaboración. *</span></label>
+            <p class="partner-privacy">No incluyas datos de clientes ni documentos personales o financieros de terceros.</p>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAG90CgaISo9qaY6G" data-action="partner_contact" data-theme="light" data-appearance="interaction-only" data-language="es" data-error-callback="xtecaPartnerError" data-expired-callback="xtecaPartnerExpired" data-callback="xtecaPartnerVerified"></div>
+            <p class="partner-status" role="status" aria-live="polite" hidden></p>
+            <button type="submit" class="button button-primary form-submit">Solicitar condiciones <span aria-hidden="true">→</span></button>
+            <p class="form-footnote">* Campos obligatorios. Esta solicitud no constituye un acuerdo ni un compromiso contractual.</p>
+            <noscript><p>Para enviar este formulario, activa JavaScript o escríbenos a <a href="mailto:admin@xteca.es">admin@xteca.es</a>.</p></noscript>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section class="partner-next" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">¿Cómo iniciamos la colaboración?</h2>
+      <div class="partner-steps">
+        <article><h3>Cuéntanos tu actividad</h3><p>Recibimos tu solicitud y conocemos tu zona de trabajo, actividad y necesidades.</p></article>
+        <article><h3>Hablamos de condiciones</h3><p>Valoramos el alcance, el flujo de derivación y las condiciones de colaboración.</p></article>
+        <article><h3>Acordamos los próximos pasos</h3><p>Si encajamos, definimos el acuerdo y el canal de comunicación apropiado.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="partner-footer">
+    <a class="brand" href="index.html#inicio"><img src="assets/xteca-mark.svg" class="brand-mark" alt="">XTeca</a>
+    <nav aria-label="Información legal"><a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="cookies.html">Cookies</a></nav>
+    <small>© <span id="year"></span> XTeca</small>
+  </footer>
+  <script src="script.js"></script>
+  <script src="assets/partners-form.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>
