@@ -1,2 +1,99 @@
+(() => {
+  'use strict';
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, Number.isFinite(Number(value)) ? Number(value) : min));
 
-(()=>{const ids=['price','savings','years','rate'];const fmt=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number.isFinite(n)?n:0);const get=id=>Math.max(0,Number(document.getElementById(id).value)||0);function sync(a,b){const x=document.getElementById(a),y=document.getElementById(b);x.addEventListener('input',()=>{y.value=x.value;calc()});y.addEventListener('input',()=>{x.value=y.value;calc()})}sync('price','priceRange');sync('savings','savingsRange');sync('years','yearsRange');sync('rate','rateRange');['income','debts'].forEach(id=>document.getElementById(id).addEventListener('input',calc));function calc(){const price=get('price'),savings=get('savings'),years=Math.min(40,Math.max(5,get('years'))),rate=get('rate'),principal=Math.max(0,price-savings),months=years*12,r=rate/1200;const payment=principal===0?0:(r===0?principal/months:principal*r/(1-Math.pow(1+r,-months)));const total=payment*months,interest=Math.max(0,total-principal),ltv=price?principal/price*100:0;document.getElementById('monthly').textContent=fmt(payment);document.getElementById('loanLabel').textContent='Importe de hipoteca: '+fmt(principal)+' · '+years+' años · TIN '+rate.toLocaleString('es-ES')+'%';document.getElementById('loan').textContent=fmt(principal);document.getElementById('ltv').textContent=ltv.toLocaleString('es-ES',{maximumFractionDigits:1})+'%';document.getElementById('interest').textContent=fmt(interest);document.getElementById('total').textContent=fmt(total);const income=get('income'),debts=get('debts'),ratio=income?(payment+debts)/income*100:0;document.getElementById('meter').style.width=Math.min(100,ratio)+'%';let msg='Añade tus ingresos para estimar el peso de la cuota en tu economía.';if(income){msg='La cuota estimada representa el '+ratio.toLocaleString('es-ES',{maximumFractionDigits:1})+'% de los ingresos netos mensuales';if(debts)msg+=' incluyendo otras cuotas, el esfuerzo conjunto sería del '+ratio.toLocaleString('es-ES',{maximumFractionDigits:1})+'%.';else msg+='.';if(ratio>35)msg+=' Es un nivel de esfuerzo elevado como referencia orientativa.';else if(ratio>30)msg+=' Conviene revisar el resto de gastos y deudas.';else msg+=' Recuerda que la entidad analizará tu solvencia completa.'}document.getElementById('affordability').textContent=msg;}calc()})();
+  function calculateMortgage({ price, savings, years, rate, income = 0, debts = 0, expenses = null }) {
+    price = clamp(price, 40000, 1500000);
+    savings = clamp(savings, 0, 1000000);
+    years = Math.round(clamp(years, 5, 40));
+    rate = clamp(rate, 0, 15);
+    income = clamp(income, 0, 100000);
+    debts = clamp(debts, 0, 50000);
+    const deposit = Math.min(price, savings);
+    const principal = price - deposit;
+    const months = years * 12;
+    const r = rate / 1200;
+    const payment = principal === 0 ? 0 : r === 0 ? principal / months :
+      principal * r / -Math.expm1(-months * Math.log1p(r));
+    const total = payment * months;
+    const hasExpenses = expenses !== null && expenses !== '' && Number.isFinite(Number(expenses));
+    return {
+      price, deposit, years, rate, principal, payment, total,
+      interest: Math.max(0, total - principal),
+      ltv: principal / price * 100,
+      mortgageRatio: income > 0 ? payment / income * 100 : null,
+      combinedRatio: income > 0 ? (payment + debts) / income * 100 : null,
+      initialCash: hasExpenses ? deposit + clamp(expenses, 0, 1500000) : null,
+      income, debts,
+    };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = { calculateMortgage };
+  if (typeof document === 'undefined') return;
+
+  const money = n => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+  const percent = n => n.toLocaleString('es-ES', { maximumFractionDigits: 1 }) + '%';
+  const el = id => document.getElementById(id);
+  const value = id => el(id).value;
+  function sync(a, b) {
+    const number = el(a), slider = el(b);
+    number.addEventListener('input', () => { slider.value = number.value; render(); });
+    slider.addEventListener('input', () => { number.value = slider.value; render(); });
+    number.addEventListener('change', () => {
+      if (number.value !== '') {
+        const normalized = clamp(number.value, Number(number.min), Number(number.max));
+        number.value = String(a === 'years' ? Math.round(normalized) : normalized);
+        slider.value = number.value;
+      }
+      render();
+    });
+  }
+  function text(id, value) { el(id).textContent = value; }
+  function render() {
+    const required = ['price', 'savings', 'years', 'rate'];
+    const valid = required.every(id => {
+      const field = el(id), num = Number(field.value);
+      return field.value !== '' && Number.isFinite(num) && num >= Number(field.min) &&
+        num <= Number(field.max) && (id !== 'years' || Number.isInteger(num));
+    });
+    if (!valid) {
+      ['monthly', 'loan', 'ltv', 'interest', 'total', 'deposit', 'initialCash'].forEach(id => text(id, '—'));
+      text('loanLabel', 'Revisa el precio, la aportación, el plazo y el interés.');
+      text('cashNote', 'Completa los datos de la simulación para calcular el desembolso.');
+      text('affordability', 'Completa los datos para estimar el esfuerzo mensual.');
+      el('meter').style.width = '0%';
+      return;
+    }
+    const res = calculateMortgage({
+      price: value('price'), savings: value('savings'), years: value('years'), rate: value('rate'),
+      income: value('income'), debts: value('debts'), expenses: value('expenses'),
+    });
+    text('monthly', money(res.payment));
+    text('loanLabel', 'Importe de hipoteca: ' + money(res.principal) + ' · ' + res.years + ' años · TIN ' + res.rate.toLocaleString('es-ES', { maximumFractionDigits: 2 }) + '%');
+    text('loan', money(res.principal));
+    text('ltv', percent(res.ltv));
+    text('interest', money(res.interest));
+    text('total', money(res.total));
+    text('deposit', money(res.deposit));
+    text('initialCash', res.initialCash === null ? '—' : money(res.initialCash));
+    text('cashNote', res.initialCash === null
+      ? 'Introduce una estimación de impuestos y gastos para conocer el desembolso inicial.'
+      : 'Suma de la aportación al precio y los gastos que has introducido. No verifica que cubra todos los costes reales.');
+    el('meter').style.width = Math.min(100, res.combinedRatio ?? 0) + '%';
+    let msg = 'Añade tus ingresos para estimar el peso de la hipoteca y otras cuotas en tu economía.';
+    if (res.mortgageRatio !== null) {
+      msg = 'La cuota hipotecaria equivale al ' + percent(res.mortgageRatio) + ' de los ingresos netos mensuales.';
+      if (res.debts > 0) msg += ' Incluyendo las demás cuotas, el esfuerzo conjunto es del ' + percent(res.combinedRatio) + '.';
+      if (res.combinedRatio > 35) msg += ' Es un nivel de esfuerzo elevado como referencia orientativa.';
+      else if (res.combinedRatio > 30) msg += ' Conviene revisar el resto de gastos y deudas.';
+      else msg += ' Recuerda que la entidad analizará tu solvencia completa.';
+    }
+    text('affordability', msg);
+  }
+  sync('price', 'priceRange');
+  sync('savings', 'savingsRange');
+  sync('years', 'yearsRange');
+  sync('rate', 'rateRange');
+  ['income', 'debts', 'expenses'].forEach(id => el(id).addEventListener('input', render));
+  render();
+})();
