@@ -35,6 +35,7 @@
       const form = operation.form;
       const submit = form.querySelector('.form-submit');
       const status = form.querySelector('.form-status');
+      const steps = window.XTecaLeadSteps?.initialize(form);
       function showStatus(text) {
         status.textContent = text;
         status.hidden = !text;
@@ -66,6 +67,7 @@
         // Browsers may restore form selection after the initial script executes.
         updateOperation();
         updateLoans();
+        steps?.resync();
         if (event.persisted) {
           submit.disabled = false;
           resetVerification();
@@ -74,7 +76,7 @@
       });
       form.addEventListener('submit', async event => {
         event.preventDefault();
-        if (submit.disabled) return;
+        if (submit.disabled || (steps && !steps.allowSubmit())) return;
         const values = new URLSearchParams(new FormData(form));
         const source = window.XTecaAttribution?.currentSource() || (new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase() === 'instagram' ? 'instagram' : 'web');
         values.set('utm_source', source);
@@ -96,6 +98,8 @@
               ? 'La verificación de seguridad ha caducado o no se ha completado. Inténtalo de nuevo.'
               : response.status === 400
               ? 'Revisa los datos, el teléfono y el correo electrónico antes de volver a enviar.'
+              : response.status === 429
+              ? 'Hay demasiados intentos recientes. Espera unos minutos o contacta con XTeca por teléfono o WhatsApp.'
               : 'No se pudo confirmar la solicitud. Espera unos minutos y vuelve a enviarla.');
             resetVerification();
             submit.disabled = false;

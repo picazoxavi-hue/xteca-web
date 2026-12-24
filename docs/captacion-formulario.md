@@ -1,0 +1,10 @@
+# XTeca · Captación y conversión
+El acceso principal de la portada lleva al formulario directo /estudio/. Las páginas de servicios y el simulador mantienen el mismo destino. La portada conserva su formulario de contacto integrado.
+- Estudio completo: proyecto y provincia, plazo previsto opcional, datos económicos según operación, contacto y consentimiento. Los importes admiten céntimos en lugar de exigir cifras redondas.
+- Contacto inicial: proyecto y provincia, plazo opcional, nombre, teléfono, correo y consentimiento. No se envían ni guardan datos parciales antes del envío explícito. No hay cookies ni nuevos rastreadores. El cliente puede volver atrás sin perder sus respuestas.
+- Los dos recorridos conservan Turnstile, el antispam, el canal UTM permitido, el consentimiento original y la confirmación solo tras respuesta positiva del CRM. Ante un error se conservan los datos en pantalla y se muestra contacto alternativo por WhatsApp/teléfono.
+- CRM: el contacto inicial llega como NUEVA al circuito existente y lleva la indicación «Contacto inicial · pendiente de ampliar datos económicos». No equivale a lead precualificado; las cifras desconocidas permanecen ausentes. El plazo expresa intención declarada, no decisión de financiación.
+- El modo antiguo sin modalidad se trata como estudio completo. La deduplicación existente cubre reintentos idénticos dentro de su ventana; formularios distintos del mismo contacto requieren revisión comercial.
+- Despliegue en dos fases: primero API de CRM compatible con el nuevo modo; después formularios de XTeca. No se requieren migraciones, nuevas integraciones ni licencias. No enviar leads ficticios a producción.
+- Pruebas: `node --test tests/*.test.cjs`; `python -m unittest discover -s tests -p 'test_*.py'`. Prueba de navegador aislada: `node tests/lead-steps.browser.cjs` (requiere Playwright y Chromium).
+- Medición real: distinguir contactos iniciales de estudios completos, confirmar contactabilidad y completar perfil antes de contar leads cualificados. No inferir el incremento de conversión sin datos observados.
