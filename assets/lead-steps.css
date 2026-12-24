@@ -1,0 +1,29 @@
+/* Only the two mortgage intake forms; no other page layout is changed. */
+.lead-form [hidden]{display:none!important}
+.lead-progress{margin:0 0 25px;padding:12px 0 4px}
+.lead-progress-text{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#526174;font-weight:700}
+.lead-progress-text span:last-child{color:#1e5faf}
+.lead-progress progress{display:block;width:100%;height:7px;margin:9px 0 0;border:none;border-radius:20px;overflow:hidden;background:#e8edf4;accent-color:#1e5faf}
+.lead-progress progress::-webkit-progress-bar{background:#e8edf4;border-radius:20px}
+.lead-progress progress::-webkit-progress-value{background:#1e5faf;border-radius:20px}
+.lead-progress progress::-moz-progress-bar{background:#1e5faf;border-radius:20px}
+.lead-form .lead-step-title{font:800 clamp(20px,3vw,26px)/1.2 Manrope,'DM Sans',system-ui,sans-serif;letter-spacing:-.03em;color:#0b1f3b;margin:0 0 17px}
+.lead-form .lead-step-title:focus{outline:none}
+.lead-form .lead-hint{margin:-6px 0 18px;font-size:14px;line-height:1.55;color:#526174}
+.lead-modes,.lead-finance{border:0;padding:0;margin:0;min-width:0}
+.lead-modes legend{font-weight:700;font-size:13px;margin:0 0 9px;color:#0b1f3b}
+.lead-form .lead-mode{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid #dce3ed;border-radius:10px;margin-bottom:9px;min-height:58px;cursor:pointer;background:#fff;line-height:1.4}
+.lead-form .lead-mode:has(input:checked){border-color:#1e5faf;background:#f1f7ff}
+.lead-form .lead-mode input[type=radio]{appearance:auto;accent-color:#1e5faf;width:18px;height:18px;min-height:0;margin:2px 0 0;flex:0 0 18px}
+.lead-mode strong{display:block;font-size:14px;color:#0b1f3b}
+.lead-mode small{display:block;color:#526174;font-weight:400;font-size:12px;margin-top:3px}
+.lead-actions{display:flex;align-items:stretch;gap:10px;margin-top:18px}
+.lead-actions .lead-next,.lead-actions .form-submit{flex:1;min-width:0;width:auto;border:0;border-radius:8px;min-height:50px;justify-content:center;cursor:pointer}
+.lead-back{border:1px solid #cdd7e3;background:#fff;color:#0b1f3b;font:700 13px 'DM Sans',system-ui,sans-serif;padding:0 16px;min-height:50px;border-radius:8px;cursor:pointer}
+.lead-back:hover{border-color:#1e5faf;color:#1e5faf}
+.lead-form .lead-alternative{font-size:12px;line-height:1.6;color:#526174;margin:15px 0 0;padding-top:14px;border-top:1px solid #e8edf4}
+.lead-form .lead-alternative a{font-weight:700;text-decoration:underline;color:#1e5faf}
+.lead-form .lead-finance > label{display:block}
+.lead-form .form-status{margin:12px 0;padding:12px;border-radius:8px;background:#eaf2fc;color:#0b1f3b;line-height:1.5}
+.lead-form input:not([type=checkbox]):not([type=radio]),.lead-form select,.lead-form textarea{font-size:16px;min-height:44px}
+@media(max-width:480px){.lead-actions{gap:7px}.lead-back{padding:0 10px}.lead-form .lead-step-title{font-size:22px}.lead-mode small{font-size:12px}}

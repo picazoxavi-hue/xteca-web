@@ -200,6 +200,7 @@
     @media(max-width:600px){.hero-photo{inset:auto 0 0;width:100%;height:44%;opacity:.55;background-position:center}.hero:before{background:linear-gradient(180deg,#0B1F3B 0%,#0B1F3B 48%,rgba(11,31,59,.88) 67%,rgba(11,31,59,.35) 100%)}.hero-grid{padding:3.5rem 1.25rem 2rem}.hero-copy{width:100%}.hero-benefit{font-size:.94rem}.hero-bottom{margin:0 1.25rem}}
   </style>
 
+<link rel="stylesheet" href="/assets/lead-steps.css?v=20261224-conversion">
 </head>
 <body>
   <header class="site-header">
@@ -228,7 +229,7 @@
       <a href="#fundador">Quién soy</a>
       <a href="blog.html">Blogs y Noticias</a>
       <a class="nav-partners" href="colaboradores.html">Colaboradores &amp; API&#39;s</a>
-      <a class="nav-cta" href="#contacto">Solicitar estudio</a>
+      <a class="nav-cta" href="/estudio/">Solicitar estudio</a>
     </nav>
   </header>
 
@@ -245,7 +246,7 @@
             <div class="hero-benefit"><span class="hero-benefit-icon" aria-hidden="true">◇</span><span>Buscamos las mejores condiciones para cumplir <strong>tus proyectos y sueños.</strong></span></div>
           </div>
           <div class="hero-actions">
-            <a class="button button-primary" href="#contacto">Quiero estudiar mi hipoteca <span>→</span></a>
+            <a class="button button-primary" href="/estudio/">Quiero estudiar mi hipoteca <span>→</span></a>
             <a class="text-link" href="#proceso">Descubre cómo trabajamos</a>
           </div>
           <div class="hero-note"><span class="note-icon">✓</span> Atención cercana · Análisis personalizado · Acompañamiento</div>
@@ -404,9 +405,14 @@
         <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
 
         <div class="form-title"><span>SOLICITA TU ESTUDIO HIPOTECARIO</span><small>* Campos obligatorios</small></div>
-        <p class="form-intro">Selecciona tu operación y cuéntanos los datos básicos. Revisaremos tu solicitud y contactaremos contigo.</p>
-
-        <label>¿Qué operación necesitas? *
+        <p class="form-intro">Cuéntanos qué necesitas y te ayudaremos a valorar tus opciones.</p>
+        <div class="lead-progress" data-lead-progress hidden>
+          <div class="lead-progress-text"><span data-lead-step-label>Paso 1 de 3</span><span data-lead-step-name>Tu proyecto</span></div>
+          <progress data-lead-progress-bar max="3" value="1" aria-label="Progreso de la solicitud"></progress>
+        </div>
+        <section data-lead-step="project" aria-labelledby="lead-project-title">
+          <h2 class="lead-step-title" id="lead-project-title" tabindex="-1">Tu proyecto</h2>
+          <label>¿Qué operación necesitas? *
           <select name="tipo_de_operacion" id="tipoOperacion" required>
             <option value="">Selecciona una operación</option>
             <option value="Compra">Compra de vivienda</option>
@@ -415,11 +421,27 @@
             <option value="Refinanciacion">Refinanciación o reunificación</option>
           </select>
         </label>
-
+          <label><span id="labelProvincia">Provincia de compra</span> *<select name="provincia" required>
+            <option value="">Selecciona provincia</option>
+            <option>Álava</option><option>Albacete</option><option>Alicante</option><option>Almería</option><option>Asturias</option><option>Ávila</option><option>Badajoz</option><option>Barcelona</option><option>Burgos</option><option>Cáceres</option><option>Cádiz</option><option>Cantabria</option><option>Castellón</option><option>Ciudad Real</option><option>Córdoba</option><option>Cuenca</option><option>Girona</option><option>Granada</option><option>Guadalajara</option><option>Gipuzkoa</option><option>Huelva</option><option>Huesca</option><option>Illes Balears</option><option>Jaén</option><option>La Coruña</option><option>La Rioja</option><option>Las Palmas</option><option>León</option><option>Lleida</option><option>Lugo</option><option>Madrid</option><option>Málaga</option><option>Murcia</option><option>Navarra</option><option>Ourense</option><option>Palencia</option><option>Pontevedra</option><option>Salamanca</option><option>Santa Cruz de Tenerife</option><option>Segovia</option><option>Sevilla</option><option>Soria</option><option>Tarragona</option><option>Teruel</option><option>Toledo</option><option>Valencia</option><option>Valladolid</option><option>Bizkaia</option><option>Zamora</option><option>Zaragoza</option><option>Ceuta</option><option>Melilla</option>
+          </select></label>
+          <label>¿Cuándo te gustaría avanzar?
+            <select name="plazo_proyecto"><option value="">Selecciona (opcional)</option><option>Menos de 3 meses</option><option>De 3 a 6 meses</option><option>Más de 6 meses</option><option>Por definir</option></select>
+          </label>
+          <fieldset class="lead-modes">
+            <legend>¿Cómo prefieres empezar?</legend>
+            <label class="lead-mode"><input type="radio" name="modalidad" value="estudio" checked><span><strong>Estudio completo</strong><small>Ya tengo cifras aproximadas de mi operación.</small></span></label>
+            <label class="lead-mode"><input type="radio" name="modalidad" value="contacto"><span><strong>Prefiero que me contactéis</strong><small>Dejo mis datos y ampliamos la información juntos.</small></span></label>
+          </fieldset>
+        </section>
+        <section data-lead-step="finance" aria-labelledby="lead-finance-title">
+          <h2 class="lead-step-title" id="lead-finance-title" tabindex="-1">Tu situación económica</h2>
+          <p class="lead-hint">Indica cifras aproximadas; podremos confirmarlas más adelante.</p>
+          <fieldset data-lead-finance class="lead-finance">
         <div class="operation-fields" id="camposCompra" hidden>
           <h3>Datos de la compra</h3>
           <div class="form-row">
-            <label>Precio de compra estimado (€) *<input name="compra_precio" data-required="true" type="number" min="0" step="1000" placeholder="Ej. 250000"></label>
+            <label>Precio de compra estimado (€) *<input name="compra_precio" data-required="true" type="number" min="0" max="999999999999.99" step="0.01" inputmode="decimal" placeholder="Ej. 250000"></label>
             <label>¿Es vivienda habitual?<select name="compra_vivienda_habitual"><option value="">Selecciona</option><option>Sí</option><option>No, segunda residencia</option></select></label>
           </div>
           <label>¿La vivienda está elegida o reservada?<select name="compra_estado"><option value="">Selecciona</option><option>Estoy buscando</option><option>Ya he encontrado vivienda</option><option>He firmado reserva o arras</option></select></label>
@@ -428,7 +450,7 @@
         <div class="operation-fields" id="camposInversion" hidden>
           <h3>Datos de la inversión</h3>
           <div class="form-row">
-            <label>Precio de compra estimado (€) *<input name="inversion_precio" data-required="true" type="number" min="0" step="1000" placeholder="Ej. 180000"></label>
+            <label>Precio de compra estimado (€) *<input name="inversion_precio" data-required="true" type="number" min="0" max="999999999999.99" step="0.01" inputmode="decimal" placeholder="Ej. 180000"></label>
             <label>Finalidad de la inversión<select name="inversion_finalidad"><option value="">Selecciona</option><option>Alquiler residencial</option><option>Alquiler turístico</option><option>Reforma y posterior venta</option><option>Otra inversión</option></select></label>
           </div>
           <label>¿Tienes experiencia como inversor?<select name="inversion_experiencia"><option value="">Selecciona</option><option>Sí</option><option>No, sería mi primera inversión</option></select></label>
@@ -438,10 +460,10 @@
           <h3>Datos de tu hipoteca actual</h3>
           <div class="form-row">
             <label>Banco actual<input name="subrogacion_banco" placeholder="Entidad bancaria"></label>
-            <label>Capital pendiente aproximado (€) *<input name="subrogacion_capital" data-required="true" type="number" min="0" step="1000" placeholder="Ej. 150000"></label>
+            <label>Capital pendiente aproximado (€) *<input name="subrogacion_capital" data-required="true" type="number" min="0" max="999999999999.99" step="0.01" inputmode="decimal" placeholder="Ej. 150000"></label>
           </div>
           <div class="form-row">
-            <label>Cuota mensual actual (€)<input name="subrogacion_cuota" type="number" min="0" step="10" placeholder="Ej. 850"></label>
+            <label>Cuota mensual actual (€)<input name="subrogacion_cuota" type="number" min="0" max="999999999999.99" step="0.01" inputmode="decimal" placeholder="Ej. 850"></label>
             <label>Años pendientes<input name="subrogacion_plazo" type="number" min="0" max="50" step="1" placeholder="Ej. 22"></label>
           </div>
         </div>
@@ -449,18 +471,13 @@
         <div class="operation-fields" id="camposRefinanciacion" hidden>
           <h3>Datos de la refinanciación</h3>
           <div class="form-row">
-            <label>Capital hipotecario pendiente (€)<input name="refinanciacion_hipoteca" type="number" min="0" step="1000" placeholder="Si tienes hipoteca"></label>
-            <label>Importe adicional que necesitas (€)<input name="refinanciacion_liquidez" type="number" min="0" step="1000" placeholder="Si necesitas liquidez"></label>
+            <label>Capital hipotecario pendiente (€)<input name="refinanciacion_hipoteca" type="number" min="0" max="999999999999.99" step="0.01" inputmode="decimal" placeholder="Si tienes hipoteca"></label>
+            <label>Importe adicional que necesitas (€)<input name="refinanciacion_liquidez" type="number" min="0" max="999999999999.99" step="0.01" inputmode="decimal" placeholder="Si necesitas liquidez"></label>
           </div>
           <label>¿Qué necesitas refinanciar?<select name="refinanciacion_objetivo"><option value="">Selecciona</option><option>Mejorar condiciones de mi hipoteca</option><option>Reunificar préstamos y deudas</option><option>Obtener liquidez</option><option>Otra finalidad</option></select></label>
         </div>
 
-        <div class="form-divider"><span>DATOS PERSONALES Y FINANCIEROS</span></div>
-        <div class="form-row">
-          <label>Nombre y apellidos *<input name="nombre" autocomplete="name" required placeholder="Cómo te llamas"></label>
-          <label>Teléfono *<input name="telefono" type="tel" autocomplete="tel" required placeholder="Tu teléfono de contacto"></label>
-        </div>
-        <label>Correo electrónico *<input name="email" type="email" autocomplete="email" required placeholder="nombre@correo.com"></label>
+
         <div class="form-row">
           <label>Situación laboral *
             <select name="situacion_laboral" required>
@@ -468,29 +485,41 @@
               <option>Indefinido</option><option>Funcionario</option><option>Temporal</option><option>Pensionista</option><option>Autónomo</option>
             </select>
           </label>
-          <label>Ingresos netos mensuales (€) *<input name="ingresos_netos_mensuales" type="number" min="0" step="50" required placeholder="Ej. 3000"></label>
+          <label>Ingresos netos mensuales (€) *<input name="ingresos_netos_mensuales" type="number" min="0" max="999999999999.99" step="0.01" inputmode="decimal" required placeholder="Ej. 3000"></label>
         </div>
         <div class="form-row">
           <label>¿Tienes otros préstamos u obligaciones? *
             <select name="otros_prestamos" id="otrosPrestamos" required><option value="">Selecciona</option><option value="No">No</option><option value="Si">Sí</option></select>
           </label>
-          <label>Cuota mensual total de otros préstamos (€)<input name="cuota_otros_prestamos" id="cuotaOtros" type="number" min="0" step="10" placeholder="Ej. 350" disabled></label>
+          <label>Cuota mensual total de otros préstamos (€)<input name="cuota_otros_prestamos" id="cuotaOtros" type="number" min="0" max="999999999999.99" step="0.01" inputmode="decimal" placeholder="Ej. 350" disabled></label>
         </div>
-        <div class="form-row">
-          <label><span id="labelProvincia">Provincia de compra</span> *<select name="provincia" required>
-            <option value="">Selecciona provincia</option>
-            <option>Álava</option><option>Albacete</option><option>Alicante</option><option>Almería</option><option>Asturias</option><option>Ávila</option><option>Badajoz</option><option>Barcelona</option><option>Burgos</option><option>Cáceres</option><option>Cádiz</option><option>Cantabria</option><option>Castellón</option><option>Ciudad Real</option><option>Córdoba</option><option>Cuenca</option><option>Girona</option><option>Granada</option><option>Guadalajara</option><option>Gipuzkoa</option><option>Huelva</option><option>Huesca</option><option>Illes Balears</option><option>Jaén</option><option>La Coruña</option><option>La Rioja</option><option>Las Palmas</option><option>León</option><option>Lleida</option><option>Lugo</option><option>Madrid</option><option>Málaga</option><option>Murcia</option><option>Navarra</option><option>Ourense</option><option>Palencia</option><option>Pontevedra</option><option>Salamanca</option><option>Santa Cruz de Tenerife</option><option>Segovia</option><option>Sevilla</option><option>Soria</option><option>Tarragona</option><option>Teruel</option><option>Toledo</option><option>Valencia</option><option>Valladolid</option><option>Bizkaia</option><option>Zamora</option><option>Zaragoza</option><option>Ceuta</option><option>Melilla</option>
-          </select></label>
-          <label>Ahorro o inversión de capital prevista (€) *<input name="ahorro_capital_previsto" type="number" min="0" step="500" required placeholder="Ej. 50000"></label>
-        </div>
-        <label>Información adicional (opcional)<textarea name="mensaje" rows="3" placeholder="Cuéntanos cualquier detalle relevante de tu operación."></textarea></label>
 
-        <label class="consent"><input type="checkbox" name="consentimiento" value="Acepto la política de privacidad y el tratamiento de mis datos para gestionar esta solicitud" required><span>He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y consiento el tratamiento de mis datos para gestionar y responder a mi solicitud. *</span></label>
+          <label>Ahorro o inversión de capital prevista (€) *<input name="ahorro_capital_previsto" type="number" min="0" max="999999999999.99" step="0.01" inputmode="decimal" required placeholder="Ej. 50000"></label>
+          </fieldset>
+        </section>
+        <section data-lead-step="contact" aria-labelledby="lead-contact-title">
+          <h2 class="lead-step-title" id="lead-contact-title" tabindex="-1">¿Cómo contactamos contigo?</h2>
+        <div class="form-row">
+          <label>Nombre y apellidos *<input name="nombre" autocomplete="name" maxlength="254" required placeholder="Cómo te llamas"></label>
+          <label>Teléfono *<input name="telefono" type="tel" autocomplete="tel" maxlength="32" required placeholder="Tu teléfono de contacto"></label>
+        </div>
+        <label>Correo electrónico *<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="nombre@correo.com"></label>
+
+        <label>Información adicional (opcional)<textarea name="mensaje" rows="3" maxlength="4000" placeholder="Cuéntanos cualquier detalle relevante de tu operación."></textarea></label>
+
+        <label class="consent"><input type="checkbox" name="consentimiento" value="Acepto la política de privacidad y el tratamiento de mis datos para gestionar esta solicitud" required><span>He leído la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y consiento el tratamiento de mis datos para gestionar y responder a mi solicitud. *</span></label>
         <p class="privacy-hint">En esta fase solo solicitamos información inicial. No adjuntes DNI, nóminas, declaraciones fiscales ni extractos bancarios.</p>
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAG90CgaISo9qaY6G" data-action="web_lead" data-theme="auto" data-appearance="interaction-only" data-language="es" data-error-callback="xtecaTurnstileError" data-expired-callback="xtecaTurnstileExpired" data-callback="xtecaTurnstileSuccess"></div>
         <p class="form-status" role="status" aria-live="polite" hidden></p>
-        <button class="button button-primary form-submit" type="submit">Enviar solicitud <span>→</span></button>
+
+        </section>
+        <div class="lead-actions">
+          <button type="button" class="lead-back" data-lead-back hidden>← Atrás</button>
+          <button type="button" class="button button-primary lead-next" data-lead-next hidden>Continuar <span>→</span></button>
+          <button class="button button-primary form-submit" type="submit">Enviar solicitud <span>→</span></button>
+        </div>
         <p class="form-footnote">El envío de esta solicitud no implica aprobación ni concesión de financiación.</p>
+        <p class="lead-alternative">¿Prefieres hablar con nosotros? <a href="https://wa.me/34644921579?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20hipoteca." target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> o <a href="tel:+34644921579">llámanos</a>.</p>
       </form>
     </section>
   </main>
@@ -545,7 +574,7 @@
   </footer>
   <script src="/script.js?v=20261224-attribution"></script>
 
-  <script src="/assets/lead-form.js?v=20261224-attribution"></script>
+  <script src="/assets/lead-steps.js?v=20261224-conversion"></script><script src="/assets/lead-form.js?v=20261224-conversion"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 
