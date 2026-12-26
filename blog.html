@@ -14,20 +14,25 @@
     .xteca-blog-head h2 em{color:#1E5FAF;font-style:normal}
     .xteca-blog-head p{max-width:460px;color:#667085;line-height:1.65;margin:.7rem 0 0}
     .xteca-blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-    .xteca-blog-card{display:flex;flex-direction:column;min-height:260px;padding:1.5rem;background:#fff;border:1px solid rgba(11,31,59,.09);border-radius:16px;box-shadow:0 10px 28px rgba(11,31,59,.045)}
+    .xteca-blog-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid rgba(11,31,59,.09);border-radius:16px;box-shadow:0 10px 28px rgba(11,31,59,.045);transition:box-shadow .2s,transform .2s}
+    .xteca-blog-card:hover{box-shadow:0 15px 32px rgba(11,31,59,.12);transform:translateY(-3px)}
+    .xteca-blog-card-body{display:flex;flex-direction:column;flex:1;padding:1.35rem 1.5rem 1.5rem}
+    .xteca-blog-card .xteca-blog-cover{display:block;margin:0;padding:0;overflow:hidden;background:#e6edf5;aspect-ratio:16/10}
+    .xteca-blog-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+    .xteca-blog-card:hover .xteca-blog-cover img{transform:scale(1.035)}
+    @media(prefers-reduced-motion:reduce){.xteca-blog-card,.xteca-blog-cover img{transition:none}.xteca-blog-card:hover,.xteca-blog-card:hover .xteca-blog-cover img{transform:none}}
     .xteca-blog-tag{color:#1E5FAF;font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
     .xteca-blog-card h3{margin:.9rem 0 .7rem;color:#0B1F3B;font:700 1.18rem/1.35 Manrope,sans-serif}
     .xteca-blog-card p{margin:0;color:#667085;line-height:1.65;font-size:.92rem}
     .xteca-blog-card a{margin-top:auto;padding-top:1.2rem;color:#1E5FAF;text-decoration:none;font-weight:700;font-size:.9rem}
     .xteca-blog-card a:hover{text-decoration:underline}
     .xteca-blog-all{display:inline-flex;margin-top:1.6rem;color:#1E5FAF;text-decoration:none;font-weight:700}
-    .xteca-blog-page{max-width:1120px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px}
+    .xteca-blog-page{max-width:1248px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px}
     .xteca-blog-page .blog-eyebrow{color:#1E5FAF;font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
     .xteca-blog-page h1{max-width:850px;margin:.8rem 0 1rem;color:#0B1F3B;font:800 clamp(2.3rem,5vw,4rem)/1.08 Manrope,sans-serif;letter-spacing:-.045em}
     .xteca-blog-page .blog-intro{max-width:760px;color:#667085;font-size:1.1rem;line-height:1.7}
-    .xteca-blog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
-    .xteca-blog-list article{padding:1.6rem;border:1px solid rgba(11,31,59,.1);border-radius:16px;background:#fff}
-    .xteca-blog-list h2{margin:.7rem 0;color:#0B1F3B;font:700 1.35rem/1.3 Manrope,sans-serif}
+    .xteca-blog-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2.5rem}
+    .xteca-blog-list h2{margin:.9rem 0 .7rem;color:#0B1F3B;font:700 1.18rem/1.35 Manrope,sans-serif}
     .xteca-blog-list p{color:#667085;line-height:1.65}
     .xteca-blog-list a,.xteca-article a{color:#1E5FAF}
     .xteca-article{max-width:850px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px;color:#344054}
@@ -44,6 +49,7 @@
     .xteca-article .article-cta a{display:inline-block;margin-top:.5rem;padding:.85rem 1.1rem;border-radius:8px;background:#1E5FAF;color:white;text-decoration:none;font-weight:700}
     .xteca-blog-breadcrumb{margin-bottom:1.5rem;font-size:.88rem;color:#667085}
     .xteca-blog-breadcrumb a{color:#1E5FAF}
+    @media(min-width:761px) and (max-width:980px){.xteca-blog-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:760px){.xteca-blog-head{display:block}.xteca-blog-grid,.xteca-blog-list{grid-template-columns:1fr}.xteca-blog-card{min-height:unset}}
 
 .xteca-blog-page{min-height:55vh}
@@ -106,15 +112,80 @@
   <span class="blog-eyebrow">ACTUALIDAD · GUÍAS · FINANCIACIÓN</span>
   <h1>Blogs y Noticias</h1>
   <p class="blog-intro">Un espacio para entender mejor el mercado hipotecario, conocer opciones de financiación y preparar cada decisión con información clara y práctica.</p>
+  <!-- Cada entrada tiene portada local WebP, enlace y resumen. Mantener el mismo patrón al publicar. -->
   <div class="xteca-blog-list">
-    <article><span class="xteca-blog-tag">Actualidad hipotecaria · Euríbor</span><h2>Euríbor de noviembre de 2026: cómo afecta a tu hipoteca</h2><p>El dato oficial de noviembre y un ejemplo para entender cuánto podría variar la mensualidad de una hipoteca variable.</p><a href="euribor-noviembre-2026-revision-hipoteca.html">Leer análisis del euríbor →</a></article>
-    <article><span class="xteca-blog-tag">Barcelona · Guía local</span><h2>Hipotecas en Barcelona: cómo comprar con pocos ahorros</h2><p>Gastos de compra en Cataluña, requisitos del inmueble y préstamo ICF de emancipación.</p><a href="hipotecas-barcelona.html">Leer guía de hipotecas en Barcelona →</a></article>
-    <article><span class="xteca-blog-tag">Autónomos · Guía</span><h2>Hipoteca para autónomos: qué documentación preparar</h2><p>Checklist de actividad, ingresos, declaraciones fiscales y financiación para presentar tu perfil.</p><a href="hipoteca-autonomos-documentacion.html">Leer guía para autónomos →</a></article>
-    <article><span class="xteca-blog-tag">Compra de vivienda · Guía</span><h2>¿Cuánto dinero necesito para comprar una vivienda con hipoteca?</h2><p>Compara entrada y dinero inicial en tres escenarios de financiación y calcula tu presupuesto con el simulador.</p><a href="cuanto-dinero-necesito-para-comprar-vivienda.html">Leer guía de ahorros para comprar vivienda →</a></article>
-    <article><span class="xteca-blog-tag">Financiación · Guía</span><h2>Cómo conseguir una hipoteca al 100 % sin ahorros: opciones y requisitos</h2><p>Descubre qué significa financiar el 100 % del precio, qué analiza el banco y qué circunstancias pueden influir en la viabilidad de una operación.</p><a href="como-conseguir-hipoteca-100-sin-ahorros.html">Leer artículo completo →</a></article>
-    <article><span class="xteca-blog-tag">Planificación · Guía</span><h2>Cómo preparar tu perfil financiero antes de pedir una hipoteca</h2><p>Organiza ingresos, préstamos, ahorros y documentación antes de solicitar una hipoteca. Aprende a estimar tu capacidad de pago y preparar tu compra.</p><a href="preparar-perfil-antes-de-pedir-hipoteca.html">Leer artículo completo →</a></article>
-    <article><span class="xteca-blog-tag">Mercado hipotecario · Guía</span><h2>Cómo comparar ofertas hipotecarias más allá de la cuota mensual</h2><p>Aprende a comparar el TIN, la TAE, los seguros, las comisiones y el plazo de distintas ofertas hipotecarias antes de contratar.</p><a href="comparar-ofertas-hipotecarias.html">Leer artículo completo →</a></article>
-    <article><span class="xteca-blog-tag">Refinanciación · Guía</span><h2>Reunificación de deudas: cuándo puede ayudar y qué costes debes revisar</h2><p>Entiende cómo funciona la reunificación de deudas, qué analiza la entidad y los riesgos de reducir la cuota mediante un plazo más largo.</p><a href="reunificacion-de-deudas.html">Leer artículo completo →</a></article>
+    <article class="xteca-blog-card">
+      <a class="xteca-blog-cover" href="euribor-noviembre-2026-revision-hipoteca.html" aria-label="Leer: Euríbor de noviembre de 2026: cómo afecta a tu hipoteca"><img src="assets/blog/euribor.webp" alt="Gráfico financiero en un ordenador" width="512" height="512" loading="lazy" decoding="async"></a>
+      <div class="xteca-blog-card-body">
+        <span class="xteca-blog-tag">Actualidad hipotecaria · Euríbor</span>
+        <h2>Euríbor de noviembre de 2026: cómo afecta a tu hipoteca</h2>
+        <p>El dato oficial de noviembre y un ejemplo para entender cuánto podría variar la mensualidad de una hipoteca variable.</p>
+        <a href="euribor-noviembre-2026-revision-hipoteca.html" aria-label="Leer artículo: Euríbor de noviembre de 2026: cómo afecta a tu hipoteca">Leer artículo <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="xteca-blog-card">
+      <a class="xteca-blog-cover" href="hipotecas-barcelona.html" aria-label="Leer: Hipotecas en Barcelona: cómo comprar con pocos ahorros"><img src="assets/blog/barcelona.webp" alt="Edificios residenciales del Eixample de Barcelona" width="512" height="512" loading="lazy" decoding="async"></a>
+      <div class="xteca-blog-card-body">
+        <span class="xteca-blog-tag">Barcelona · Guía local</span>
+        <h2>Hipotecas en Barcelona: cómo comprar con pocos ahorros</h2>
+        <p>Gastos de compra en Cataluña, requisitos del inmueble y préstamo ICF de emancipación.</p>
+        <a href="hipotecas-barcelona.html" aria-label="Leer artículo: Hipotecas en Barcelona: cómo comprar con pocos ahorros">Leer artículo <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="xteca-blog-card">
+      <a class="xteca-blog-cover" href="hipoteca-autonomos-documentacion.html" aria-label="Leer: Hipoteca para autónomos: qué documentación preparar"><img src="assets/blog/autonomos.webp" alt="Profesional autónomo revisando sus documentos" width="512" height="512" loading="lazy" decoding="async"></a>
+      <div class="xteca-blog-card-body">
+        <span class="xteca-blog-tag">Autónomos · Guía</span>
+        <h2>Hipoteca para autónomos: qué documentación preparar</h2>
+        <p>Checklist de actividad, ingresos, declaraciones fiscales y financiación para presentar tu perfil.</p>
+        <a href="hipoteca-autonomos-documentacion.html" aria-label="Leer artículo: Hipoteca para autónomos: qué documentación preparar">Leer artículo <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="xteca-blog-card">
+      <a class="xteca-blog-cover" href="cuanto-dinero-necesito-para-comprar-vivienda.html" aria-label="Leer: ¿Cuánto dinero necesito para comprar una vivienda con hipoteca?"><img src="assets/blog/ahorros.webp" alt="Calculadora, ahorros y una pequeña casa" width="512" height="512" loading="lazy" decoding="async"></a>
+      <div class="xteca-blog-card-body">
+        <span class="xteca-blog-tag">Compra de vivienda · Guía</span>
+        <h2>¿Cuánto dinero necesito para comprar una vivienda con hipoteca?</h2>
+        <p>Compara entrada y dinero inicial en tres escenarios de financiación y calcula tu presupuesto con el simulador.</p>
+        <a href="cuanto-dinero-necesito-para-comprar-vivienda.html" aria-label="Leer artículo: ¿Cuánto dinero necesito para comprar una vivienda con hipoteca?">Leer artículo <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="xteca-blog-card">
+      <a class="xteca-blog-cover" href="como-conseguir-hipoteca-100-sin-ahorros.html" aria-label="Leer: Cómo conseguir una hipoteca al 100 % sin ahorros: opciones y requisitos"><img src="assets/blog/hipoteca-100.webp" alt="Pareja con las llaves de su nueva vivienda" width="512" height="512" loading="lazy" decoding="async"></a>
+      <div class="xteca-blog-card-body">
+        <span class="xteca-blog-tag">Financiación · Guía</span>
+        <h2>Cómo conseguir una hipoteca al 100 % sin ahorros: opciones y requisitos</h2>
+        <p>Descubre qué significa financiar el 100 % del precio, qué analiza el banco y qué circunstancias pueden influir en la viabilidad de una operación.</p>
+        <a href="como-conseguir-hipoteca-100-sin-ahorros.html" aria-label="Leer artículo: Cómo conseguir una hipoteca al 100 % sin ahorros: opciones y requisitos">Leer artículo <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="xteca-blog-card">
+      <a class="xteca-blog-cover" href="preparar-perfil-antes-de-pedir-hipoteca.html" aria-label="Leer: Cómo preparar tu perfil financiero antes de pedir una hipoteca"><img src="assets/blog/perfil-financiero.webp" alt="Documentación financiera y calculadora" width="512" height="512" loading="lazy" decoding="async"></a>
+      <div class="xteca-blog-card-body">
+        <span class="xteca-blog-tag">Planificación · Guía</span>
+        <h2>Cómo preparar tu perfil financiero antes de pedir una hipoteca</h2>
+        <p>Organiza ingresos, préstamos, ahorros y documentación antes de solicitar una hipoteca. Aprende a estimar tu capacidad de pago y preparar tu compra.</p>
+        <a href="preparar-perfil-antes-de-pedir-hipoteca.html" aria-label="Leer artículo: Cómo preparar tu perfil financiero antes de pedir una hipoteca">Leer artículo <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="xteca-blog-card">
+      <a class="xteca-blog-cover" href="comparar-ofertas-hipotecarias.html" aria-label="Leer: Cómo comparar ofertas hipotecarias más allá de la cuota mensual"><img src="assets/blog/comparar-ofertas.webp" alt="Documentación de dos ofertas hipotecarias y calculadora" width="512" height="512" loading="lazy" decoding="async"></a>
+      <div class="xteca-blog-card-body">
+        <span class="xteca-blog-tag">Mercado hipotecario · Guía</span>
+        <h2>Cómo comparar ofertas hipotecarias más allá de la cuota mensual</h2>
+        <p>Aprende a comparar el TIN, la TAE, los seguros, las comisiones y el plazo de distintas ofertas hipotecarias antes de contratar.</p>
+        <a href="comparar-ofertas-hipotecarias.html" aria-label="Leer artículo: Cómo comparar ofertas hipotecarias más allá de la cuota mensual">Leer artículo <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="xteca-blog-card">
+      <a class="xteca-blog-cover" href="reunificacion-de-deudas.html" aria-label="Leer: Reunificación de deudas: cuándo puede ayudar y qué costes debes revisar"><img src="assets/blog/reunificacion-deudas.webp" alt="Pareja organizando sus facturas y presupuesto familiar" width="512" height="512" loading="lazy" decoding="async"></a>
+      <div class="xteca-blog-card-body">
+        <span class="xteca-blog-tag">Refinanciación · Guía</span>
+        <h2>Reunificación de deudas: cuándo puede ayudar y qué costes debes revisar</h2>
+        <p>Entiende cómo funciona la reunificación de deudas, qué analiza la entidad y los riesgos de reducir la cuota mediante un plazo más largo.</p>
+        <a href="reunificacion-de-deudas.html" aria-label="Leer artículo: Reunificación de deudas: cuándo puede ayudar y qué costes debes revisar">Leer artículo <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
   </div>
   <p style="margin-top:2.5rem"><a class="text-link blue-link" href="/estudio/">¿Quieres estudiar tu operación? Solicita un primer estudio →</a></p>
 </main><footer class="xteca-footer">
