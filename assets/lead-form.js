@@ -80,6 +80,13 @@
         const values = new URLSearchParams(new FormData(form));
         const source = window.XTecaAttribution?.currentSource() || (new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase() === 'instagram' ? 'instagram' : 'web');
         values.set('utm_source', source);
+        const query = new URLSearchParams(window.location.search);
+        if (source === 'google' && query.getAll('utm_source').join(',') === 'google' &&
+            query.getAll('utm_medium').join(',') === 'cpc' &&
+            query.getAll('utm_campaign').join(',') === 'compra_es') {
+          values.set('utm_medium', 'cpc');
+          values.set('utm_campaign', 'compra_es');
+        }
         if (values.get('_honey')) return;
         if (!values.get('cf-turnstile-response')) {
           showVerificationNotice(verificationNotice || 'Completa la verificación de seguridad y vuelve a enviar. Si no aparece, recarga la página.');
@@ -113,6 +120,8 @@
         } finally {
           clearTimeout(timer);
         }
+        // Local signal only. Never include contact or financial data.
+        window.dispatchEvent(new Event('xteca:lead-confirmed'));
         showStatus('Solicitud recibida. Contactaremos contigo.');
         // The CRM has confirmed receipt. Keep the confirmation on XTeca.
         window.location.replace('/gracias.html');
