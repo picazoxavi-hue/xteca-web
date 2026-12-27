@@ -78,14 +78,20 @@
 .xteca-banks{background:#fff;padding:2.1rem 0 1.65rem;border-top:1px solid rgba(11,31,59,.07);border-bottom:1px solid rgba(11,31,59,.07);overflow:hidden}
 .xteca-banks-inner{max-width:1240px;margin:0 auto;padding:0 24px}
 .xteca-banks-track-wrap{overflow:hidden;position:relative;display:flex;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.xteca-banks-track{display:flex;align-items:center;width:max-content;gap:clamp(2rem,4vw,4.2rem);animation:xteca-bank-scroll 46s linear infinite;flex-shrink:0}
-.xteca-banks-track:hover{animation-play-state:paused}
+.xteca-banks-track{display:flex;align-items:center;width:max-content;gap:clamp(2rem,4vw,4.2rem);padding-right:clamp(2rem,4vw,4.2rem);animation:xteca-bank-scroll 46s linear infinite;flex-shrink:0}
+.xteca-banks-track-wrap:hover .xteca-banks-track{animation-play-state:paused}
 .xteca-bank-logo{width:180px;height:68px;display:flex;align-items:center;justify-content:center;flex:0 0 180px}
-.xteca-bank-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.xteca-bank-logo img{display:block;width:94%;height:78%;object-fit:contain;box-sizing:border-box}
+.xteca-bank-logo:nth-child(1) img,.xteca-bank-logo:nth-child(7) img{width:72%}
+.xteca-bank-logo:nth-child(10) img{width:82%}
+.xteca-bank-logo:nth-child(11) img,.xteca-bank-logo:nth-child(12) img{height:96%}
+.xteca-bank-logo:nth-child(2) img,.xteca-bank-logo:nth-child(5) img,.xteca-bank-logo:nth-child(6) img{height:88%;padding:7px 12px;border-radius:8px;background:#001e60}
+.xteca-bank-logo:nth-child(5) img{background:#005e44}
+.xteca-bank-logo:nth-child(6) img{background:#237453}
 .xteca-banks-caption{text-align:center;margin:1.15rem 0 0;color:#0B1F3B;font:700 .82rem Manrope,sans-serif;letter-spacing:.08em}
-@keyframes xteca-bank-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.xteca-banks-track{animation:none;flex-wrap:wrap;width:100%;justify-content:center}.xteca-banks-track-wrap{mask-image:none}}
-@media(max-width:600px){.xteca-banks{padding:1.5rem 0 1.2rem}.xteca-bank-logo{width:145px;height:56px;flex-basis:145px}.xteca-banks-track{gap:1.8rem}.xteca-banks-caption{font-size:.72rem}}
+@keyframes xteca-bank-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.xteca-banks-track{animation:none;flex-wrap:wrap;width:100%;justify-content:center}.xteca-banks-track-wrap{mask-image:none}.xteca-banks-track[aria-hidden]{display:none}.xteca-banks-track{padding-right:0}}
+@media(max-width:600px){.xteca-banks{padding:1.5rem 0 1.2rem}.xteca-bank-logo{width:145px;height:56px;flex-basis:145px}.xteca-banks-track{gap:1.8rem;padding-right:1.8rem}.xteca-banks-caption{font-size:.72rem}}
 
     /* Desplegable "Tipos de Hipoteca" integrado en la navegación XTeca */
     .nav-dropdown{position:relative;display:inline-flex;align-items:center}
@@ -268,36 +274,36 @@
       <div class="xteca-banks-inner">
         <div class="xteca-banks-track-wrap">
           <div class="xteca-banks-track">
-            <div class="xteca-bank-logo"><img src="assets/bancos/ing.svg" alt="ING" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/deutsche-bank.svg" alt="Deutsche Bank" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/santander.svg" alt="Santander" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/banc-sabadell.svg" alt="Banc Sabadell" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/globalcaja.svg" alt="Globalcaja" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/eurocaja-rural.svg" alt="Eurocaja Rural" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/bbva.svg" alt="BBVA" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/caixabank.svg" alt="CaixaBank" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/openbank.svg" alt="openbank" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/banco-pichincha.svg" alt="Banco Pichincha" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/laboral-kutxa.svg" alt="LABORAL Kutxa" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/kutxabank.svg" alt="kutxabank" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/unicaja.svg" alt="Unicaja" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/ibercaja.svg" alt="Ibercaja" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/ing-marca.png" alt="ING" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/deutsche-bank-marca.svg" alt="Deutsche Bank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/santander-marca.png" alt="Santander" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banc-sabadell-marca.png" alt="Banc Sabadell" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/globalcaja-marca.png" alt="Globalcaja" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/eurocaja-rural-marca.png" alt="Eurocaja Rural" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/bbva-marca.png" alt="BBVA" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/caixabank-marca.png" alt="CaixaBank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/openbank-marca.png" alt="openbank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banco-pichincha-marca.png" alt="Banco Pichincha" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/laboral-kutxa-marca.jpg" alt="LABORAL Kutxa" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/kutxabank-marca.png" alt="kutxabank" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/unicaja-marca.png" alt="Unicaja" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/ibercaja-marca.png" alt="Ibercaja" loading="eager" decoding="async"></div>
           </div>
           <div class="xteca-banks-track" aria-hidden="true">
-            <div class="xteca-bank-logo"><img src="assets/bancos/ing.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/deutsche-bank.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/santander.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/banc-sabadell.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/globalcaja.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/eurocaja-rural.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/bbva.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/caixabank.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/openbank.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/banco-pichincha.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/laboral-kutxa.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/kutxabank.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/unicaja.svg" alt="" loading="eager" decoding="async"></div>
-            <div class="xteca-bank-logo"><img src="assets/bancos/ibercaja.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/ing-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/deutsche-bank-marca.svg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/santander-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banc-sabadell-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/globalcaja-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/eurocaja-rural-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/bbva-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/caixabank-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/openbank-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/banco-pichincha-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/laboral-kutxa-marca.jpg" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/kutxabank-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/unicaja-marca.png" alt="" loading="eager" decoding="async"></div>
+            <div class="xteca-bank-logo"><img src="assets/bancos/ibercaja-marca.png" alt="" loading="eager" decoding="async"></div>
           </div>
         </div>
         <p class="xteca-banks-caption">Colaboradores de XTeca</p>
