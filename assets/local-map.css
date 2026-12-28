@@ -56,3 +56,10 @@
 #es-chat:hover{background:#16456e}
 @media(max-width:960px){.xt-spain{grid-template-columns:minmax(0,1fr)}}
 @container(max-width:560px){.es-pin{font-size:2.55cqw;width:4cqw;height:4cqw}.es-pin span{border-width:1px}.es-pin b{padding:.68cqw .65cqw;font-size:2.35cqw}}
+
+#xt-online{scroll-margin-top:110px}
+#es-office{position:absolute;left:79.375%;top:32.716%;transform:translate(-50%,-50%);background:transparent;cursor:pointer;width:4.7cqw;height:4.7cqw;padding:0;border:0;color:white;font:800 2.45cqw/1 'DM Sans',sans-serif}
+#es-office span{display:grid;place-items:center;box-sizing:border-box;width:100%;height:100%;border-radius:50%;background:#092443;border:2px solid white;box-shadow:0 0 0 3px #14b8ed}
+#es-office b{position:absolute;top:50%;left:50%;transform:translate(calc(-50% + 5.2cqw),calc(-50% - 7.3cqw));white-space:nowrap;font-size:1.9cqw;line-height:1.2;background:#092443;color:#fff;padding:.7cqw 1.1cqw;border-radius:7px;box-shadow:0 0 0 1px #14b8ed}
+#es-office:hover b,#es-office:focus-visible b{background:#155597}
+@container(max-width:560px){#es-office{width:5.6cqw;height:5.6cqw;font-size:3cqw}#es-office span{border-width:1px;box-shadow:0 0 0 2px #14b8ed}#es-office b{font-size:2.55cqw}}

@@ -82,6 +82,12 @@
   for (const pin of pins) pin.addEventListener('click',() => selectZone(pin.dataset.zone));
   province.addEventListener('change',updateLinks);
   zone.addEventListener('change',() => selectZone(zone.value));
+  byId('es-office')?.addEventListener('click', () => {
+    openTab(tabs[0]);
+    const office = document.querySelector('#mapa .xt-pin[data-place="castelldefels"]');
+    office?.click();
+    tabs[0].focus();
+  });
   selectZone(zone.value);
   if (location.hash === '#xt-online') openTab(tabs[1]);
 })();
