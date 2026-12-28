@@ -82,6 +82,17 @@
     province.replaceChildren(...choices.map(name => new Option(name,name)));
     byId('es-provinces').hidden = choices.length === 1;
     byId('es-title').textContent = pin.getAttribute('aria-label');
+    const guide = byId('es-guide');
+    if (guide) {
+      const match = new Map([["Madrid",["hipoteca-100-madrid","Hipoteca al 100 % en Madrid"]],["Valencia",["hipotecas-sin-ahorros-valencia","Hipotecas sin ahorros en Valencia"]],["Alicante",["broker-hipotecario-alicante","Bróker hipotecario en Alicante"]],["Andalucía",["hipotecas-jovenes-andalucia","Hipotecas para jóvenes en Andalucía"]]]).get(pin.getAttribute('aria-label'));
+      guide.style.display = match ? 'block' : 'none';
+      if (match) {
+        const path = '/' + match[0] + '.html';
+        const tracking = window.XTecaAttribution;
+        guide.href = tracking?.internalHref(path,location.href,tracking.currentSource()) || path;
+        guide.textContent = match[1] + ' →';
+      }
+    }
     updateLinks();
   }
   for (const pin of pins) pin.addEventListener('click',() => selectZone(pin.dataset.zone));
