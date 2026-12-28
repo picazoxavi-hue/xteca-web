@@ -32,6 +32,9 @@
     const target = new URL(link.href);
     target.searchParams.set('municipio',key);
     link.href = target.href;
+    target.searchParams.set('modo','llamada');
+    const call = document.getElementById('xt-call');
+    if (call) call.href = target.href;
   }
   pins.forEach(pin => pin.addEventListener('click',() => display(pin.dataset.place)));
   town.addEventListener('change',() => display(town.value));
@@ -66,6 +69,8 @@
     const target = new URL(byId('es-go').href);
     target.searchParams.set('online',name);
     byId('es-go').href = target.href;
+    target.searchParams.set('modo','llamada');
+    if (byId('es-call')) byId('es-call').href = target.href;
     byId('es-chat').href = 'https://wa.me/34644921579?text=' + encodeURIComponent('Hola, XTeca. Me gustaría hacer un estudio hipotecario online para comprar en ' + name + '.');
   }
   function selectZone(id) {
