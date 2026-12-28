@@ -37,3 +37,51 @@
   town.addEventListener('change',() => display(town.value));
   display(town.value);
 })();
+(() => {
+  const tabs = [...document.querySelectorAll('#mapa [role="tab"]')];
+  if (tabs.length !== 2) return;
+  const byId = id => document.getElementById(id);
+  function openTab(active) {
+    for (const tab of tabs) {
+      tab.setAttribute('aria-selected', String(tab === active));
+      tab.tabIndex = tab === active ? 0 : -1;
+      byId(tab.getAttribute('aria-controls')).hidden = tab !== active;
+    }
+  }
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => openTab(tab));
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs[1] : tabs.find(t => t !== tab);
+      openTab(next);
+      next.focus();
+    });
+  }
+  const zone = byId('es-zone');
+  const province = byId('es-province');
+  const pins = [...document.querySelectorAll('#xt-online-view .es-pin')];
+  function updateLinks() {
+    const name = province.value;
+    const target = new URL(byId('es-go').href);
+    target.searchParams.set('online',name);
+    byId('es-go').href = target.href;
+    byId('es-chat').href = 'https://wa.me/34644921579?text=' + encodeURIComponent('Hola, XTeca. Me gustaría hacer un estudio hipotecario online para comprar en ' + name + '.');
+  }
+  function selectZone(id) {
+    const pin = pins.find(p => p.dataset.zone === id);
+    if (!pin) return;
+    zone.value = id;
+    pins.forEach(p => p.setAttribute('aria-pressed',String(p === pin)));
+    const choices = zone.selectedOptions[0].dataset.provinces.split('|');
+    province.replaceChildren(...choices.map(name => new Option(name,name)));
+    byId('es-provinces').hidden = choices.length === 1;
+    byId('es-title').textContent = pin.getAttribute('aria-label');
+    updateLinks();
+  }
+  for (const pin of pins) pin.addEventListener('click',() => selectZone(pin.dataset.zone));
+  province.addEventListener('change',updateLinks);
+  zone.addEventListener('change',() => selectZone(zone.value));
+  selectZone(zone.value);
+  if (location.hash === '#xt-online') openTab(tabs[1]);
+})();

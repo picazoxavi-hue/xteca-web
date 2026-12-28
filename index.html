@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="/assets/local-map.css?v=28zonas">
+<link rel="stylesheet" href="/assets/local-map.css?v=es-online1">
 
   <style>
     /* Pie corporativo XTeca inspirado en la referencia aportada */
@@ -336,7 +336,12 @@
     </section>
 
 
-    <section class="section" aria-labelledby="local-seo-title" style="background:#fff;padding-top:3rem;padding-bottom:3rem"><div class="section-kicker">02 / HIPOTECAS EN TU ZONA</div><h2 id="local-seo-title" style="font:800 clamp(1.7rem,3vw,2.4rem)/1.15 Manrope,sans-serif;color:#0B1F3B;margin:.7rem 0">XTeca en tu zona</h2><p style="max-width:760px;color:#667085;line-height:1.65">Desde nuestra oficina en Castelldefels cubrimos el litoral de El Vendrell a El Masnou y el interior hasta Rubí y Montserrat.</p><div class="xt-map" id="mapa">
+    <section class="section" aria-labelledby="local-seo-title" style="background:#fff;padding-top:3rem;padding-bottom:3rem"><div class="section-kicker">02 / HIPOTECAS EN TU ZONA</div><h2 id="local-seo-title" style="font:800 clamp(1.7rem,3vw,2.4rem)/1.15 Manrope,sans-serif;color:#0B1F3B;margin:.7rem 0">XTeca en tu zona</h2><div id="mapa" style="scroll-margin-top:100px">
+<div class="xt-tabs" role="tablist" aria-label="Tipo de atención">
+<button type="button" role="tab" id="xt-near" aria-selected="true" aria-controls="xt-near-view">Mapa local</button>
+<button type="button" role="tab" id="xt-online" aria-selected="false" tabindex="-1" aria-controls="xt-online-view">España · Atención online</button>
+</div>
+<div role="tabpanel" id="xt-near-view" aria-labelledby="xt-near"><p style="max-width:760px;color:#667085;line-height:1.65">Desde nuestra oficina en Castelldefels cubrimos el litoral de El Vendrell a El Masnou y el interior hasta Rubí y Montserrat.</p><div class="xt-map" id="xt-local-map">
 <div class="xt-pane"><div class="xt-window"><div class="xt-terrain" role="group" aria-label="Mapa esquemático de municipios"><svg viewBox="0 0 1000 660" aria-hidden="true" focusable="false">
 <defs><pattern id="xt-city-grid" width="21" height="27" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="18" height="24" fill="#dbe6ef" rx="3"/></pattern>
 <pattern id="xt-tide" width="62" height="20" patternUnits="userSpaceOnUse"><path d="M0 10Q15 4 31 10T62 10" stroke="#fff" opacity=".34" fill="none"/></pattern></defs>
@@ -383,7 +388,43 @@
 <dl><div><dt>Precio de compra</dt><dd id="xt-price">300.000 €</dd></div><div><dt>Préstamo al 90 %</dt><dd id="xt-loan">270.000 €</dd></div><div><dt>Entrada sin gastos</dt><dd id="xt-own">30.000 €</dd></div></dl></div>
 <p class="xt-note">Simulación ficticia. No representa una firma real, un precio medio ni una oferta bancaria. Impuestos y gastos aparte.</p>
 <a id="xt-go" href="/estudio/?municipio=castelldefels">Solicitar mi estudio →</a>
-</div></div><p style="color:#526174;font-size:14px;margin:12px 0 22px">Mapa orientativo, sin escala. Selecciona un punto para ver un ejemplo o consulta las <a href="#guias-locales" style="color:#175695;text-decoration:underline">guías por municipio</a>.</p></section>
+</div></div><p style="color:#526174;font-size:14px;margin:12px 0 22px">Mapa orientativo, sin escala. Selecciona un punto para ver un ejemplo o consulta las <a href="#guias-locales" style="color:#175695;text-decoration:underline">guías por municipio</a>.</p></div>
+<div role="tabpanel" id="xt-online-view" aria-labelledby="xt-online" hidden>
+<p style="color:#526174;line-height:1.6">¿Compras fuera de nuestra zona local? Trabajamos online en estas 13 zonas. Puedes solicitar el estudio y hablar con XTeca sin desplazarte a nuestra oficina.</p>
+<div class="xt-map xt-spain"><div class="es-shape" role="group" aria-label="Zonas de atención online en España"><svg viewBox="0 0 960 810" aria-hidden="true" focusable="false">
+<defs><pattern id="es-waves" width="64" height="22" patternUnits="userSpaceOnUse"><path d="M0 10Q16 5 32 10T64 10" stroke="#fff" opacity=".34" fill="none"/></pattern></defs>
+<rect width="960" height="810" fill="#bce2f6"/><rect width="960" height="810" fill="url(#es-waves)"/>
+<path fill="#d6e5e9" stroke="#fff" stroke-width="3" d="M180,594 173,560 188,530 199,514 183,493 203,458 190,443 172,397 204,394 213,366 217,320 209,287 255,242 231,212 199,210 189,219 150,218 134,222 134,202 98,215 L88,232 100,276 92,316 89,357 56,422 51,468 75,472 69,496 101,490 93,532 82,607 124,600 149,611Z"/>
+<path fill="#eef6f8" stroke="#fff" stroke-width="4" stroke-linejoin="round" d="M62,134 78,108 100,102 121,103 123,85 162,66 199,85 242,83 276,78 310,84 360,96 403,90 446,100 470,91 490,102 529,98 529,105 552,109 549,125 571,128 593,134 605,145 645,150 682,138 701,145 727,148 729,172 746,168 763,179 791,179 806,173 836,173 845,183 832,190 839,211 836,218 816,233 777,255 768,265 720,278 692,294 683,304 695,310 676,320 643,365 619,406 625,437 653,468 642,478 611,500 604,514 599,530 594,557 565,562 537,578 522,605 503,630 480,622 462,633 424,630 367,630 336,648 316,658 307,678 300,674 291,687 268,674 244,638 246,626 208,594 180,594 L180,594 173,560 188,530 199,514 183,493 203,458 190,443 172,397 204,394 213,366 217,320 209,287 255,242 231,212 199,210 189,219 150,218 134,222 134,202 98,215 L88,197 102,189 85,180 95,161 76,166 82,147Z"/>
+<path fill="#dbe9eb" stroke="#fff" stroke-width="3" d="M170 810L240 756 280 725 292 696 307 692 316 733 345 748 400 752 449 736 479 752 520 745 558 719 624 707 710 704 810 733 960 728V810Z"/>
+<g fill="#f3f9f8" stroke="#fff" stroke-width="3"><path d="M792 399L830 371 845 369 838 380 858 382 853 408 839 421 827 408 811 400 802 410Z M875 372L895 365 915 381 894 379Z M742 435L762 420 773 430 753 444Z M757 454L772 451 764 458Z"/>
+<rect x="14" y="630" width="195" height="161" rx="18" fill="#a6d6ef"/>
+<path d="M30 683l8 -3 3 12 -6 4Z M34 729l10 -4 -4 9Z M58 711l5 -5 6 7 -6 4Z M74 697l14 3 20 -10 -12 16 -8 19 -8 -6Z M115 720l9 -9 11 8 -6 12 -12 -3Z M147 708l14 -28 6 11 -7 18 -15 5Z M168 671l11 -18 9 2 -12 17Z"/></g>
+<g fill="#416579" font-family="sans-serif" font-size="16" letter-spacing="3" text-anchor="middle"><text x="110" y="765">CANARIAS</text><text x="148" y="396" transform="rotate(-78 148 396)">PORTUGAL</text><text x="785" y="644">MEDITERRÁNEO</text></g>
+<g stroke="#517b96" stroke-width="2"><path d="M410 335L325 305"/><path d="M440 318L562 276"/><path d="M389 379L306 416"/><path d="M272 102L267 39"/><path d="M472 102L463 43"/><path d="M538 143L625 94"/><path d="M616 411L715 368"/><path d="M609 501L712 526"/><path d="M569 529L621 592"/><path d="M360 567L305 513"/><path d="M820 403L834 464"/><path d="M309 696L250 749"/><path d="M456 739L557 749"/></g></svg><button type="button" class="es-pin" data-zone="0" aria-label="Madrid" aria-pressed="true" style="left:42.708333333333336%;top:41.358024691358025%;--dx:-8.854166666666668cqw;--dy:-3.125cqw"><span>1</span><b>Madrid</b></button>
+<button type="button" class="es-pin" data-zone="1" aria-label="Guadalajara" aria-pressed="false" style="left:45.833333333333336%;top:39.25925925925926%;--dx:12.708333333333334cqw;--dy:-4.375cqw"><span>2</span><b>Guadalajara</b></button>
+<button type="button" class="es-pin" data-zone="2" aria-label="Toledo" aria-pressed="false" style="left:40.520833333333336%;top:46.79012345679013%;--dx:-8.645833333333334cqw;--dy:3.854166666666667cqw"><span>3</span><b>Toledo</b></button>
+<button type="button" class="es-pin" data-zone="3" aria-label="Asturias" aria-pressed="false" style="left:28.333333333333336%;top:12.592592592592593%;--dx:-0.5208333333333334cqw;--dy:-6.5625cqw"><span>4</span><b>Asturias</b></button>
+<button type="button" class="es-pin" data-zone="4" aria-label="País Vasco" aria-pressed="false" style="left:49.16666666666667%;top:12.592592592592593%;--dx:-0.9375cqw;--dy:-6.145833333333334cqw"><span>5</span><b>País Vasco</b></button>
+<button type="button" class="es-pin" data-zone="5" aria-label="Navarra" aria-pressed="false" style="left:56.04166666666667%;top:17.654320987654323%;--dx:9.0625cqw;--dy:-5.104166666666667cqw"><span>6</span><b>Navarra</b></button>
+<button type="button" class="es-pin" data-zone="6" aria-label="Valencia" aria-pressed="false" style="left:64.16666666666667%;top:50.74074074074074%;--dx:10.3125cqw;--dy:-4.479166666666667cqw"><span>7</span><b>Valencia</b></button>
+<button type="button" class="es-pin" data-zone="7" aria-label="Alicante" aria-pressed="false" style="left:63.4375%;top:61.851851851851855%;--dx:10.729166666666668cqw;--dy:2.604166666666667cqw"><span>8</span><b>Alicante</b></button>
+<button type="button" class="es-pin" data-zone="8" aria-label="Murcia" aria-pressed="false" style="left:59.270833333333336%;top:65.30864197530865%;--dx:5.416666666666667cqw;--dy:6.5625cqw"><span>9</span><b>Murcia</b></button>
+<button type="button" class="es-pin" data-zone="9" aria-label="Andalucía" aria-pressed="false" style="left:37.5%;top:70%;--dx:-5.729166666666667cqw;--dy:-5.625cqw"><span>10</span><b>Andalucía</b></button>
+<button type="button" class="es-pin" data-zone="10" aria-label="Islas Baleares" aria-pressed="false" style="left:85.41666666666667%;top:49.75308641975309%;--dx:1.4583333333333335cqw;--dy:6.354166666666667cqw"><span>11</span><b>Islas Baleares</b></button>
+<button type="button" class="es-pin" data-zone="11" aria-label="Ceuta" aria-pressed="false" style="left:32.1875%;top:85.92592592592592%;--dx:-6.145833333333334cqw;--dy:5.520833333333334cqw"><span>12</span><b>Ceuta</b></button>
+<button type="button" class="es-pin" data-zone="12" aria-label="Melilla" aria-pressed="false" style="left:47.5%;top:91.23456790123457%;--dx:10.520833333333334cqw;--dy:1.0416666666666667cqw"><span>13</span><b>Melilla</b></button></div>
+<div class="xt-info">
+<div class="es-mode">ATENCIÓN ONLINE</div>
+<label for="es-zone">¿Dónde quieres comprar?</label>
+<select id="es-zone"><option value="0" data-provinces="Madrid">1 · Madrid</option><option value="1" data-provinces="Guadalajara">2 · Guadalajara</option><option value="2" data-provinces="Toledo">3 · Toledo</option><option value="3" data-provinces="Asturias">4 · Asturias</option><option value="4" data-provinces="Álava|Bizkaia|Gipuzkoa">5 · País Vasco</option><option value="5" data-provinces="Navarra">6 · Navarra</option><option value="6" data-provinces="Valencia">7 · Valencia</option><option value="7" data-provinces="Alicante">8 · Alicante</option><option value="8" data-provinces="Murcia">9 · Murcia</option><option value="9" data-provinces="Almería|Cádiz|Córdoba|Granada|Huelva|Jaén|Málaga|Sevilla">10 · Andalucía</option><option value="10" data-provinces="Illes Balears">11 · Islas Baleares</option><option value="11" data-provinces="Ceuta">12 · Ceuta</option><option value="12" data-provinces="Melilla">13 · Melilla</option></select>
+<div id="es-provinces" hidden><label for="es-province">Provincia de compra</label><select id="es-province"></select></div>
+<div aria-live="polite"><h3 id="es-title">Madrid</h3></div>
+<p class="es-text">Cuéntanos qué vivienda buscas. Revisamos tu caso por teléfono o videollamada y te acompañamos a distancia durante la tramitación.</p>
+<a id="es-go" href="/estudio/?online=Madrid">Solicitar estudio online →</a>
+<a id="es-chat" href="https://wa.me/34644921579">Consultar por WhatsApp</a>
+</div></div><p style="color:#526174;font-size:14px;margin:12px 0">Los puntos indican zonas de atención online. La oficina física está en Castelldefels.</p>
+</div></div></section>
 
     <section class="process section" id="proceso">
       <div class="section-kicker">03 / CÓMO TRABAJAMOS</div>
@@ -705,5 +746,5 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.19 2.45.56 3.57a1 1 0 0 1-.25 1.02l-2.19 2.2Z"/></svg>
     </a>
   </div>
-<script src="/assets/local-map.js?v=28zonas"></script></body>
+<script src="/assets/local-map.js?v=es-online1"></script></body>
 </html>
