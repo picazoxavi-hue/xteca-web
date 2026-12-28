@@ -11,7 +11,9 @@
       const loans = document.getElementById('otrosPrestamos');
       const loanPayment = document.getElementById('cuotaOtros');
 
+      const compact = operation.form.id === 'sim-request';
       function updateOperation() {
+        if (compact) return;
         Object.entries(groups).forEach(([key, element]) => {
           const active = operation.value === key;
           element.hidden = !active;
@@ -25,10 +27,11 @@
       }
       operation.addEventListener('change', updateOperation);
       function updateLoans() {
+        if (compact) return;
         loanPayment.disabled = loans.value !== 'Si';
         if (loanPayment.disabled) loanPayment.value = '';
       }
-      loans.addEventListener('change', updateLoans);
+      if (!compact) loans.addEventListener('change', updateLoans);
       updateOperation();
       updateLoans();
 

@@ -48,6 +48,11 @@
   for(const input of [pay,debt]) input.addEventListener('input',render);
   window.addEventListener('pageshow',render);
   render();
-  select(buttons[location.hash === '#by-price' ? 1 : 0]);
+  function route(){
+    const target = buttons.find(btn=>btn.getAttribute('aria-controls')===location.hash.slice(1));
+    select(target || buttons[0]);
+  }
+  window.addEventListener('hashchange',route);
+  route();
   picker.hidden = false;
 })();
