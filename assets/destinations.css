@@ -1,0 +1,59 @@
+.xt-destinations {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin:20px 0 24px;
+}
+.xt-destinations a {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(10px,1vw,17px);
+  padding:10px 16px 10px 10px;
+  background:#f7fafd;
+  color:#103961;
+  border:1px solid #d6e4f0;
+  border-radius:17px;
+  font:700 clamp(15px,1.08vw,18px)/1.35 'DM Sans',sans-serif;
+  text-decoration:none;
+  transition:background .18s,border-color .18s,box-shadow .18s;
+}
+.xt-destinations a:is(:hover,:focus-visible) {
+  border-color:#76aada;
+  background:white;
+  box-shadow:0 6px 18px #0e365913;
+}
+.xt-place-art {
+  width:clamp(68px,5.7vw,92px);
+  aspect-ratio:1;
+  background:#d8eaf7 url('/assets/xt-destinations.jpg') no-repeat;
+  border-radius:12px;
+}
+.xt-towns .xt-place-art {width:clamp(54px,4.35vw,72px);border-radius:50%}
+.xt-towns a {background:white;font-weight:600}
+.xt-destination-arrow {font-size:21px;color:#1860a1}
+@media(max-width:1020px){
+  .xt-destinations {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .xt-destinations {grid-template-columns:minmax(0,1fr);gap:9px}
+  .xt-destinations a {padding:7px 12px 7px 7px;gap:12px}
+  .xt-place-art {width:62px}
+  .xt-towns .xt-place-art {width:46px}
+}
+.xt-place-art{background-size:308.2191780821918% 513.6986301369863%}
+.xt-scene-0{background-position:0.6578947368421053% 0.33112582781456956%}
+.xt-scene-1{background-position:50% 0.33112582781456956%}
+.xt-scene-2{background-position:99.34210526315789% 0.33112582781456956%}
+.xt-scene-3{background-position:0.6578947368421053% 25.165562913907284%}
+.xt-scene-4{background-position:50% 25.165562913907284%}
+.xt-scene-5{background-position:99.34210526315789% 25.165562913907284%}
+.xt-scene-6{background-position:0.6578947368421053% 50%}
+.xt-scene-7{background-position:50% 50%}
+.xt-scene-8{background-position:99.34210526315789% 50%}
+.xt-scene-9{background-position:0.6578947368421053% 74.83443708609272%}
+.xt-scene-10{background-position:50% 74.83443708609272%}
+.xt-scene-11{background-position:99.34210526315789% 74.83443708609272%}
+.xt-scene-12{background-position:0.6578947368421053% 99.66887417218543%}
+.xt-scene-13{background-position:50% 99.66887417218543%}
+.xt-scene-14{background-position:99.34210526315789% 99.66887417218543%}
