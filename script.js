@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const channels = new Set(['instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'google', 'bing', 'web']);
+  const channels = new Set(['instagram', 'facebook', 'tiktok', 'linkedin', 'youtube', 'google', 'bing', 'inmobiliaria', 'web']);
   const siteHosts = new Set(['xteca.es', 'www.xteca.es']);
   function normalizeSource(value) {
     if (typeof value !== 'string' || value.length > 32) return null;

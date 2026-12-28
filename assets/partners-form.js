@@ -63,3 +63,18 @@
     }
   });
 })();
+(() => {
+  const button = document.querySelector('#copy-study');
+  const link = document.querySelector('#buyer-study');
+  const feedback = document.querySelector('#copy-feedback');
+  if (!button || !link || !feedback || !navigator.clipboard?.writeText) return;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(link.href);
+      feedback.textContent = ' Enlace copiado.';
+    } catch {
+      feedback.textContent = ' Selecciona y copia el enlace de arriba.';
+    }
+  });
+})();
