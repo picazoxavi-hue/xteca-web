@@ -1,0 +1,24 @@
+.xt-map{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);margin:24px auto 0;border-radius:24px;overflow:hidden;background:#0b2241;box-shadow:0 12px 40px #102f5017;scroll-margin-top:100px}
+.xt-terrain{position:relative;container-type:inline-size;align-self:center;background:#eef5f7;aspect-ratio:800/540;width:100%}
+.xt-terrain svg{width:100%;height:auto;display:block}
+.xt-pin{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center;min-width:0;width:4.6cqw;height:4.6cqw;color:#103456;font:700 2cqw/1.1 'DM Sans',sans-serif}
+.xt-pin span,.xt-legend strong{display:grid;place-items:center;background:#155597;color:white;border:2px solid white;border-radius:50%;box-shadow:0 3px 8px #0e345735;width:100%;height:100%;box-sizing:border-box}
+.xt-pin b{position:absolute;top:50%;left:50%;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));white-space:nowrap;background:#fff;border-radius:8px;padding:.65cqw 1cqw;box-shadow:0 2px 6px #152f4917}
+.xt-pin:first-of-type span,.xt-legend strong{background:#092443;color:#92e5ff}
+.xt-pin:is(:hover,:focus-visible,[aria-pressed=true]){z-index:3}
+.xt-pin:is(:hover,:focus-visible,[aria-pressed=true]) span{outline:3px solid #009edb;box-shadow:0 0 0 8px #009edb36}
+.xt-pin:is(:hover,:focus-visible,[aria-pressed=true]) b{background:#092443;color:white}
+.xt-info{color:#fff;padding:clamp(20px,2.1vw,36px);align-self:center;font:500 16px/1.4 'DM Sans',sans-serif}
+.xt-legend{display:flex;gap:10px;align-items:center;margin-bottom:20px;font-weight:700}
+.xt-legend strong{width:30px;height:30px}
+.xt-info label{display:block;color:#ccdef4;font-size:15px;margin-bottom:6px}
+.xt-info select,.xt-info a{display:block;width:100%;padding:12px;border-radius:10px;background:white;color:#0b2241;font:700 16px/1.4 'DM Sans',sans-serif;border:0;box-sizing:border-box}
+.xt-info .xt-eyebrow{font-size:14px;color:#99dcff;margin:20px 0 8px}
+.xt-info dl,.xt-info dd{margin:0}
+.xt-info dl div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff30;font-size:15px}
+.xt-info dd{font-weight:700;white-space:nowrap}
+.xt-info .xt-note{color:#c3d4e8;font-size:13px;line-height:1.45;margin:14px 0}
+.xt-info a{background:#a7e4ff;text-align:center;text-decoration:none}
+.xt-info a:hover{background:#fff}
+@container(max-width:540px){.xt-pin b,.xt-lines{display:none}.xt-pin{width:5.25cqw;height:5.25cqw;font-size:3.3cqw}.xt-pin span{border-width:1px}}
+@media(max-width:960px){.xt-map{grid-template-columns:1fr}.xt-info{width:100%;box-sizing:border-box}.xt-legend{margin-bottom:14px}}
