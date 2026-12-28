@@ -20,12 +20,14 @@
     function render(focus=false){
       const flow=sequence();
       if(!flow.includes(active))active='project';
-      finance.disabled=mode()==='contacto';
-      for(const key of sections)panels[key].hidden=key!==active;
+      const quick=mode()==='contacto';
+      progress.hidden=quick;
+      finance.disabled=quick;
+      for(const key of sections)panels[key].hidden=quick ? key==='finance' : key!==active;
       const index=flow.indexOf(active);
       stepLabel.textContent='Paso '+(index+1)+' de '+flow.length;
       stepName.textContent=names[active];progressBar.max=flow.length;progressBar.value=index+1;
-      back.hidden=index===0;next.hidden=active==='contact';submit.hidden=active!=='contact';
+      back.hidden=quick||index===0;next.hidden=quick||active==='contact';submit.hidden=!quick&&active!=='contact';
       if(focus){
         const heading=panels[active].querySelector('.lead-step-title');
         heading?.focus({preventScroll:true});
@@ -57,14 +59,14 @@
       const flow=sequence(),index=flow.indexOf(active);
       if(index>0){active=flow[index-1];render(true);}
     });
-    radioModes.forEach(input=>input.addEventListener('change',()=>render()));
+    radioModes.forEach(input=>input.addEventListener('change',()=>{active='project';render();}));
     for(const field of fields('contact'))if(field.name==='nombre'||field.name==='telefono')field.addEventListener('input',()=>field.setCustomValidity(''));
     // Browser validation cannot focus controls in a hidden step. Validate each
     // relevant step explicitly, and bring invalid controls into view.
     form.noValidate=true;progress.hidden=false;render();
     return {
       allowSubmit(){
-        if(active!=='contact')return advance();
+        if(mode()!=='contacto'&&active!=='contact')return advance();
         return sequence().every(check);
       },
       resync(){render();}

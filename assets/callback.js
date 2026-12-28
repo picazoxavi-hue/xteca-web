@@ -14,7 +14,15 @@
   note.maxLength = 3920;
   function refresh() {
     title.textContent = mode.checked ? 'Te llamamos' : original[0];
-    intro.textContent = mode.checked ? 'Elige la operación y la provincia. Después déjanos tu teléfono y correo para hablar de tu caso. No necesitas indicar ingresos ni ahorros.' : original[1];
+    intro.textContent = mode.checked ? 'Déjanos tus datos y dinos cuándo te viene bien hablar. No necesitas indicar ingresos ni ahorros.' : original[1];
+    const timeline = form.elements.namedItem('plazo_proyecto');
+    if (timeline) {
+      timeline.disabled = mode.checked;
+      const label = timeline.closest('label');
+      if (label) label.style.display = mode.checked ? 'none' : '';
+    }
+    const modes = mode.closest('fieldset.lead-modes');
+    if (modes) modes.style.display = mode.checked ? 'none' : '';
     slot.hidden = !mode.checked;
     slot.style.display = mode.checked ? '' : 'none';
     time.disabled = !mode.checked;
@@ -22,6 +30,13 @@
   form.querySelectorAll('input[name="modalidad"]').forEach(radio => radio.addEventListener('change',refresh));
   window.addEventListener('pageshow',refresh);
   refresh();
+  const full = document.createElement('a');
+  const target = new URL(location.href);
+  target.searchParams.delete('modo');
+  full.href = target.href;
+  full.textContent = 'Prefiero hacer el estudio completo';
+  full.style.cssText = 'display:block;text-align:center;padding:12px;color:#175695;text-decoration:underline';
+  form.after(full);
   form.addEventListener('formdata', event => {
     if (!mode.checked) return;
     const prefix = 'Solicitud de llamada.' + (time.value ? ' Preferencia: ' + time.value + '.' : '');
