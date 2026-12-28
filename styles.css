@@ -12,3 +12,29 @@
 .nav .nav-partners[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}
 @media(min-width:1121px){.site-header{padding-inline:clamp(24px,4vw,70px)}.site-header .nav{gap:clamp(14px,1.6vw,27px)}.site-header .nav-cta{white-space:nowrap}}
 @media(max-width:1120px){.site-header{height:70px;padding-inline:24px}.site-header .menu-toggle{display:block}.site-header .nav{display:none;position:absolute;top:69px;left:0;right:0;background:#fff;color:var(--navy);padding:20px 25px 25px;box-shadow:0 12px 18px #0b1f3b12;flex-direction:column;align-items:stretch;gap:16px;max-height:calc(100dvh - 70px);overflow-y:auto}.site-header .nav.open{display:flex}.site-header .nav-cta{color:#fff;text-align:center}.site-header .nav-dropdown{display:block;width:100%}.site-header .nav-dropdown summary{width:100%;justify-content:space-between}.site-header .nav-dropdown-menu{position:static;min-width:0;width:100%;box-shadow:none;margin:.4rem 0}.site-header .nav-dropdown-menu a{color:var(--navy)}}
+
+.xt-regions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.xt-regions a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px;border:1px solid #cbdced;border-radius:24px;color:#164e80;font-weight:700}
+.xt-regions a:hover,.xt-regions a:focus-visible{background:#e8f4ff}
+@media(max-width:600px){
+.xt-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.xt-regions a{padding:7px;font-size:14px}
+#inicio .hero-grid{padding:1.75rem 1.15rem}
+#inicio .hero-copy{display:flex;flex-direction:column;min-width:0}
+#inicio .hero-copy h1{font-size:clamp(29px,8.5vw,43px);line-height:1.12}
+#inicio .hero-lead{font-size:16px;margin-block:14px}
+#inicio .hero-actions{display:grid;gap:6px;margin:0}
+#inicio .hero-actions a{display:flex;align-items:center;justify-content:center;min-height:48px;text-align:center;padding:10px;font-size:16px}
+#inicio .hero-benefits{order:1;margin:12px 0}
+#inicio .hero-note,#inicio .hero-disclaimer{order:2}
+.site-header button.menu-toggle{min-width:44px;min-height:44px}
+.site-header .nav.open a,.site-header .nav.open summary{min-height:44px;display:flex;align-items:center}
+html{scroll-padding-top:76px}
+#solicitud.xform,#sim-request,.lead-form .form-row>*{min-width:0;max-width:100%}
+#sim-request input:not([type=checkbox]),#sim-request select,#sim-request button,.lead-form .lead-actions button{min-height:48px;font-size:16px;max-width:100%;box-sizing:border-box}
+#sim-request input,#sim-request select,.lead-form input,.lead-form select{scroll-margin-block:20px}
+body:has(form:focus-within) .xteca-quick-whatsapp{visibility:hidden}
+.lead-form .lead-actions{flex-wrap:wrap}
+.lead-form .lead-actions button{white-space:normal}
+.detail-hero .detail-actions a{display:flex;align-items:center;min-height:48px}
+}

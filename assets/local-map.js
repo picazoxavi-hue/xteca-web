@@ -84,7 +84,7 @@
     byId('es-title').textContent = pin.getAttribute('aria-label');
     const guide = byId('es-guide');
     if (guide) {
-      const match = new Map([["Madrid",["hipoteca-100-madrid","Hipoteca al 100 % en Madrid"]],["Valencia",["hipotecas-sin-ahorros-valencia","Hipotecas sin ahorros en Valencia"]],["Alicante",["broker-hipotecario-alicante","Bróker hipotecario en Alicante"]],["Andalucía",["hipotecas-jovenes-andalucia","Hipotecas para jóvenes en Andalucía"]]]).get(pin.getAttribute('aria-label'));
+      const match = new Map([["Murcia",["hipotecas-murcia","Hipoteca en Murcia para segunda residencia"]],["País Vasco",["hipotecas-pais-vasco","Bróker hipotecario en el País Vasco"]],["Navarra",["hipotecas-navarra","Hipotecas para autónomos en Navarra"]],["Toledo",["hipotecas-toledo","Hipoteca en Toledo para primera vivienda"]],["Guadalajara",["hipotecas-guadalajara","Hipoteca en Guadalajara para obra nueva"]],["Asturias",["hipotecas-asturias","Hipoteca en Asturias para comprar y reformar"]],["Madrid",["hipoteca-100-madrid","Hipoteca al 100 % en Madrid"]],["Valencia",["hipotecas-sin-ahorros-valencia","Hipotecas sin ahorros en Valencia"]],["Alicante",["broker-hipotecario-alicante","Bróker hipotecario en Alicante"]],["Andalucía",["hipotecas-jovenes-andalucia","Hipotecas para jóvenes en Andalucía"]]]).get(pin.getAttribute('aria-label'));
       guide.style.display = match ? 'block' : 'none';
       if (match) {
         const path = '/' + match[0] + '.html';
