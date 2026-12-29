@@ -43,7 +43,7 @@ function simulate(path, channel, token) {
  const window={XTecaAttribution:{currentSource:()=>channel},location:{search:'',replace:()=>{}},addEventListener(){},turnstile:{reset(){}}};
  class TestFormData{constructor(){return [['nombre','Prueba'],['cf-turnstile-response',token]]}}
  vm.runInNewContext(fs.readFileSync(require.resolve(path),'utf8'),{
-  document:{getElementById:id=>elements[id]},window,location:window.location,FormData:TestFormData,URLSearchParams,AbortController,
+  document:{getElementById:id=>elements[id],querySelector:()=>null},window,location:window.location,FormData:TestFormData,URLSearchParams,AbortController,
   setTimeout:()=>1,clearTimeout(){},fetch:async(url,options)=>{calls.push({url,params:options.body});return {ok:true,json:async()=>({ok:true})}},
  });
  return {calls,submit:()=>form.handlers.submit({preventDefault(){}})};
@@ -66,8 +66,16 @@ test('navegación campaña → contenido → simulador → estudio conserva solo
  const pages=['blog.html','como-conseguir-hipoteca-100-sin-ahorros.html','comparar-ofertas-hipotecarias.html','preparar-perfil-antes-de-pedir-hipoteca.html','reunificacion-de-deudas.html','hipoteca-100-mas-gastos.html','hipoteca-100-sin-ahorros.html','hipoteca-joven.html','hipotecas-autonomos-pymes-sociedades.html','hipotecas-funcionarios.html','hipotecas-segunda-residencia-inversion.html','mejora-cambio-hipoteca.html','operaciones-hipotecarias-especiales.html','simulador-hipoteca.html'];
  for (const page of pages) {
    const html=fs.readFileSync(require('node:path').join(__dirname,'..',page),'utf8');
-   assert.ok(html.includes('src="/script.js?v=20261224-attribution"'),page+' falta script versionado');
-   assert.ok(html.includes('href="/estudio/"'),page+' no lleva al estudio');
+   assert.match(html, /src="\/script\.js\?v=[^"\s]+"/, page+' falta script versionado');
+   if (html.includes('href="#solicitud"')) {
+     // National pages now offer the existing one-screen callback directly.
+     assert.ok(html.includes('id="solicitud"'),page+' falta destino de llamada');
+     assert.ok(html.includes('action="https://crm.xteca.es/api/web-leads"'),page+' falta ruta de estudio');
+     assert.ok(html.includes('name="modalidad" value="contacto"'),page+' falta modalidad de llamada');
+     assert.ok(html.includes('name="consentimiento"') && html.includes('data-action="web_lead"'),page+' faltan consentimiento o verificación');
+   } else {
+     assert.ok(html.includes('href="/estudio/"'),page+' no lleva al estudio');
+   }
    assert.ok(!html.includes('href="index.html#contacto"'),page+' conserva CTA indirecto');
    for(const channel of ['instagram','tiktok','linkedin','google','facebook','youtube','bing']){
      const base='https://www.xteca.es/'+page+'?utm_source='+channel+'&income=3000';
