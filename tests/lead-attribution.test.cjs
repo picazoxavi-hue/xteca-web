@@ -84,3 +84,15 @@ test('navegación campaña → contenido → simulador → estudio conserva solo
  }
  assert.equal(internalHref('simulador-hipoteca.html','https://www.xteca.es/blog.html?utm_source=tiktok','tiktok'),'https://www.xteca.es/simulador-hipoteca.html?utm_source=tiktok');
 });
+
+test('las dos landings de alta intención abren llamada y conservan estudio completo',()=>{
+ for(const page of ['hipoteca-100-mas-gastos.html','hipoteca-100-sin-ahorros.html']){
+  const html=fs.readFileSync(require.resolve('../'+page),'utf8');
+  assert.match(html,/<div class="detail-actions"><a class="button button-primary" href="\/estudio\/\?modo=llamada">Quiero que me llaméis/);
+  assert.match(html,/<section class="detail-cta">[\s\S]*?href="\/estudio\/"/);
+  const target=new URL(internalHref('/estudio/?modo=llamada','https://www.xteca.es/'+page+'?utm_source=tiktok&income=3000','tiktok'));
+  assert.equal(target.searchParams.get('modo'),'llamada');
+  assert.equal(target.searchParams.get('utm_source'),'tiktok');
+  assert.equal(target.searchParams.has('income'),false);
+ }
+});
