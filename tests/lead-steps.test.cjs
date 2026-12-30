@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const {stepSequence}=require('../assets/lead-steps.js');
 const source=fs.readFileSync(require.resolve('../assets/lead-steps.js'),'utf8');
-test('dos pasos para contacto inicial, tres para estudio',()=>{
+test('contacto inicial omite economía; estudio conserva tres paneles',()=>{
  assert.deepEqual(stepSequence('contacto'),['project','contact']);
  assert.deepEqual(stepSequence('estudio'),['project','finance','contact']);
  assert.deepEqual(stepSequence('malformado'),['project','finance','contact']);
@@ -32,7 +32,7 @@ function fixture(){
  const form={querySelector:s=>selectors[s],querySelectorAll:s=>[full,quick]};
  const context={window:{},document:{}};
  vm.runInNewContext(source,context);const api=context.window.XTecaLeadSteps.initialize(form);
- return {api,form,step,back,next,submit,full,quick,fieldset,operation,province,price,income,tel,person,consent,panels,inputs,
+ return {api,form,step,progress,back,next,submit,full,quick,fieldset,operation,province,price,income,tel,person,consent,panels,inputs,
   selectQuick(){full.checked=false;quick.checked=true;quick.handlers.change()},
   clickNext(){next.handlers.click()},clickBack(){back.handlers.click()}};
 }
@@ -40,8 +40,10 @@ test('incompleto no avanza; contacto inicial deshabilita economía y no permite 
  const f=fixture();assert.equal(f.step.textContent,'Paso 1 de 3');assert.equal(f.form.noValidate,true);
  f.clickNext();assert.equal(f.step.textContent,'Paso 1 de 3');assert.equal(f.operation.reported,true);
  f.operation.constraint=f.province.constraint=true;f.selectQuick();assert.equal(f.fieldset.disabled,true);
- f.clickNext();assert.equal(f.step.textContent,'Paso 2 de 2');assert.equal(f.panels.finance.hidden,true);
- assert.equal(f.api.allowSubmit(),false);assert.equal(f.consent.reported,true);
+ // The callback is a single screen; both project and contact remain visible, no next button.
+ assert.equal(f.progress.hidden,true);assert.equal(f.next.hidden,true);assert.equal(f.back.hidden,true);assert.equal(f.submit.hidden,false);
+ assert.equal(f.panels.project.hidden,false);assert.equal(f.panels.contact.hidden,false);assert.equal(f.panels.finance.hidden,true);
+ assert.equal(f.api.allowSubmit(),false);assert.equal(f.consent.reported,true);assert.equal(f.step.textContent,'Paso 2 de 2');
  f.consent.constraint=true;assert.equal(f.api.allowSubmit(),true);
  f.tel.value='mal';assert.equal(f.api.allowSubmit(),false);assert.match(f.tel.custom,/teléfono/);
  f.tel.value='+34 600 000 000';f.tel.handlers.input();assert.equal(f.api.allowSubmit(),true);
@@ -66,7 +68,47 @@ test('ambos HTML mantienen el endpoint, protección, consentimiento y los tres p
   assert.ok(html.includes('action="https://crm.xteca.es/api/web-leads"'));
   assert.ok(html.includes('name="consentimiento"'));
   assert.ok(html.includes('data-action="web_lead"'));
-  assert.ok(html.includes('lead-steps.js?v=20261224-conversion'));
-  assert.ok(html.includes('lead-form.js?v=20261224-conversion'));
+  assert.match(html,/src="\/assets\/lead-steps\.js\?v=[^\s"]+"/);
+  assert.match(html,/src="\/assets\/lead-form\.js\?v=[^\s"]+"/);
  }
 });
+
+
+// Existing national guides use a compact callback on the page, not another funnel.
+// Static checks do not substitute for a 375–390px browser/device review.
+const nationalGuides = [
+ ['hipoteca-100-madrid.html','Madrid'],
+ ['hipotecas-sin-ahorros-valencia.html','Valencia'],
+ ['broker-hipotecario-alicante.html','Alicante'],
+ ['hipotecas-jovenes-andalucia.html',null],
+ ['hipoteca-contrato-temporal.html',null],
+ ['hipotecas-funcionarios.html',null],
+ ['hipotecas-murcia.html','Murcia'],
+ ['hipotecas-pais-vasco.html',null],
+ ['hipotecas-navarra.html','Navarra'],
+ ['hipotecas-toledo.html','Toledo'],
+ ['hipotecas-guadalajara.html','Guadalajara'],
+ ['hipotecas-asturias.html','Asturias'],
+];
+for(const [file,province] of nationalGuides){
+ test(file+': llamada directa, campos móviles y provincia coherente',()=>{
+  const html=fs.readFileSync(require.resolve('../'+file),'utf8');
+  assert.match(html,/<meta name="viewport" content="width=device-width, initial-scale=1">/);
+  assert.ok(html.includes('href="#solicitud"') && html.includes('id="solicitud"'));
+  const form=html.match(/<form\b[^>]*\bid="sim-request"[^>]*>[\s\S]*?<\/form>/)?.[0];
+  assert.ok(form, 'Debe existir el formulario de llamada');
+  assert.match(form,/action="https:\/\/crm\.xteca\.es\/api\/web-leads"/);
+  assert.match(form,/name="modalidad" value="contacto"/);
+  assert.match(form,/name="nombre" autocomplete="name" required/);
+  assert.match(form,/name="telefono" type="tel" autocomplete="tel" required/);
+  assert.match(form,/name="email" type="email" autocomplete="email" required/);
+  assert.match(form,/name="consentimiento"[^>]*required/);
+  assert.match(form,/data-action="web_lead"/);
+  assert.doesNotMatch(form,/name="(?:ingresos_netos_mensuales|ahorro_capital_previsto)"/);
+  const options=form.match(/<select name="provincia" required>([\s\S]*?)<\/select>/)?.[1];
+  assert.ok(options && options.includes('<option value="">Selecciona provincia</option>'));
+  const selected=[...options.matchAll(/<option\s+selected>([^<]+)<\/option>/g)].map(m=>m[1]);
+  assert.deepEqual(selected,province?[province]:[]);
+  if(file==='hipotecas-pais-vasco.html')for(const p of ['Álava','Bizkaia','Gipuzkoa'])assert.ok(options.includes('<option>'+p+'</option>'));
+ });
+}
