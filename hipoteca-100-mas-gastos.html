@@ -49,6 +49,8 @@
     .detail-step b{color:var(--x-blue);font:800 .78rem Manrope,sans-serif;letter-spacing:.1em}
     .detail-step h3{color:var(--x-navy);font:700 1rem Manrope,sans-serif;margin:.65rem 0}
     .detail-step p{font-size:.9rem;margin:0}
+    @media(max-width:900px){.detail-intro,.detail-columns{grid-template-columns:minmax(0,1fr);gap:1.5rem}.detail-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.detail-steps{grid-template-columns:minmax(0,1fr)}}
     .faq-list{max-width:900px;margin:1.5rem auto 0}
     .faq-item{border-bottom:1px solid rgba(11,31,59,.14);padding:1.1rem 0}
     .faq-item summary{cursor:pointer;color:var(--x-navy);font:700 1rem Manrope,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:1rem}

@@ -97,7 +97,10 @@ async function screenshot(page,label) {
         assert.equal(await page.locator('h1').innerText(),'Te llamamos');
         assert.ok(await page.locator('input[name=modalidad][value=contacto]').isChecked());
         assert.equal(await page.locator('[data-lead-step=finance]').isVisible(),false);
-        assert.ok(await page.locator('[data-lead-finance]').isDisabled());
+        // Native disabled fieldset: verify its property and actual form serialization.
+        assert.equal(await page.locator('[data-lead-finance]').evaluate(fieldset => fieldset.disabled),true);
+        assert.ok(await page.locator('[name=ingresos_netos_mensuales]').isDisabled());
+        assert.equal(await page.locator('form.lead-form').evaluate(form => new FormData(form).has('ingresos_netos_mensuales')),false);
         await control(page,'input[name=telefono]',width);
         assert.ok(await page.locator('#call-slot').isVisible());
         assert.ok(await page.getByText('Prefiero hacer el estudio completo',{exact:true}).isVisible());
