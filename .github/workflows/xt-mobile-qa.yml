@@ -1,0 +1,29 @@
+name: XTeca mobile QA aislado
+on:
+  push:
+    branches:
+      - xteca/qa-mobile-detalle-311226
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout exacto de QA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pruebas existentes y auditor SEO
+        run: |
+          node --test tests/*.test.cjs
+          python3 scripts/check-seo.py
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Preparar navegador de prueba
+        run: |
+          npm install --prefix "$RUNNER_TEMP/xt-mobile" --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/xt-mobile/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Navegación móvil real en copia local
+        env:
+          XTECA_SCREENSHOTS: '1'
+        run: NODE_PATH="$RUNNER_TEMP/xt-mobile/node_modules" node tests/mobile-capture.browser.cjs
