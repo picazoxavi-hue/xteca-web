@@ -40,5 +40,6 @@ class CaptureSeoTests(unittest.TestCase):
         links=Links(s).links
         self.assertEqual(len(graph[0]['sameAs']),3)
         for profile in graph[0]['sameAs']:self.assertIn(profile,links)
-        self.assertIn('<h1>Bróker hipotecario<br><em>en Castelldefels</em><br>y toda España.</h1>',s)
+        self.assertIn('<h1>Tu próximo hogar.<br><em>Una estrategia</em><br>bien estudiada.</h1>',s)
+        self.assertIn('<title>Bróker hipotecario en Castelldefels y España | XTeca</title>',s)
 if __name__=='__main__':unittest.main()
