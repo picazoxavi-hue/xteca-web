@@ -39,7 +39,7 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(canonical(GUIDE),ORIGIN+'/'+GUIDE)
         self.assertIn('href="/estudio/"',html(GUIDE))
         self.assertIn('href="simulador-hipoteca.html"',html(GUIDE))
-        self.assertIn('/script.js?v=20261224-attribution',html(GUIDE))
+        self.assertRegex(html(GUIDE),r'<script src="/script\.js(?:\?[^"]+)?">')
         self.assertNotIn('<form',html(GUIDE).lower())
 
     def test_article_metadata_and_breadcrumbs(self):

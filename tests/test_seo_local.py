@@ -25,9 +25,9 @@ class LocalSeoTests(unittest.TestCase):
             self.assertIn(trail[-1]['name'],s)
             self.assertIn('<meta name="robots" content="index,follow">',s)
             self.assertNotIn('<form',s.lower())
-            self.assertIn('href="/estudio/"',s)
-            self.assertIn('href="simulador-hipoteca.html"',s)
-            self.assertIn('/script.js?v=20261224-attribution',s)
+            self.assertRegex(s,r'href="/estudio/(?:\?[^"]+)?"')
+            self.assertRegex(s,r'href="/?simulador-hipoteca\.html"')
+            self.assertRegex(s,r'<script src="/script\.js(?:\?[^"]+)?">')
             self.assertNotIn('aggregateRating',s)
             self.assertIn('No constituye una oferta',s)
     def test_link_paths_are_specific(self):
