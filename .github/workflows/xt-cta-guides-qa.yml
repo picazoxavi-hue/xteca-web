@@ -1,0 +1,35 @@
+name: XTeca QA aislado - CTA guías
+on:
+  push:
+    branches:
+      - xteca/qa-cta-guias-010127
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout exacto de QA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Regresión completa y auditor SEO
+        run: |
+          node --test tests/*.test.cjs
+          python3 scripts/check-seo.py
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Preparar navegador de prueba
+        run: |
+          npm install --prefix "$RUNNER_TEMP/xt-mobile" --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/xt-mobile/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Recorridos de captación en copia local
+        env:
+          XTECA_SCREENSHOTS: '1'
+        run: NODE_PATH="$RUNNER_TEMP/xt-mobile/node_modules" node tests/article-callback.browser.cjs
+      - name: Regresión movil existente, incluido simulador
+        run: NODE_PATH="$RUNNER_TEMP/xt-mobile/node_modules" node tests/mobile-capture.browser.cjs
+      - name: Comprobar enlace Cloudflare auxiliar
+        run: |
+          if grep -F 'cdn-cgi/l/email-protection' sitemap.xml; then exit 1; fi
+          git grep -n -F 'cdn-cgi/l/email-protection' -- '*.html' || true
