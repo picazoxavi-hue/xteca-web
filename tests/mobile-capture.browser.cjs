@@ -16,6 +16,14 @@ const guides = [
   ['hipotecas-guadalajara.html','Guadalajara'], ['hipotecas-asturias.html','Asturias'],
 ];
 const priority = ['hipoteca-100-mas-gastos.html','hipoteca-100-sin-ahorros.html'];
+const details = [
+  'hipotecas-castelldefels.html', 'hipotecas-baix-llobregat-sitges.html',
+  'hipotecas-autonomos-pymes-sociedades.html', 'hipoteca-joven.html',
+  'hipotecas-segunda-residencia-inversion.html', 'operaciones-hipotecarias-especiales.html',
+  'mejora-cambio-hipoteca.html',
+];
+const localTowns = [['castelldefels','Castelldefels'],['gava','Gavà'],['viladecans','Viladecans'],['sitges','Sitges']];
+
 const mime = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.json':'application/json','.ico':'image/x-icon','.woff2':'font/woff2' };
 async function fits(page, label) {
   const size = await page.evaluate(() => ({
@@ -108,6 +116,65 @@ async function screenshot(page,label) {
         await fits(page,file+' llamada');
         if(file===priority[0])await screenshot(page,'llamada-'+width);
         console.log('OK '+width+' '+file+' llamada sin economía, UTM permitido, estudio completo disponible');
+      }
+      // Remaining detail templates: check the effective grid tracks and
+      // actual primary CTA, not just the presence of a CSS declaration.
+      for (const file of details) {
+        const url=origin+'/'+file+'?utm_source=instagram&income=3000';
+        await page.goto(url,{waitUntil:'domcontentloaded'});
+        await fits(page,file);
+        const grids=await page.locator('.detail-intro,.detail-columns,.detail-steps').evaluateAll(nodes =>
+          nodes.map(node => ({className:node.className, tracks:getComputedStyle(node).gridTemplateColumns.split(/\s+/).length})));
+        assert.ok(grids.length>=2,file+' contiene las rejillas esperadas');
+        assert.ok(grids.every(grid=>grid.tracks===1),file+' rejillas móviles '+JSON.stringify(grids));
+        if(file==='hipotecas-castelldefels.html'||file==='hipotecas-autonomos-pymes-sociedades.html'){
+          await page.locator('.detail-steps').scrollIntoViewIfNeeded();
+          await screenshot(page,file.replace('.html','')+'-pasos-'+width);
+        }
+        const cta=await control(page,'.detail-hero .button-primary',width);
+        const target=new URL(await cta.getAttribute('href'),origin);
+        assert.equal(target.pathname,'/estudio/');
+        assert.equal(target.searchParams.get('utm_source'),'instagram');
+        assert.equal(target.searchParams.has('income'),false);
+        if(file==='hipotecas-castelldefels.html') assert.equal(target.searchParams.get('municipio'),'castelldefels');
+        await cta.tap();
+        await page.waitForURL(/\/estudio\//);
+        assert.equal(await page.locator('h1').innerText(),'Solicita tu estudio hipotecario');
+        assert.ok(await page.locator('input[name=modalidad][value=estudio]').isChecked());
+        assert.ok(await page.locator('[data-lead-step=project]').isVisible());
+        await fits(page,file+' estudio');
+        console.log('OK '+width+' '+file+' rejillas de una columna, CTA, estudio');
+        if(file==='hipotecas-castelldefels.html'){
+          await page.goto(url,{waitUntil:'domcontentloaded'});
+          const call=await control(page,'.detail-hero .detail-back',width);
+          await call.tap();
+          await page.waitForURL(/\/estudio\//);
+          const current=new URL(page.url());
+          assert.equal(current.searchParams.get('modo'),'llamada');
+          assert.equal(current.searchParams.get('municipio'),'castelldefels');
+          assert.equal(current.searchParams.get('utm_source'),'instagram');
+          assert.equal(await page.locator('h1').innerText(),'Te llamamos');
+          assert.equal(await page.locator('[name=provincia]').inputValue(),'Barcelona');
+          assert.equal(await page.locator('#lead-project-title').innerText(),'Compra en Castelldefels');
+          assert.equal(await page.locator('[data-lead-finance]').evaluate(fieldset=>fieldset.disabled),true);
+          assert.equal(await page.locator('[name=consentimiento]').isChecked(),false);
+          await fits(page,'Castelldefels llamada');
+          console.log('OK '+width+' Castelldefels llamada local, sin economía ni consentimiento marcado');
+        }
+        if(file==='hipotecas-baix-llobregat-sitges.html'){
+          for(const [slug,town] of localTowns){
+            await page.goto(url,{waitUntil:'domcontentloaded'});
+            const link=await control(page,'#'+slug+' a[href*="/estudio/"]',width);
+            await link.tap();
+            await page.waitForURL(/\/estudio\//);
+            assert.equal(new URL(page.url()).searchParams.get('municipio'),slug);
+            assert.equal(new URL(page.url()).searchParams.get('utm_source'),'instagram');
+            assert.equal(await page.locator('[name=provincia]').inputValue(),'Barcelona');
+            assert.equal(await page.locator('#lead-project-title').innerText(),'Compra en '+town);
+            await fits(page,town+' estudio');
+            console.log('OK '+width+' '+town+' municipio y provincia, UTM conservado');
+          }
+        }
       }
       await page.goto(origin+'/simulador-hipoteca.html',{waitUntil:'domcontentloaded'});
       await fits(page,'simulador');
