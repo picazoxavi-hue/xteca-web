@@ -1,0 +1,180 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B1F3B">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+    /* Blog y noticias XTeca */
+    .xteca-blog-home{padding:clamp(3.5rem,7vw,6rem) max(5vw,calc((100vw - 1200px)/2));background:#f5f7fa}
+    .xteca-blog-home-inner{max-width:1200px;margin:0 auto}
+    .xteca-blog-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem}
+    .xteca-blog-head h2{margin:.65rem 0 0;color:#0B1F3B;font:800 clamp(2rem,4vw,3rem)/1.12 Manrope,sans-serif;letter-spacing:-.04em}
+    .xteca-blog-head h2 em{color:#1E5FAF;font-style:normal}
+    .xteca-blog-head p{max-width:460px;color:#667085;line-height:1.65;margin:.7rem 0 0}
+    .xteca-blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+    .xteca-blog-card{display:flex;flex-direction:column;min-height:260px;padding:1.5rem;background:#fff;border:1px solid rgba(11,31,59,.09);border-radius:16px;box-shadow:0 10px 28px rgba(11,31,59,.045)}
+    .xteca-blog-tag{color:#1E5FAF;font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .xteca-blog-card h3{margin:.9rem 0 .7rem;color:#0B1F3B;font:700 1.18rem/1.35 Manrope,sans-serif}
+    .xteca-blog-card p{margin:0;color:#667085;line-height:1.65;font-size:.92rem}
+    .xteca-blog-card a{margin-top:auto;padding-top:1.2rem;color:#1E5FAF;text-decoration:none;font-weight:700;font-size:.9rem}
+    .xteca-blog-card a:hover{text-decoration:underline}
+    .xteca-blog-all{display:inline-flex;margin-top:1.6rem;color:#1E5FAF;text-decoration:none;font-weight:700}
+    .xteca-blog-page{max-width:1120px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px}
+    .xteca-blog-page .blog-eyebrow{color:#1E5FAF;font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    .xteca-blog-page h1{max-width:850px;margin:.8rem 0 1rem;color:#0B1F3B;font:800 clamp(2.3rem,5vw,4rem)/1.08 Manrope,sans-serif;letter-spacing:-.045em}
+    .xteca-blog-page .blog-intro{max-width:760px;color:#667085;font-size:1.1rem;line-height:1.7}
+    .xteca-blog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem}
+    .xteca-blog-list article{padding:1.6rem;border:1px solid rgba(11,31,59,.1);border-radius:16px;background:#fff}
+    .xteca-blog-list h2{margin:.7rem 0;color:#0B1F3B;font:700 1.35rem/1.3 Manrope,sans-serif}
+    .xteca-blog-list p{color:#667085;line-height:1.65}
+    .xteca-blog-list a,.xteca-article a{color:#1E5FAF}
+    .xteca-article{max-width:850px;margin:0 auto;padding:clamp(3rem,7vw,6rem) 24px;color:#344054}
+    .xteca-article h1{color:#0B1F3B;font:800 clamp(2.2rem,5vw,3.7rem)/1.1 Manrope,sans-serif;letter-spacing:-.04em;margin:.8rem 0 1.2rem}
+    .xteca-article h2{margin:2.4rem 0 .8rem;color:#0B1F3B;font:700 1.55rem/1.25 Manrope,sans-serif}
+    .xteca-article h3{color:#0B1F3B;font:700 1.12rem Manrope,sans-serif}
+    .xteca-article p,.xteca-article li{font-size:1.02rem;line-height:1.8}
+    .xteca-article li{margin:.45rem 0}
+    .xteca-article .article-lead{font-size:1.2rem;color:#526174;line-height:1.7}
+    .xteca-article .article-note{padding:1.1rem 1.25rem;border-left:4px solid #1E5FAF;background:#f2f6fb;border-radius:0 10px 10px 0;color:#344054}
+    .xteca-article .article-cta{margin:2.5rem 0;padding:1.7rem;border-radius:16px;background:#0B1F3B;color:#fff}
+    .xteca-article .article-cta h2{margin-top:0;color:#fff}
+    .xteca-article .article-cta p{color:#d0dceb}
+    .xteca-article .article-cta a{display:inline-block;margin-top:.5rem;padding:.85rem 1.1rem;border-radius:8px;background:#1E5FAF;color:white;text-decoration:none;font-weight:700}
+    .xteca-blog-breadcrumb{margin-bottom:1.5rem;font-size:.88rem;color:#667085}
+    .xteca-blog-breadcrumb a{color:#1E5FAF}
+    @media(max-width:760px){.xteca-blog-head{display:block}.xteca-blog-grid,.xteca-blog-list{grid-template-columns:1fr}.xteca-blog-card{min-height:unset}}
+
+.xteca-blog-page{min-height:55vh}
+.xteca-quick-contact{position:fixed;right:24px;bottom:24px;z-index:1000;display:flex;flex-direction:column;gap:10px}
+.xteca-quick-contact a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;text-decoration:none;font-weight:800;box-shadow:0 8px 24px rgba(4,17,36,.22)}
+.xteca-quick-whatsapp{background:#168a50}.xteca-quick-call{background:#1E5FAF}
+@media(max-width:600px){.xteca-quick-contact{right:12px;bottom:12px}.xteca-quick-contact a{width:42px;height:42px}}
+
+.xteca-footer{background:#0B1F3B;color:#eaf2fb;padding:3.2rem max(5vw,calc((100vw - 1400px)/2)) 1.35rem}
+.xteca-footer-main{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(280px,1.5fr) minmax(150px,.65fr) minmax(240px,.9fr);gap:clamp(2rem,6vw,6rem);padding-bottom:2.5rem}
+.xteca-footer-brand{display:inline-flex;align-items:center;gap:.65rem;color:#fff;text-decoration:none;font:800 1.8rem Manrope,sans-serif}
+.xteca-footer-brand img{width:38px;height:38px;object-fit:contain}
+.xteca-footer-tagline{margin:.35rem 0 1.2rem 3.05rem;color:#83b8f1;font-size:.65rem;letter-spacing:.2em;font-weight:700}
+.xteca-footer-brandcol p{max-width:440px;margin:0;color:#d0dceb;line-height:1.65;font-size:.94rem}
+.xteca-footer-values{display:flex;align-items:center;gap:.7rem;margin-top:1.35rem;color:#8fb9e7;font-size:.65rem;letter-spacing:.15em;font-weight:700}
+.xteca-footer-values i{width:3px;height:3px;border-radius:50%;background:#4b91d7}
+.xteca-footer h2{margin:.3rem 0 1.25rem;color:#fff;font:700 1.05rem Manrope,sans-serif}
+.xteca-footer-nav,.xteca-footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+.xteca-footer-nav a,.xteca-footer-contact a,.xteca-footer-location{color:#d0dceb;text-decoration:none;font-size:.92rem;line-height:1.45}
+.xteca-footer-bottom{max-width:1400px;margin:0 auto;padding-top:1.25rem;border-top:1px solid rgba(218,234,250,.35);display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.xteca-footer-bottom small{color:#c3d2e3;font-size:.8rem}
+.xteca-footer-bottom nav{display:flex;flex-wrap:wrap;gap:clamp(.8rem,2vw,1.8rem)}
+.xteca-footer-bottom a{color:#d0dceb;text-decoration:none;font-size:.8rem}
+.xteca-footer-disclaimer{max-width:1400px;margin:1.15rem auto 0;color:#9eb2c9;font-size:.7rem;line-height:1.55}
+.nav-dropdown{position:relative;display:inline-flex;align-items:center}
+.nav-dropdown summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;color:inherit;font:inherit}
+.nav-dropdown summary::-webkit-details-marker{display:none}
+.nav-dropdown summary:after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.nav-dropdown[open] summary:after{transform:rotate(225deg) translate(-1px,-1px)}
+.nav-dropdown-menu{position:absolute;top:calc(100% + 15px);left:0;z-index:1100;min-width:290px;padding:.55rem;background:#fff;border:1px solid rgba(11,31,59,.1);border-radius:13px;box-shadow:0 18px 42px rgba(11,31,59,.16);display:grid;gap:2px}
+.nav-dropdown-menu a{display:block;padding:.72rem .85rem;border-radius:8px;color:#0B1F3B;text-decoration:none;font-size:.88rem;line-height:1.35;white-space:normal}
+@media(max-width:900px){.nav-dropdown{display:block;width:100%}.nav-dropdown summary{width:100%;justify-content:space-between;padding:.7rem 0}.nav-dropdown-menu{position:static;min-width:0;width:100%;margin:.15rem 0 .65rem;padding:.35rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);box-shadow:none;border-radius:10px}.nav-dropdown-menu a{color:inherit;padding:.68rem .75rem}}
+@media(max-width:760px){.xteca-footer{padding:2.6rem 1.25rem 1.2rem}.xteca-footer-main{grid-template-columns:1fr;gap:2.2rem;padding-bottom:2rem}.xteca-footer-bottom{align-items:flex-start;flex-direction:column;gap:1rem}.xteca-footer-bottom nav{gap:.8rem 1.2rem}}
+</style>
+<title>Subida de tipos del BCE: qué implica para tu hipoteca en 2027 | XTeca</title>
+<meta name="description" content="El BCE elevó sus tipos en diciembre de 2026. Descubre qué significa para las hipotecas en 2027 y cómo calcular tu margen si buscas comprar vivienda.">
+<link rel="canonical" href="https://www.xteca.es/subida-tipos-bce-hipoteca-2027.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Subida de tipos del BCE: qué implica para tu hipoteca en 2027 | XTeca"><meta property="og:description" content="El BCE elevó sus tipos en diciembre de 2026. Descubre qué significa para las hipotecas en 2027 y cómo calcular tu margen si buscas comprar vivienda."><meta property="og:url" content="https://www.xteca.es/subida-tipos-bce-hipoteca-2027.html"><meta property="og:site_name" content="XTeca"><meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://www.xteca.es/assets/blog/bce-tipos-2027.webp"><meta property="og:image:type" content="image/webp"><meta property="og:image:alt" content="Calculadora y cuaderno junto a una ventana con vistas a edificios residenciales mediterráneos"><meta property="og:image:width" content="640"><meta property="og:image:height" content="640">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Subida de tipos del BCE: qué implica para tu hipoteca en 2027","description":"El BCE elevó sus tipos en diciembre de 2026. Descubre qué significa para las hipotecas en 2027 y cómo calcular tu margen si buscas comprar vivienda.","author":{"@type":"Organization","name":"XTeca"},"publisher":{"@type":"Organization","name":"XTeca","url":"https://www.xteca.es/"},"mainEntityOfPage":"https://www.xteca.es/subida-tipos-bce-hipoteca-2027.html","datePublished":"2027-01-01","dateModified":"2027-01-01","articleSection":"Actualidad hipotecaria","inLanguage":"es-ES","image":["https://www.xteca.es/assets/blog/bce-tipos-2027.webp"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.xteca.es/"},{"@type":"ListItem","position":2,"name":"Blogs y Noticias","item":"https://www.xteca.es/blog.html"},{"@type":"ListItem","position":3,"name":"Subida de tipos del BCE: qué implica para tu hipoteca en 2027","item":"https://www.xteca.es/subida-tipos-bce-hipoteca-2027.html"}]}</script>
+</head><body><header class="site-header">
+  <a class="brand" href="/#inicio" aria-label="XTeca, inicio"><img src="assets/xteca-mark.svg" alt="" class="brand-mark"><span>XTeca</span></a>
+  <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  <nav class="nav" aria-label="Navegación principal">
+    <details class="nav-dropdown"><summary>Tipos de Hipoteca</summary><div class="nav-dropdown-menu">
+      <a href="hipoteca-100-sin-ahorros.html">01 · Hipoteca 100% sin ahorros</a>
+      <a href="hipoteca-100-mas-gastos.html">02 · Hipoteca 100% + gastos</a>
+      <a href="hipoteca-joven.html">03 · Hipoteca joven</a>
+      <a href="hipotecas-funcionarios.html">04 · Hipotecas para funcionarios</a>
+      <a href="hipotecas-autonomos-pymes-sociedades.html">05 · Hipotecas para autónomos, pymes y sociedades</a>
+      <a href="hipotecas-segunda-residencia-inversion.html">06 · Hipotecas para segunda residencia e inversión</a>
+      <a href="operaciones-hipotecarias-especiales.html">07 · Operaciones hipotecarias especiales</a>
+      <a href="mejora-cambio-hipoteca.html">08 · Mejora y cambio de hipoteca</a>
+    </div></details>
+    <a href="simulador-hipoteca.html">Simulador</a><a href="/#servicios">Servicios</a>
+    <a href="blog.html" aria-current="page">Blogs y Noticias</a><a class="nav-cta" href="/estudio/">Solicitar estudio</a>
+  </nav>
+</header>
+<main class="xteca-article">
+  <div class="xteca-blog-breadcrumb"><a href="/">Inicio</a> / <a href="blog.html">Blogs y Noticias</a> / Actualidad hipotecaria</div>
+  <span class="blog-eyebrow">ACTUALIDAD · TIPOS DE INTERÉS</span>
+  <h1>Subida de tipos del BCE: qué implica para tu hipoteca en 2027</h1>
+  <p class="article-lead">El año comienza con una novedad que conviene tener presente si buscas vivienda: el Banco Central Europeo (BCE) elevó sus tipos de interés en diciembre. ¿Significa esto que será más difícil comprar sin ahorros? No hay una respuesta automática, pero sí motivos para revisar el presupuesto y comparar escenarios antes de comprometerse con una compra.</p>
+  <p><small>XTeca · <time datetime="2027-01-01">1 de enero de 2027</time></small></p>
+  <figure style="margin:1.6rem 0"><img src="assets/blog/bce-tipos-2027.webp" alt="Calculadora y cuaderno junto a una ventana con vistas a edificios residenciales mediterráneos" width="640" height="640" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:16px"><figcaption style="font-size:.85rem;color:#667085;margin-top:.5rem">Imagen editorial ilustrativa generada para XTeca, inspirada en el entorno residencial de Castelldefels.</figcaption></figure>
+  <h2>Qué decidió el BCE en diciembre</h2>
+  <p>En su reunión del 17 de diciembre de 2026, el BCE acordó incrementar los tres tipos oficiales en un cuarto de punto porcentual. Desde el 23 de diciembre, los niveles son:</p>
+  <ul>
+    <li>Facilidad de depósito: 2,75 %.</li>
+    <li>Operaciones principales de financiación: 2,90 %.</li>
+    <li>Facilidad marginal de crédito: 3,15 %.</li>
+  </ul>
+  <p>Son referencias de política monetaria, no precios de hipotecas que se puedan contratar directamente. El <a href="https://www.bde.es/wbe/es/noticias-eventos/actualidad-bce/decisiones-politica-monetaria/el-bce-sube-los-tipos-25-puntos-basicos-en-diciembre.html">Banco de España publicó la decisión</a> el 17 de diciembre. Su informe del cuarto trimestre explica que la evolución de la energía y la inflación ha elevado la incertidumbre sobre los tipos futuros.</p>
+  <h2>Cómo llega la subida al mercado hipotecario</h2>
+  <p>Los tipos oficiales influyen en las condiciones de financiación de las entidades y en las expectativas del mercado, pero los préstamos a particulares no se encarecen necesariamente en la misma proporción ni al mismo tiempo.</p>
+  <ul>
+    <li><strong>Si buscas una nueva hipoteca fija:</strong> las ofertas pueden variar en función del coste de financiación, las expectativas a largo plazo y la política comercial de cada banco. El tipo fijo ya pactado no se modifica por esta decisión.</li>
+    <li><strong>Si tienes una hipoteca variable:</strong> importan el índice indicado en el contrato, el diferencial y la próxima fecha de revisión. Una subida del BCE no cambia de inmediato todas las cuotas.</li>
+    <li><strong>Si comparas una hipoteca mixta:</strong> distingue las condiciones del tramo inicial fijo de las que se aplicarán una vez que comience el variable.</li>
+  </ul>
+  <p>Para entender el calendario de revisión puedes consultar nuestra guía del <a href="euribor-noviembre-2026-revision-hipoteca.html">euríbor de noviembre de 2026</a>. No extrapoles ese dato a diciembre ni a 2027: los tipos de interés futuros son inciertos.</p>
+  <h2>Qué dicen las últimas cifras de hipotecas sobre viviendas</h2>
+  <p>La estadística de hipotecas del INE publicada el 18 de diciembre, con datos provisionales de octubre de 2026, refleja 41.626 hipotecas sobre viviendas inscritas, un descenso interanual del 19,6 %. El capital medio de estas hipotecas fue de 177.093 €, un 4,7 % superior al de octubre de 2025, y el interés medio inicial fue del 3,03 %.</p>
+  <p>Estas son cifras nacionales referidas a inscripciones registrales anteriores a la decisión de diciembre. No permiten atribuir el descenso a la subida del BCE, deducir una tasa de rechazo bancario ni conocer el precio actual de una oferta concreta en Barcelona. Tampoco indican cuánto financiaría un banco sobre el precio de una vivienda determinada.</p>
+  <h2>Ejemplo: cuánto cambia la cuota con distintos tipos</h2>
+  <p>Si suponemos un préstamo de 180.000 € a 30 años, el efecto de variar únicamente el interés nominal anual (TIN) sería el siguiente:</p>
+  <div class="article-note">
+    <ul>
+      <li><strong>3,00 % TIN:</strong> aproximadamente 758,89 € al mes.</li>
+      <li><strong>3,25 % TIN:</strong> aproximadamente 783,37 € al mes.</li>
+      <li><strong>3,50 % TIN:</strong> aproximadamente 808,28 € al mes.</li>
+    </ul>
+    <p>Entre el primer y el tercer escenario hay una diferencia de unos 49,39 € mensuales, manteniendo el mismo importe y plazo.</p>
+  </div>
+  <p>Son hipótesis ilustrativas, no ofertas ni previsiones. Se utiliza amortización francesa con pagos mensuales, sin comisiones, seguros ni otros costes asociados. La cuota y la TAE reales dependerán de las condiciones de la operación. Puedes variar los importes y plazos con nuestro <a href="simulador-hipoteca.html">simulador de hipotecas</a>.</p>
+  <h2>Comprar con pocos ahorros en Barcelona y el Baix Llobregat: qué revisar</h2>
+  <p>Si estás buscando en Castelldefels, Gavà, Viladecans, Sitges o Barcelona, no ajustes el precio máximo de compra a partir de una única cuota calculada. Organiza el presupuesto en dos partes: el dinero inicial necesario para la operación y la capacidad de pagar las mensualidades a lo largo del tiempo.</p>
+  <ol>
+    <li>Calcula el importe del préstamo necesario y el dinero disponible para impuestos y otros gastos de compraventa. Financiar el precio completo no implica necesariamente financiar los gastos. Amplía la información en nuestra <a href="hipoteca-100-mas-gastos.html">guía de hipoteca 100 % más gastos</a>.</li>
+    <li>Comprueba las cuotas de otros préstamos y su impacto en tu presupuesto. Si necesitas financiación complementaria, añade también su mensualidad.</li>
+    <li>Simula varios tipos de interés con un margen para imprevistos; evita basar la decisión en una supuesta bajada de tipos.</li>
+    <li>Antes de valorar las arras, revisa la viabilidad de la financiación y las condiciones contractuales. La aprobación depende del análisis de solvencia y del inmueble por parte del prestamista.</li>
+  </ol>
+  <p>Si todavía estás definiendo la zona, puedes consultar las guías de <a href="hipotecas-castelldefels.html">hipotecas en Castelldefels</a> y <a href="hipotecas-baix-llobregat-sitges.html">financiación en el Baix Llobregat y Sitges</a>. Una vez tengas propuestas por escrito, nuestra <a href="comparar-ofertas-hipotecarias.html">guía para comparar ofertas</a> te ayudará a distinguir la cuota, la TAE y los costes asociados.</p>
+  <h2>Fuentes oficiales consultadas</h2>
+  <ul>
+    <li><a href="https://www.bde.es/wbe/es/noticias-eventos/actualidad-bce/decisiones-politica-monetaria/el-bce-sube-los-tipos-25-puntos-basicos-en-diciembre.html">Banco de España: decisión de política monetaria del BCE de diciembre</a> (17 de diciembre de 2026).</li>
+    <li><a href="https://www.bde.es/wbe/es/publicaciones/analisis-economico-investigacion/proyecciones-macro-informe-trimestral/proyecciones-macroeconomicas-e-informe-trimestral-de-la-economia-espanola-cuarto-trimestre-2026.html">Banco de España: informe trimestral de la economía española, cuarto trimestre de 2026</a>.</li>
+    <li><a href="https://www.ine.es/dyngs/Prensa/es/H1026.htm">INE: Estadística de Hipotecas de octubre de 2026 (datos provisionales)</a> (18 de diciembre de 2026).</li>
+    <li><a href="https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Hipoteca_a_tipo_2ada24e53ab1d51.html">Banco de España, Portal del Cliente Bancario: hipotecas a tipo fijo, variable y mixto</a>.</li>
+  </ul>
+  <div class="article-cta"><h2>¿Estás preparando una compra en 2027?</h2><p>Cuéntanos qué vivienda estás buscando y tu situación para estudiar las alternativas de financiación. El estudio no implica una concesión ni garantiza unas condiciones concretas.</p><a href="/estudio/">Solicitar estudio hipotecario</a></div>
+  <p><a href="blog.html">← Volver a Blogs y Noticias</a></p>
+  <p><small>Información general a 1 de enero de 2027. No constituye una oferta de financiación ni asesoramiento financiero personalizado. La concesión y las condiciones corresponden a la entidad prestamista.</small></p>
+</main><footer class="xteca-footer">
+  <div class="xteca-footer-main">
+    <div class="xteca-footer-brandcol"><a class="xteca-footer-brand" href="/#inicio"><img src="assets/xteca-mark.svg" alt=""><span>XTeca</span></a>
+      <div class="xteca-footer-tagline">THE BEST HIPOTECA</div>
+      <p>Especialistas en intermediación hipotecaria. Estudiamos tu operación y te acompañamos para encontrar soluciones de financiación adaptadas a tu proyecto, con transparencia y cercanía.</p>
+      <div class="xteca-footer-values"><span>ESTRATEGIA</span><i></i><span>CONFIANZA</span><i></i><span>FUTURO</span></div>
+    </div>
+    <nav class="xteca-footer-nav" aria-label="Enlaces de XTeca"><h2>XTeca</h2><a href="/#servicios">Servicios</a><a href="/#proceso">Cómo trabajamos</a><a href="blog.html">Blogs y Noticias</a><a href="/estudio/">Solicitar estudio</a></nav>
+    <div class="xteca-footer-contact"><h2>Contacto</h2><!--email_off--><a href="mailto:admin@xteca.es">✉ admin@xteca.es</a><!--/email_off--><a href="https://wa.me/34644921579" target="_blank" rel="noopener">◉ +34 644 921 579</a><span class="xteca-footer-location">Barcelona y área metropolitana</span></div>
+  </div>
+  <div class="xteca-footer-bottom"><small>© 2026 XTeca. Todos los derechos reservados.</small><nav aria-label="Información legal"><a href="privacidad.html">Política de privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="cookies.html">Política de cookies</a></nav></div>
+  <p class="xteca-footer-disclaimer">XTeca actúa como intermediario de crédito inmobiliario. La concesión, importe y condiciones de cualquier financiación corresponden exclusivamente a la entidad prestamista y están sujetos a su análisis y aprobación.</p>
+</footer>
+<div class="xteca-quick-contact" aria-label="Contacto directo con XTeca">
+  <a class="xteca-quick-whatsapp" href="https://wa.me/34644921579?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20hipoteca." target="_blank" rel="noopener noreferrer" aria-label="Escribir a XTeca por WhatsApp">WA</a>
+  <a class="xteca-quick-call" href="tel:+34644921579" aria-label="Llamar a XTeca">☎</a>
+</div>
+<script src="/script.js?v=20261228-agencias"></script></body></html>
