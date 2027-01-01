@@ -46,3 +46,11 @@ for (const [file, town] of guides) {
     assert.equal(/<form\b/i.test(html), false, 'no independent lead form');
   });
 }
+test('Barcelona and self-employed guides retain a homepage path independently of rotating blog cards', () => {
+  const home = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const editorial = home.match(/<section class="xteca-blog-home" id="blog"[\s\S]*?<\/section>/);
+  assert.ok(editorial, 'editorial section exists');
+  const durable = home.replace(editorial[0], '');
+  assert.match(durable, /href="hipotecas-barcelona\.html"/);
+  assert.match(durable, /href="hipoteca-autonomos-documentacion\.html"/);
+});

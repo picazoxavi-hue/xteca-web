@@ -62,6 +62,22 @@ async function screenshot(page,label) {
       });
       const page=await ctx.newPage();
       page.on('pageerror',err=>errors.push(err.message));
+      for(const [selector, destination] of [
+        ['#servicios a[href*="hipoteca-autonomos-documentacion.html"]','hipoteca-autonomos-documentacion.html'],
+        ['#guias-locales p a[href*="hipotecas-barcelona.html"]','hipotecas-barcelona.html'],
+      ]) {
+        await page.goto(origin+'/?utm_source=instagram',{waitUntil:'domcontentloaded'});
+        const link=page.locator(selector);
+        assert.ok(await link.isVisible(),selector);
+        await link.scrollIntoViewIfNeeded();
+        const b=await link.boundingBox();
+        assert.ok(b && b.x>=-1 && b.x+b.width<=width+1,selector+' '+JSON.stringify(b));
+        if(destination==='hipoteca-autonomos-documentacion.html') await screenshot(page,'portada-enlace-autonomos-'+width);
+        await link.click();
+        await page.waitForURL(u=>u.pathname==='/'+destination);
+        assert.equal(new URL(page.url()).searchParams.get('utm_source'),'instagram');
+        console.log('OK '+width+' portada no editorial -> '+destination);
+      }
       for(const [file,town] of guides) {
         for(const {query,referrer,channel} of sources) {
           const url=origin+'/'+file+query;
