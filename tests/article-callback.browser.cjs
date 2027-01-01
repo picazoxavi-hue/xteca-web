@@ -72,7 +72,14 @@ async function screenshot(page,label) {
         await link.scrollIntoViewIfNeeded();
         const b=await link.boundingBox();
         assert.ok(b && b.x>=-1 && b.x+b.width<=width+1,selector+' '+JSON.stringify(b));
-        if(destination==='hipoteca-autonomos-documentacion.html') await screenshot(page,'portada-enlace-autonomos-'+width);
+        if(destination==='hipoteca-autonomos-documentacion.html') {
+          const separated=await link.evaluate(el=>{
+            const main=el.closest('.service-card').querySelector('.service-card-link');
+            return main.getBoundingClientRect().top-el.getBoundingClientRect().bottom>=6;
+          });
+          assert.ok(separated,'la guía no se solapa con el CTA de servicio');
+          await screenshot(page,'portada-enlace-autonomos-'+width);
+        }
         await link.click();
         await page.waitForURL(u=>u.pathname==='/'+destination);
         assert.equal(new URL(page.url()).searchParams.get('utm_source'),'instagram');
@@ -107,8 +114,13 @@ async function screenshot(page,label) {
             await page.locator('[name=tipo_de_operacion]').selectOption('Compra');
             await page.locator('[name=provincia]').selectOption('Madrid');
           }
-          await page.locator('[data-lead-next]').click();
+          // The current quick mode deliberately shows both project and contact
+          // together, without a Next button; submission is never attempted.
+          assert.ok(await page.locator('[data-lead-step=project]').isVisible());
           assert.ok(await page.locator('[data-lead-step=contact]').isVisible());
+          assert.equal(await page.locator('[data-lead-progress]').isVisible(),false);
+          assert.equal(await page.locator('[data-lead-next]').isVisible(),false);
+          assert.ok(await page.locator('.form-submit').isVisible());
           assert.ok(await page.locator('#call-slot').isVisible());
           assert.equal(await page.locator('[name=telefono]').getAttribute('type'),'tel');
           assert.equal(await page.locator('[name=email]').getAttribute('type'),'email');
