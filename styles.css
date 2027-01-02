@@ -33,3 +33,8 @@ body:has(form:focus-within) .xteca-quick-whatsapp{visibility:hidden}
 .lead-form .lead-actions button{white-space:normal}
 .detail-hero .detail-actions a{display:flex;align-items:center;min-height:48px}
 }
+
+/* Home capture: keep service CTAs in the card flow, never over the description. */
+#servicios .service-card{display:flex;flex-direction:column;min-width:0}
+#servicios .service-card>p{margin-bottom:.75rem}
+#servicios .service-card>.service-card-link{position:static;align-self:flex-end;margin-top:auto;min-width:0;max-width:100%;min-height:44px;text-align:right;overflow-wrap:anywhere}
