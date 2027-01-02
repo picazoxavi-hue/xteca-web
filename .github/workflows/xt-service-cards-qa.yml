@@ -1,0 +1,81 @@
+name: XTeca QA aislado - CTA servicios portada
+on:
+  push:
+    branches:
+      - xteca/qa-cta-portada-servicios-020127
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - name: Checkout exacto de QA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Regresión en main más corrección (documentar fallo base conocido)
+        run: |
+          git diff --check cd7094510f54d61be9699d3471dfa01af4783510 HEAD
+          node --test tests/*.test.cjs
+          python3 scripts/check-seo.py
+          rc=0
+          python3 -m unittest discover -s tests -p 'test_*.py' -v > "$RUNNER_TEMP/xt-python-candidate.log" 2>&1 || rc=$?
+          grep -E '^(FAIL:|ERROR:|Ran |FAILED|OK$)' "$RUNNER_TEMP/xt-python-candidate.log"
+          if [ "$rc" -ne 0 ]; then
+            test "$(grep -cE '^(FAIL:|ERROR:)' "$RUNNER_TEMP/xt-python-candidate.log")" -eq 1
+            grep -q '^FAIL: test_link_paths_are_specific (test_seo_local.LocalSeoTests.test_link_paths_are_specific)' "$RUNNER_TEMP/xt-python-candidate.log"
+            grep -q '^FAILED (failures=1)$' "$RUNNER_TEMP/xt-python-candidate.log"
+            echo "Fallo preexistente de portada: enlace rotado, ya corregido en PR #33 aún borrador; no se omite en composición."
+          fi
+      - name: Preparar navegador de prueba
+        run: |
+          npm install --prefix "$RUNNER_TEMP/xt-mobile" --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/xt-mobile/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Reproducir problema con CSS original
+        env:
+          XTECA_SCREENSHOTS: '1'
+          XTECA_EXPECT_BASELINE: '1'
+        run: |
+          cp styles.css "$RUNNER_TEMP/xt-candidate.css"
+          trap 'cp "$RUNNER_TEMP/xt-candidate.css" styles.css' EXIT
+          git show cd7094510f54d61be9699d3471dfa01af4783510:styles.css > styles.css
+          NODE_PATH="$RUNNER_TEMP/xt-mobile/node_modules" node tests/home-service-cards.browser.cjs
+      - name: Captación desde portada corregida
+        env:
+          XTECA_SCREENSHOTS: '1'
+          XTECA_FIXTURE_LABEL: candidate
+        run: |
+          test "$(git hash-object styles.css)" = fb0941ff5fa315378b1fd229370bfbdff3d2ed87
+          NODE_PATH="$RUNNER_TEMP/xt-mobile/node_modules" node tests/home-service-cards.browser.cjs
+      - name: Componer solo en copia temporal con borradores #31 y #33
+        run: |
+          git cat-file -e '4414efc07ac20594ed0939f74d1d1e80f7ed8e6f^{commit}'
+          git cat-file -e '355d62044ca3660cebeb3471b40b0ffccb2dbf0e^{commit}'
+          git show '4414efc07ac20594ed0939f74d1d1e80f7ed8e6f:hipoteca-joven.html' > 'hipoteca-joven.html'
+          git show '4414efc07ac20594ed0939f74d1d1e80f7ed8e6f:hipotecas-autonomos-pymes-sociedades.html' > 'hipotecas-autonomos-pymes-sociedades.html'
+          git show '4414efc07ac20594ed0939f74d1d1e80f7ed8e6f:hipotecas-baix-llobregat-sitges.html' > 'hipotecas-baix-llobregat-sitges.html'
+          git show '4414efc07ac20594ed0939f74d1d1e80f7ed8e6f:hipotecas-castelldefels.html' > 'hipotecas-castelldefels.html'
+          git show '4414efc07ac20594ed0939f74d1d1e80f7ed8e6f:hipotecas-segunda-residencia-inversion.html' > 'hipotecas-segunda-residencia-inversion.html'
+          git show '4414efc07ac20594ed0939f74d1d1e80f7ed8e6f:mejora-cambio-hipoteca.html' > 'mejora-cambio-hipoteca.html'
+          git show '4414efc07ac20594ed0939f74d1d1e80f7ed8e6f:operaciones-hipotecarias-especiales.html' > 'operaciones-hipotecarias-especiales.html'
+          git show '4414efc07ac20594ed0939f74d1d1e80f7ed8e6f:tests/mobile-capture.browser.cjs' > 'tests/mobile-capture.browser.cjs'
+          git show '4414efc07ac20594ed0939f74d1d1e80f7ed8e6f:tests/test_detail_responsive.py' > 'tests/test_detail_responsive.py'
+          git show '355d62044ca3660cebeb3471b40b0ffccb2dbf0e:como-conseguir-hipoteca-100-sin-ahorros.html' > 'como-conseguir-hipoteca-100-sin-ahorros.html'
+          git show '355d62044ca3660cebeb3471b40b0ffccb2dbf0e:hipoteca-autonomos-documentacion.html' > 'hipoteca-autonomos-documentacion.html'
+          git show '355d62044ca3660cebeb3471b40b0ffccb2dbf0e:hipotecas-barcelona.html' > 'hipotecas-barcelona.html'
+          git show '355d62044ca3660cebeb3471b40b0ffccb2dbf0e:index.html' > 'index.html'
+          git show '355d62044ca3660cebeb3471b40b0ffccb2dbf0e:tests/article-callback.browser.cjs' > 'tests/article-callback.browser.cjs'
+          git show '355d62044ca3660cebeb3471b40b0ffccb2dbf0e:tests/article-callback.test.cjs' > 'tests/article-callback.test.cjs'
+          node --test tests/*.test.cjs
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 scripts/check-seo.py
+      - name: QA combinado sin cambios en ramas ajenas
+        env:
+          XTECA_SCREENSHOTS: '1'
+          XTECA_FIXTURE_LABEL: combined
+        run: |
+          NODE_PATH="$RUNNER_TEMP/xt-mobile/node_modules" node tests/home-service-cards.browser.cjs
+          XTECA_SCREENSHOTS=0 NODE_PATH="$RUNNER_TEMP/xt-mobile/node_modules" node tests/mobile-capture.browser.cjs
+          XTECA_SCREENSHOTS=0 NODE_PATH="$RUNNER_TEMP/xt-mobile/node_modules" node tests/article-callback.browser.cjs
